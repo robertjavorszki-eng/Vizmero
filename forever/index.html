@@ -76,7 +76,9 @@ input[type=date].tx::-webkit-date-and-time-value{text-align:left}
 .tx:focus{outline:none;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 input[type=search].tx{-webkit-appearance:none;appearance:none}
 #main{padding-top:2px}
-.search{position:relative}.search .tx{padding-left:40px}
+.search{position:relative}.search .tx{padding-left:40px;padding-right:46px}
+.search .qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mut);font-size:18px;font-weight:800}
+input[type=search]::-webkit-search-cancel-button{display:none}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);stroke:var(--mut)}
 .plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .pi{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-top:1px solid var(--line);min-height:56px}
@@ -150,7 +152,7 @@ input[type=search].tx{-webkit-appearance:none;appearance:none}
 <script>
 (function(){
 'use strict';
-var APP_V='1.5';
+var APP_V='1.6';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -236,7 +238,7 @@ function vPlan(){
 
 function vProducts(){
   var q=(S.q||'').toLowerCase(),cat=S.set.cat,cnt=counts(),inCart={};S.cart.items.forEach(function(it){inCart[it.pid]=(inCart[it.pid]||0)+it.qty});
-  var h='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="tx" id="q" type="search" placeholder="Keresés, pl. halolaj…" value="'+esc(S.q||'')+'" autocomplete="off"></div>';
+  var h='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="tx" id="q" type="search" placeholder="Keresés, pl. halolaj…" value="'+esc(S.q||'')+'" autocomplete="off">'+(S.q?'<button class="qx" id="bQx" aria-label="Keresés törlése">✕</button>':'')+'</div>';
   h+='<div class="chips" role="group" aria-label="Kategória">'+[['all','Mind'],['fav','⭐ Kedvencek'],['top','🔁 Gyakoriak']].concat(cats().map(function(c){return [c.id,c.icon+' '+c.name]})).map(function(o){return '<button class="chip" data-cat="'+o[0]+'" aria-pressed="'+(cat===o[0])+'">'+esc(o[1])+'</button>'}).join('')+'</div>';
   var l=products().filter(function(p){return !S.hidden[p.id]});
   if(q){var tk=toks(q);l=l.filter(function(p){var m=pmatch(p,tk);if(m)p.hit=(m===true?'':m);return m})}
@@ -324,7 +326,7 @@ function addOk(){var u=S.ui,pr=+($('uprice').value||0)||0;
     if(dup){dup.qty+=u.qty;if(pr)dup.price=pr;S.cart.items=S.cart.items.filter(function(x){return x.id!==u.item})}else{it.qty=u.qty;it.who=u.who;it.price=pr||null}}
   else{var ex=S.cart.items.filter(function(x){return !x.na&&x.pid===u.pid&&x.who===u.who})[0];
     if(ex){ex.qty+=u.qty;if(pr)ex.price=pr}else S.cart.items.push({id:uid(),pid:u.pid,qty:u.qty,who:u.who,price:pr||null,added:Date.now()})}
-  S.set.lastWho=u.who;save();closeSheet();render();toast(u.item?'Módosítva':'Tervbe téve: '+pname(u.pid))}
+  S.set.lastWho=u.who;if(!u.item)S.q='';save();closeSheet();render();toast(u.item?'Módosítva':'Tervbe téve: '+pname(u.pid))}
 
 function addPerson(after){S.ui=Object.assign({},S.ui||{},{after:after});openSheet('<div class="ph"><b>Új név</b>'+XI+'</div><label class="lab">Kinek rendelünk még?<input class="tx" id="pname" autocomplete="off" placeholder="pl. Kati néni"></label><button class="go" id="bPersonOk">👤 Hozzáadás</button>');setTimeout(function(){var e=$('pname');if(e)e.focus()},50)}
 
@@ -427,6 +429,7 @@ document.addEventListener('click',function(e){
   if(d.md){S.set.mode=d.md;save();applyTheme();openSettings();return}
   if(d.pdel){if(S.people.length<2){toast('Legalább egy név kell.');return}var pid=d.pdel;ask('Név törlése',esc(person(pid))+' törlődik a listából. A korábbi vásárlásokban „?” jelenik meg helyette.','Törlés',function(){S.people=S.people.filter(function(x){return x.id!==pid});S.cart.items.forEach(function(x){if(x.who===pid)x.who=S.people[0].id});save();openSettings()},true);return}
   if(t.id==='bExport'){exportData();return}
+  if(t.id==='bQx'){S.q='';render();var qe=$('q');if(qe)qe.focus();return}
   if(t.id==='bAlias'){openAliases();return}
   if(d.aonly!=null){S.ui.only=+d.aonly;document.querySelectorAll('[data-aonly]').forEach(function(b){b.setAttribute('aria-pressed',b===t)});alRender();return}
   if(d.alreset){delete S.aliasOver[d.alreset];save();alRender();toast('Gyári becenevek visszaállítva');return}
