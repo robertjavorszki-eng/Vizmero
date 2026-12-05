@@ -422,7 +422,7 @@ function openInfo(id){var p=pmap()[id];if(!p)return;S.ui={info:id};var cnt=count
   h+='<div class="sm mut">'+[p.cc!=null?'Pontérték: <b style="color:var(--ink)">'+ccf(p.cc)+'</b>':'Pontérték: nincs adat',cnt[id]?'eddig '+cnt[id]+' db vettetek':''].filter(Boolean).join(' · ')+'</div>';
   if(p.desc||p.size)h+='<div style="font-size:15.5px">'+esc([p.size,p.desc].filter(Boolean).join(' · '))+'</div>';
   if(p.gone)h+='<div class="warn">Ez a termék már nem kapható, ezért a terméklistában nem jelenik meg.</div>';
-  else if(p.seasonal)h+='<div class="sm mut">🎄 Szezonális termék'+(p.expires?' – '+dfmt(p.expires)+'-ig látszik a listában, utána magától eltűnik':'')+'.</div>';
+  else if(p.seasonal)h+='<div class="sm mut">🎄 Szezonális termék.'+(p.expires?' A listában eddig látszik: '+dfmt(p.expires)+' – utána magától eltűnik (az előzményekben megmarad).':'')+'</div>';
   if(p.nil)h+='<div class="warn">Ez a termék nem szerepel az aktuális árlistán – lehet, hogy már nem kapható.</div>';
   if(p.aliases.length)h+='<div class="sm mut">Becenevek: '+esc(p.aliases.join(', '))+'</div>';
   if(p.contents.length){var tot=0;p.contents.forEach(function(l){var m=/[×x]\s*(\d+)\s*$/.exec(l)||/^(\d+)\s*[×x]/.exec(l);tot+=m?+m[1]:1});
