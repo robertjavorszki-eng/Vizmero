@@ -83,6 +83,13 @@ button{cursor:pointer}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .hdr{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px;display:flex;flex-direction:column;gap:10px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#bCmp{margin-left:auto}#bCmp svg{stroke:var(--ink)}#bCmp .cmp-b{display:none}
+#bCmp[aria-pressed="true"]{background:var(--acc);border-color:var(--acc)}#bCmp[aria-pressed="true"] svg{stroke:var(--accI)}#bCmp[aria-pressed="true"] .cmp-a{display:none}#bCmp[aria-pressed="true"] .cmp-b{display:inline}
+.cmpmode .pi{min-height:44px;padding:2px 4px 2px 4px;gap:4px}.cmpmode .pi .nm{font-size:14.5px;line-height:1.25}.cmpmode .pi .nm small{font-size:11px}
+.cmpmode .star{width:34px;height:34px}.cmpmode .star svg{width:18px;height:18px}.cmpmode .add{min-width:36px;height:34px;font-size:18px;border-radius:10px;padding:0 8px}
+.cmpmode details.ord .item{padding-top:3px;padding-bottom:3px;gap:4px}.cmpmode details.ord .item .grow>div:first-child{font-size:14px}.cmpmode details.ord .item .who{font-size:11px;padding:0 6px}
+.cmpmode details.ord .item .add,.cmpmode details.ord .item .x{height:34px}.cmpmode .card.ord{padding-top:10px;padding-bottom:10px}
+.cmpmode .sect{margin-top:2px}
 .top h1{margin:0;font-size:24px;letter-spacing:-.02em}
 .top small{display:block;font-size:13px;color:var(--mut);font-weight:600}
 .ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
@@ -212,7 +219,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
   <div class="hdr">
     <div class="top">
       <div><small>Forever</small><h1>Vásárlástervező</h1></div>
-      <button class="ib" id="bSet" aria-label="Beállítások"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="ib" id="bCmp" data-cmp aria-pressed="false" aria-label="Kompakt nézet" title="Kompakt nézet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="cmp-a" d="M4 6h16M4 12h16M4 18h16"/><path class="cmp-b" d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg></button><button class="ib" id="bSet" aria-label="Beállítások"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="tabs" role="group" aria-label="Nézet">
       <button data-v="terv">Terv</button><button data-v="termek">Termékek</button><button data-v="elozm">Előzmények</button><button data-v="stat">Statisztika</button>
@@ -227,7 +234,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='2.9';
+var APP_V='3.0';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -286,7 +293,7 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.set.view)});
   var n=S.cart.items.reduce(function(a,b){return a+(b.na?0:b.qty)},0);var tb=document.querySelector('.tabs [data-v="terv"]');tb.innerHTML='Terv'+(n?'<span class="badge">'+n+'</span>':'');
   var f={terv:vPlan,termek:vProducts,elozm:vHistory,stat:vStats}[S.set.view]||vPlan;
-  NEWI=newIds();$('main').innerHTML=chgBanner()+f();
+  NEWI=newIds();document.body.classList.toggle('cmpmode',!!S.set.compact);var bc=$('bCmp');if(bc)bc.setAttribute('aria-pressed',!!S.set.compact);$('main').innerHTML=chgBanner()+f();
   $('foot').textContent='Forever tervező v'+APP_V+' · terméklista: '+(CAT.updated||'')+(CAT.ccSource?' · pontértékek: '+CAT.ccSource:'');
   backupNag();
 }
@@ -306,7 +313,7 @@ function vPlan(){
     h+='<div class="card empty">Még üres a következő vásárlás.<br><br><button class="go" data-v="termek" style="max-width:320px">🛍️ Termékek hozzáadása</button></div>';
     var last=S.orders[0];if(last)h+='<button class="sec" data-reorder="'+last.id+'">🔁 A legutóbbi vásárlás ('+dfmt(last.date)+') ismét a tervbe</button>';
     return h+naH}
-  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="mut" style="align-self:center;flex:none;font-size:17px" aria-hidden="true">⇅</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'<button class="sw" data-cmp aria-pressed="'+!!S.set.compact+'" aria-label="Kompakt nézet">Kompakt<i></i></button></div>';
+  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="sm mut" style="align-self:center;flex:none">Rendezés:</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
   var tot=0,pc=0;
   var cm=S.set.compact;h+='<div class="plist'+(cm?' cmp'+(S.set.cmpCC?' showcc':''):'')+'">'+sortItems(c.items).map(function(it){if(it.price){tot+=it.price*it.qty;pc++}
     return '<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(cm?pname(it.pid).replace(/^Forever\s+/,''):pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+payTag(it)+(it.price?' <span class="sm mut pr" style="white-space:nowrap">'+money(it.price)+'/db</span>':'')+(ccOf(it.pid)!=null?' <span class="sm mut ccx" style="white-space:nowrap">'+ccf(ccOf(it.pid)*it.qty)+'</span>':'')+'</div>'+
@@ -441,7 +448,7 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="lab">Kompakt tervnézet<div class="seg"><button data-ccs="1" aria-pressed="'+!!s.cmpCC+'">Pontérték a sorokban</button><button data-ccs="0" aria-pressed="'+!s.cmpCC+'">Csak az összesítőben</button></div></div>';
+  h+='<div class="lab">Kompakt nézet (fejlécben a ☰ gombbal kapcsolható)<div class="seg"><button data-ccs="1" aria-pressed="'+!!s.cmpCC+'">Pontérték a sorokban</button><button data-ccs="0" aria-pressed="'+!s.cmpCC+'">Csak az összesítőben</button></div></div>';
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
@@ -543,7 +550,7 @@ document.addEventListener('click',function(e){
       if(!S.cart.date)S.cart.date=uo.date;S.orders=S.orders.filter(function(x){return x.id!==uo.id});S.set.view='terv';save();render();toast('Visszavonva – a tételek a tervben')});return}
   if(d.reorder){var o=S.orders.filter(function(x){return x.id===d.reorder})[0];o.items.forEach(function(x){var ex=S.cart.items.filter(function(y){return !y.na&&y.pid===x.pid&&y.who===x.who})[0];if(ex)ex.qty+=x.qty;else S.cart.items.push(Object.assign({id:uid(),pid:x.pid,qty:x.qty,who:x.who,price:x.price||null,added:Date.now()},x.pay?{pay:x.pay}:{}))});save();S.set.view='terv';render();toast('Tervbe téve');return}
   if(d.ccs!=null){S.set.cmpCC=d.ccs==='1';save();render();openSettings();return}
-  if(t.hasAttribute('data-cmp')){S.set.compact=!S.set.compact;save();render();return}
+  if(t.hasAttribute('data-cmp')){S.set.compact=!S.set.compact;save();render();toast(S.set.compact?'Kompakt nézet':'Részletes nézet');return}
   if(t.hasAttribute('data-hidena')){S.set.hideNa=!S.set.hideNa;save();render();return}
   if(d.ona){var oa=d.ona.split(':'),oo=S.orders.filter(function(x){return x.id===oa[0]})[0],ii=oo.items[+oa[1]];if(ii.na)delete ii.na;else ii.na=1;save();render();var dd=document.querySelectorAll('details.ord')[S.orders.indexOf(oo)];if(dd)dd.open=true;toast(ii.na?'Jelölve: nem volt elérhető':'Jelölve: megvettük');return}
   if(d.again){var a=d.again.split(':'),o2=S.orders.filter(function(x){return x.id===a[0]})[0],x2=o2.items[+a[1]];openAdd(x2.pid);S.ui.qty=x2.qty;S.ui.who=x2.who;S.ui.pay=x2.pay||'';S.ui.price=x2.price||'';renderAdd();return}
