@@ -248,7 +248,14 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.2';
+var APP_V='4.3';
+var APP_CHG=[
+ ['4.3','Frissítés után rövid értesítés jön, „Mi újság?” gombbal. Ha nyitva van az app, amikor új verzió jelenik meg, egy gombbal frissítheted.'],
+ ['4.2','✨ Kísérleti háttér-eltávolítás fotóról (Beállításokban kapcsolható, a letöltött modell törölhető).'],
+ ['4.1','🎯 A saját fotón automatikusan rákeretez a termékre; az átlátszó hátterű képek átlátszók maradnak.'],
+ ['4.0','Minden termék kapott egy kis rajzolt ikont; saját fotó is tehető hozzá (terméklap → 📷), vágással, kicsinyítéssel. A mentés a fotókat is tartalmazza.'],
+ ['3.9','Középár (kiskerár − 15%, a régi NDP) – személyenként választható, kinek milyen áron adjátok tovább.'],
+ ['3.8','Személyenként beállítható, kinek milyen áron adjátok (Beállítások → Kinek rendelünk).']];
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -526,6 +533,7 @@ function openSettings(){var s=S.set;
   var hid=Object.keys(S.hidden).filter(function(k){return S.hidden[k]});
   if(hid.length)h+='<div class="lab">Elrejtett termékek<div class="col" style="gap:6px">'+hid.map(function(id){return '<div class="row"><span class="grow" style="font-weight:600;color:var(--ink)">'+esc(pname(id))+'</span><button class="chip" data-unhide="'+id+'">Visszaállít</button></div>'}).join('')+'</div></div>';
   setTimeout(aiSizeShow,0);
+  h+='<button class="sec" id="bAppChg">🆕 Mi újság az appban? (v'+APP_V+')</button>';
   h+='<span class="sm mut">A terméklistát rendszeresen frissítem; amit te veszel fel vagy jelölsz meg, a telefonodon marad. v'+APP_V+'</span>';
   openSheet(h)}
 
@@ -707,6 +715,7 @@ document.addEventListener('click',function(e){
   if(d.md){S.set.mode=d.md;save();applyTheme();openSettings();return}
   if(d.ai!=null&&t.closest('#pane')){S.set.bgAi=d.ai==='1';save();if(!S.set.bgAi&&window.caches){caches.has(AIC).then(function(h){if(h)toast('Kikapcsolva. A letöltött modell még a telefonon van – a 🗑️ gombbal törölheted.')})}openSettings();return}
   if(t.id==='bAiDel'){aiDel();return}
+  if(t.id==='bAppChg'){openAppChg();return}
   if(d.pdel){if(S.people.length<2){toast('Legalább egy név kell.');return}var pid=d.pdel;ask('Név törlése',esc(person(pid))+' törlődik a listából. A korábbi vásárlásokban „?” jelenik meg helyette.','Törlés',function(){S.people=S.people.filter(function(x){return x.id!==pid});S.cart.items.forEach(function(x){if(x.who===pid)x.who=S.people[0].id});save();openSettings()},true);return}
   if(t.id==='bExport'){exportData();return}
   if(t.id==='bQx'){S.q='';render();var qe=$('q');if(qe)qe.focus();return}
@@ -756,6 +765,11 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});
 function remindBackup(){var hasData=S.orders.length||S.cart.items.length;if(!hasData)return;var l=S.set.lastBackup||0;
   if(Date.now()-l>14*864e5&&!sessionStorage.getItem('fv_nag')){try{sessionStorage.setItem('fv_nag','1')}catch(e){}setTimeout(function(){toast(l?'Több mint 2 hete nem mentettél – Beállítások → Mentés fájlba':'Tipp: mentsd az adataidat – Beállítások → Mentés fájlba')},1200)}}
 render();remindBackup();
+// verziófrissítés jelzése
+function openAppChg(){var h='<div class="ph"><b>🆕 Mi újság az appban?</b>'+XI+'</div><div class="col" style="gap:10px">'+APP_CHG.map(function(c){return '<div class="card" style="padding:10px 14px"><b>v'+c[0]+(c[0]===APP_V?' · most':'')+'</b><div style="font-size:15px">'+esc(c[1])+'</div></div>'}).join('')+'</div>';openSheet(h)}
+(function(){var pv=S.set.appV;if(pv!==APP_V){S.set.appV=APP_V;save();if(pv||S.orders.length||S.cart.items.length)setTimeout(function(){toast('🆕 Frissült az app: v'+APP_V,'Mi újság?',openAppChg)},700)}})();
+var updShown=false;function checkUpd(){if(updShown||!navigator.onLine)return;fetch('index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/var APP_V='([^']+)'/.exec(t);if(m&&m[1]!==APP_V){updShown=true;toast('🆕 Új verzió érhető el: v'+m[1],'Frissítés',function(){location.reload()})}}).catch(function(){})}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')checkUpd()});setInterval(checkUpd,30*60000);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 })();
 </script>
