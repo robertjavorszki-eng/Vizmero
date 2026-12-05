@@ -212,8 +212,9 @@ function pmap(){var m={};products().forEach(function(p){m[p.id]=p});return m}
 function pname(id){var p=pmap()[id];return p?p.name:'(törölt termék)'}
 function cats(){var c=CAT.cats.slice();if(!c.some(function(x){return x.id==='sajat'}))c.push({id:'sajat',name:'Saját',icon:'➕'});
   var o=S.set.catOrder||[];return c.map(function(x,i){var k=o.indexOf(x.id);return {c:x,k:k<0?1000+i:k}}).sort(function(a,b){return a.k-b.k}).map(function(x){return x.c})}
+function payLabel(id){return id==='p_mi'?'mi fizetjük':person(id)+' fizeti'}
 function payer(it){return it.pay||it.who}
-function payTag(it){return it.pay&&it.pay!==it.who?' <span class="sm" style="white-space:nowrap;font-weight:700;color:var(--acc)">💳 fizeti: '+esc(person(it.pay))+'</span>':''}
+function payTag(it){return it.pay&&it.pay!==it.who?' <span class="sm" style="white-space:nowrap;font-weight:700;color:var(--acc)">💳 '+esc(payLabel(it.pay))+'</span>':''}
 function catHid(id){return !!(S.set.catHide&&S.set.catHide[id])}
 var moreCats=false;
 function catName(id){var c=cats().filter(function(x){return x.id===id})[0];return c?c.icon+' '+c.name:id}
@@ -353,7 +354,7 @@ function renderAdd(){var u=S.ui;
   var h='<div class="ph"><div><b>'+esc(pname(u.pid))+'</b><div class="sm mut">'+esc(catName((pmap()[u.pid]||{}).cat))+'</div></div>'+XI+'</div>';
   h+='<div class="big"><button data-uq="-1" aria-label="Kevesebb">−</button><b id="uqv">'+u.qty+'</b><button data-uq="1" aria-label="Több">+</button></div>';
   h+='<div class="lab">Kinek?<div class="seg">'+S.people.map(function(p){return '<button type="button" data-uw="'+p.id+'" aria-pressed="'+(u.who===p.id)+'">'+esc(p.name)+'</button>'}).join('')+'<button type="button" id="bAddPerson">👤 Új név</button></div></div>';
-  if(S.people.length>1)h+='<div class="lab">Ki fizeti?<div class="seg"><button type="button" data-upay="" aria-pressed="'+(!u.pay||u.pay===u.who)+'">Aki kapja ('+esc(person(u.who))+')</button>'+S.people.filter(function(p){return p.id!==u.who}).map(function(p){return '<button type="button" data-upay="'+p.id+'" aria-pressed="'+(u.pay===p.id)+'">💳 '+esc(p.name)+'</button>'}).join('')+'</div></div>';
+  if(S.people.length>1)h+='<div class="lab">Ki fizeti?<div class="seg"><button type="button" data-upay="" aria-pressed="'+(!u.pay||u.pay===u.who)+'">Aki kapja ('+esc(person(u.who))+')</button>'+S.people.filter(function(p){return p.id!==u.who}).map(function(p){return '<button type="button" data-upay="'+p.id+'" aria-pressed="'+(u.pay===p.id)+'">💳 '+esc(p.id==='p_mi'?'Mi fizetjük':p.name)+'</button>'}).join('')+'</div></div>';
   h+='<label class="lab">Egységár (nem kötelező)<input class="tx" id="uprice" type="number" inputmode="numeric" min="0" step="1" placeholder="pl. 16110" value="'+esc(u.price)+'"></label>';
   h+='<button class="go" id="bAddOk">'+(u.item?'💾 Mentés':'🛒 Tervbe')+'</button>';
   if(u.item){var cit=S.cart.items.filter(function(x){return x.id===u.item})[0];h+='<button class="sec" data-na="'+u.item+'">'+(cit&&cit.na?'✅ Újra elérhető':'🚫 Most nem elérhető (marad a következő alkalomra)')+'</button>'}
