@@ -234,7 +234,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='3.0';
+var APP_V='3.1';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -346,7 +346,7 @@ function vProducts(){
   h+='<button class="sec" id="bNewP">✏️ Saját termék felvétele</button>';
   return h}
 var NEWI={};
-function plist(l,cnt,inCart){return '<div class="plist">'+l.map(function(p){return '<div class="pi"><button class="star" data-fav="'+p.id+'" aria-pressed="'+!!S.fav[p.id]+'" aria-label="Kedvenc"><svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><div class="nm" data-info="'+p.id+'">'+esc(p.name)+(NEWI[p.id]?'<span class="newb">ÚJ</span>':'')+((p.hit||p.cc!=null||cnt[p.id]||p.contents.length)?'<small>'+[p.hit?'≈ '+esc(p.hit):'',p.contents.length?'📦 tartalom ›':'',p.cc!=null?ccf(p.cc):'',cnt[p.id]?'eddig '+cnt[p.id]+' db':''].filter(Boolean).join(' · ')+'</small>':'')+'</div><button class="add'+(inCart[p.id]?' in':'')+'" data-addp="'+p.id+'" aria-label="Tervbe">'+(inCart[p.id]?inCart[p.id]+' db':'+')+'</button></div>'}).join('')+'</div>'}
+function plist(l,cnt,inCart){var showCC=!S.set.compact||S.set.cmpCC;return '<div class="plist">'+l.map(function(p){return '<div class="pi"><button class="star" data-fav="'+p.id+'" aria-pressed="'+!!S.fav[p.id]+'" aria-label="Kedvenc"><svg width="22" height="22" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button><div class="nm" data-info="'+p.id+'">'+esc(p.name)+(NEWI[p.id]?'<span class="newb">ÚJ</span>':'')+((p.hit||(showCC&&p.cc!=null)||cnt[p.id]||p.contents.length)?'<small>'+[p.hit?'≈ '+esc(p.hit):'',p.contents.length?'📦 tartalom ›':'',(showCC&&p.cc!=null)?ccf(p.cc):'',cnt[p.id]?'eddig '+cnt[p.id]+' db':''].filter(Boolean).join(' · ')+'</small>':'')+'</div><button class="add'+(inCart[p.id]?' in':'')+'" data-addp="'+p.id+'" aria-label="Tervbe">'+(inCart[p.id]?inCart[p.id]+' db':'+')+'</button></div>'}).join('')+'</div>'}
 
 function naBar(n){return n?'<div class="nabar sm"><span>🚫 '+n+' nem elérhető tétel'+(S.set.hideNa?' elrejtve':'')+'</span><button class="chip" data-hidena>'+(S.set.hideNa?'👁️ Mutasd':'🙈 Elrejtés')+'</button></div>':''}
 function vHistory(){
@@ -448,7 +448,7 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="lab">Kompakt nézet (fejlécben a ☰ gombbal kapcsolható)<div class="seg"><button data-ccs="1" aria-pressed="'+!!s.cmpCC+'">Pontérték a sorokban</button><button data-ccs="0" aria-pressed="'+!s.cmpCC+'">Csak az összesítőben</button></div></div>';
+  h+='<div class="lab">Kompakt nézet (fejlécben a ☰ gombbal kapcsolható) – pontérték a Terv és Termékek soraiban<div class="seg"><button data-ccs="1" aria-pressed="'+!!s.cmpCC+'">Pontérték a sorokban</button><button data-ccs="0" aria-pressed="'+!s.cmpCC+'">Csak az összesítőben</button></div></div>';
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
