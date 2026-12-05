@@ -105,6 +105,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .plist.cmp .step b{min-width:22px;font-size:15px}
 .plist.cmp .x{width:32px;height:36px;font-size:16px}
 .srt .chip{padding:0 11px}
+.sect[data-sc],.chip[data-cat]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .catrow{padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .catrow.off .grow{opacity:.5}
 .catrow{gap:2px}.catrow .grow{min-width:0;overflow-wrap:anywhere;font-size:15px}
@@ -176,7 +177,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <script>
 (function(){
 'use strict';
-var APP_V='2.2';
+var APP_V='2.3';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -279,9 +280,9 @@ function vProducts(){
   else if(cat!=='all')l=l.filter(function(p){return p.cat===cat});
   if(!q&&cat==='all'){var fv=l.filter(function(p){return S.fav[p.id]});if(fv.length)h+='<span class="sect">⭐ Kedvencek</span>'+plist(fv,cnt,inCart);
     var tp=l.filter(function(p){return cnt[p.id]}).sort(function(a,b){return cnt[b.id]-cnt[a.id]}).slice(0,5);if(tp.length)h+='<span class="sect">🔁 Leggyakrabban vett</span>'+plist(tp,cnt,inCart);
-    cats().filter(function(c){return !catHid(c.id)}).forEach(function(c){var g=l.filter(function(p){return p.cat===c.id});if(g.length)h+='<span class="sect">'+c.icon+' '+esc(c.name)+'</span>'+plist(g,cnt,inCart)});
+    cats().filter(function(c){return !catHid(c.id)}).forEach(function(c){var g=l.filter(function(p){return p.cat===c.id});if(g.length)h+='<span class="sect" data-sc="'+c.id+'">'+c.icon+' '+esc(c.name)+'</span>'+plist(g,cnt,inCart)});
     var hc=cats().filter(function(c){return catHid(c.id)&&l.some(function(p){return p.cat===c.id})});
-    if(hc.length){if(moreCats)hc.forEach(function(c){var g=l.filter(function(p){return p.cat===c.id});h+='<span class="sect">'+c.icon+' '+esc(c.name)+'</span>'+plist(g,cnt,inCart)});
+    if(hc.length){if(moreCats)hc.forEach(function(c){var g=l.filter(function(p){return p.cat===c.id});h+='<span class="sect" data-sc="'+c.id+'">'+c.icon+' '+esc(c.name)+'</span>'+plist(g,cnt,inCart)});
       h+='<button class="sec" data-more>'+(moreCats?'▴ Kevesebb kategória':'▾ Továbbiak: '+esc(hc.map(function(c){return c.name}).join(', ')))+'</button>'}}
   else h+=l.length?plist(l,cnt,inCart):'<div class="card empty">'+(cat==='fav'?'Még nincs kedvenc. A ☆ csillaggal jelölhetsz meg egy terméket.':cat==='top'?'Ha már rögzítettél vásárlást, itt látod a leggyakrabban vetteket.':'Nincs találat.')+'</div>';
   h+='<button class="sec" id="bNewP">✏️ Saját termék felvétele</button>';
@@ -378,7 +379,7 @@ function alRender(){var u=S.ui,tk=toks(u.aq),l=products().filter(function(p){ret
   if(u.only==2)l=l.filter(function(p){return !p.base||(S.aliasOver&&S.aliasOver[p.id])});
   $('alist').innerHTML=l.length?l.map(function(p){var mod=p.base&&S.aliasOver&&S.aliasOver[p.id];return '<div class="lab" style="gap:4px"><span style="color:var(--ink)">'+esc(p.name)+(mod?' <span class="sm" style="color:var(--acc)">· módosítva</span>':'')+(p.base?'':' <span class="sm mut">· saját</span>')+'</span><div class="row"><input class="tx" data-al="'+p.id+'" value="'+esc(p.aliases.join(', '))+'" placeholder="nincs becenév" autocomplete="off">'+(mod?'<button class="x" data-alreset="'+p.id+'" aria-label="Gyári becenevek">↺</button>':'')+'</div></div>'}).join(''):'<div class="sm mut">Nincs találat.</div>'}
 function openCats(){var l=cats();S.ui={cats:1};
-  var h='<div class="ph"><b>📂 Kategóriák</b>'+XI+'</div><span class="sm mut">A nyilakkal rendezheted. A „Továbbiak” jelölésű kategóriák a Termékek oldalon a lista végén, a „Továbbiak” gombbal nyílnak meg. A kereső mindig mindenben keres.</span><div class="col" style="gap:6px">';
+  var h='<div class="ph"><b>📂 Kategóriák</b>'+XI+'</div><span class="sm mut">Tipp: a Termékek oldalon egy kategóriára hosszan nyomva is elrejtheted vagy visszahozhatod. A nyilakkal rendezheted. A „Továbbiak” jelölésű kategóriák a Termékek oldalon a lista végén, a „Továbbiak” gombbal nyílnak meg. A kereső mindig mindenben keres.</span><div class="col" style="gap:6px">';
   h+=l.map(function(c,i){var hd=catHid(c.id);return '<div class="row catrow'+(hd?' off':'')+'"><span class="grow" style="font-weight:700">'+c.icon+' '+esc(c.name)+'</span><button class="x" data-cup="'+c.id+'" aria-label="Feljebb"'+(i?'':' disabled')+'>▲</button><button class="x" data-cdn="'+c.id+'" aria-label="Lejjebb"'+(i<l.length-1?'':' disabled')+'>▼</button><button class="chip" data-chid="'+c.id+'" aria-pressed="'+!hd+'">'+(hd?'Továbbiak':'👁️ Látszik')+'</button></div>'}).join('');
   h+='</div><button class="sec" id="bCatReset">↺ Alapértelmezett sorrend, mind látható</button>';openSheet(h)}
 function catMove(id,dir){var o=cats().map(function(c){return c.id}),i=o.indexOf(id),j=i+dir;if(j<0||j>=o.length)return;o[i]=o[j];o[j]=id;S.set.catOrder=o;save();var y=$('pane').scrollTop;openCats();$('pane').scrollTop=y}
@@ -494,6 +495,12 @@ document.addEventListener('click',function(e){
   if(t.id==='bImport'){$('fImport').click();return}
 });
 // hosszú nyomás egy terméken: szerkesztés
+function catLong(id){var c=cats().filter(function(x){return x.id===id})[0];if(!c)return;var hd=catHid(id);
+  ask(hd?'Kategória megjelenítése':'Kategória elrejtése',hd?'A(z) <b>'+esc(c.icon+' '+c.name)+'</b> kategória újra alapból látszik majd.':'A(z) <b>'+esc(c.icon+' '+c.name)+'</b> a „Továbbiak” gomb mögé kerül. A kereső továbbra is megtalálja a termékeit, és a Beállítások → Kategóriák kezelése alatt bármikor visszahozhatod.',hd?'👁️ Megjelenítés':'🙈 Elrejtés',function(){S.set.catHide=S.set.catHide||{};S.set.catHide[id]=!hd;if(!hd&&S.set.cat===id)S.set.cat='all';save();render();toast(hd?'Megjelenítve':'Elrejtve – Továbbiak alatt')})}
+var cT=null,lpSkip=false;document.addEventListener('touchstart',function(e){var n=e.target.closest('[data-cat],[data-sc]');if(!n)return;var id=n.dataset.cat||n.dataset.sc;if(/^(all|fav|top)$/.test(id))return;cT=setTimeout(function(){cT=null;lpSkip=true;catLong(id)},600)},{passive:true});
+['touchend','touchmove','touchcancel'].forEach(function(ev){document.addEventListener(ev,function(){if(cT){clearTimeout(cT);cT=null}},{passive:true})});
+document.addEventListener('click',function(e){if(lpSkip){lpSkip=false;e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('contextmenu',function(e){var n=e.target.closest('[data-cat],[data-sc]');if(!n)return;var id=n.dataset.cat||n.dataset.sc;if(/^(all|fav|top)$/.test(id))return;e.preventDefault();catLong(id)});
 var lpT=null;document.addEventListener('touchstart',function(e){var n=e.target.closest('.pi .nm');if(!n)return;var id=n.parentNode.querySelector('[data-addp]').dataset.addp;lpT=setTimeout(function(){lpT=null;openProduct(id)},600)},{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(function(ev){document.addEventListener(ev,function(){if(lpT){clearTimeout(lpT);lpT=null}},{passive:true})});
 document.addEventListener('contextmenu',function(e){var n=e.target.closest('.pi .nm');if(n){e.preventDefault();openProduct(n.parentNode.querySelector('[data-addp]').dataset.addp)}});
