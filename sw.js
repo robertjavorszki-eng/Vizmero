@@ -1,5 +1,5 @@
 // Lefety – offline működés. A verziót minden kiadásnál emeld, így a telefonok frissítenek.
-const VERSION = 'vizmero-v14.25';
+const VERSION = 'vizmero-v14.26';
 const FILES = [
   './',
   './index.html',
@@ -35,6 +35,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // a mellette futó külön appokat (pl. /forever/, /naptar/) nem kezeli a Lefety
+  if (/\/(forever|naptar)\//.test(new URL(req.url).pathname)) return;
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
