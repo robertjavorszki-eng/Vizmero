@@ -1,5 +1,5 @@
 /* Forever terméklista – ezt a fájlt Claude frissíti. A saját felvett termékeid a telefonon maradnak. cc = pontérték (CC) a megjelölt árlista szerint. */
-window.FV_CATALOG= {
+window.FV_CATALOG={
  "updated": "2026-12-05",
  "source": "Magyar Forever-forgalmazó terméklista (2bfreeforever.com/termekek)",
  "cats": [
@@ -72,7 +72,8 @@ window.FV_CATALOG= {
    "size": "1 liter",
    "desc": "Natúr aloe gél ital",
    "wholesale": 11277,
-   "retail": 16110
+   "retail": 16110,
+   "ic": "carton"
   },
   {
    "id": "forever-aloe-berry-nectar",
@@ -88,7 +89,8 @@ window.FV_CATALOG= {
    "size": "1 liter",
    "desc": "Áfonyás aloe ivólé",
    "wholesale": 11277,
-   "retail": 16110
+   "retail": 16110,
+   "ic": "carton"
   },
   {
    "id": "forever-aloe-peaches",
@@ -103,7 +105,8 @@ window.FV_CATALOG= {
    "size": "1 liter",
    "desc": "Őszibarackos aloe ivólé",
    "wholesale": 11277,
-   "retail": 16110
+   "retail": 16110,
+   "ic": "carton"
   },
   {
    "id": "forever-aloe-mango",
@@ -117,7 +120,8 @@ window.FV_CATALOG= {
    "size": "1 liter",
    "desc": "Mangós aloe ivólé",
    "wholesale": 11277,
-   "retail": 16110
+   "retail": 16110,
+   "ic": "carton"
   },
   {
    "id": "forever-freedom",
@@ -134,7 +138,8 @@ window.FV_CATALOG= {
    "size": "1 liter",
    "desc": "Freedom ízületi ivólé",
    "wholesale": 15395,
-   "retail": 21989
+   "retail": 21989,
+   "ic": "carton"
   },
   {
    "id": "aloe-blossom-herbal-tea",
@@ -149,7 +154,8 @@ window.FV_CATALOG= {
    "size": "25 filter",
    "desc": "Aloe virág tea",
    "wholesale": 8090,
-   "retail": 11558
+   "retail": 11558,
+   "ic": "tea"
   },
   {
    "id": "aloe-vera-gel-12-330-ml",
@@ -167,7 +173,8 @@ window.FV_CATALOG= {
    "size": "12×330 ml",
    "desc": "Natúr gél, 12 kis kiszerelés",
    "wholesale": 45114,
-   "retail": 64444
+   "retail": 64444,
+   "ic": "multi"
   },
   {
    "id": "aloe-berry-nectar-12-330-ml",
@@ -184,7 +191,8 @@ window.FV_CATALOG= {
    "size": "12×330 ml",
    "desc": "Áfonyás ivólé, 12 kis kiszerelés",
    "wholesale": 45114,
-   "retail": 64444
+   "retail": 64444,
+   "ic": "multi"
   },
   {
    "id": "aloe-peaches-12-330-ml",
@@ -200,7 +208,8 @@ window.FV_CATALOG= {
    "size": "12×330 ml",
    "desc": "Őszibarackos ivólé, 12 kis kiszerelés",
    "wholesale": 45114,
-   "retail": 64444
+   "retail": 64444,
+   "ic": "multi"
   },
   {
    "id": "4-pack-aloe-vera-gel",
@@ -218,7 +227,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Natúr gél, 4 db",
    "wholesale": 45100,
-   "retail": 64430
+   "retail": 64430,
+   "ic": "multi"
   },
   {
    "id": "4-pack-aloe-berry-nectar",
@@ -235,7 +245,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Áfonyás ivólé, 4 db",
    "wholesale": 45100,
-   "retail": 64430
+   "retail": 64430,
+   "ic": "multi"
   },
   {
    "id": "4-pack-aloe-peaches",
@@ -251,7 +262,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Őszibarackos ivólé, 4 db",
    "wholesale": 45100,
-   "retail": 64430
+   "retail": 64430,
+   "ic": "multi"
   },
   {
    "id": "4-pack-aloe-mango",
@@ -266,7 +278,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Mangós ivólé, 4 db",
    "wholesale": 45100,
-   "retail": 64430
+   "retail": 64430,
+   "ic": "multi"
   },
   {
    "id": "4-pack-forever-freedom",
@@ -284,7 +297,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Freedom ivólé, 4 db",
    "wholesale": 61570,
-   "retail": 87957
+   "retail": 87957,
+   "ic": "multi"
   },
   {
    "id": "4-pack-aloe-combo",
@@ -295,7 +309,8 @@ window.FV_CATALOG= {
    "size": "4×1 liter",
    "desc": "Gél, Berry, Peaches és Mango ivólé vegyesen",
    "wholesale": 45100,
-   "retail": 64430
+   "retail": 64430,
+   "ic": "multi"
   },
   {
    "id": "forever-bee-honey",
@@ -309,7 +324,8 @@ window.FV_CATALOG= {
    "size": "500 g",
    "desc": "Méz",
    "wholesale": 7492,
-   "retail": 10698
+   "retail": 10698,
+   "ic": "honey"
   },
   {
    "id": "forever-bee-pollen",
@@ -323,7 +339,8 @@ window.FV_CATALOG= {
    "size": "100 db",
    "desc": "Virágpor tabletta",
    "wholesale": 6805,
-   "retail": 9716
+   "retail": 9716,
+   "ic": "tub"
   },
   {
    "id": "forever-bee-propolis",
@@ -337,7 +354,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Propolisz tabletta",
    "wholesale": 14212,
-   "retail": 20302
+   "retail": 20302,
+   "ic": "tub"
   },
   {
    "id": "forever-royal-jelly",
@@ -351,7 +369,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Méhpempő tabletta",
    "wholesale": 14712,
-   "retail": 21017
+   "retail": 21017,
+   "ic": "tub"
   },
   {
    "id": "forever-daily",
@@ -365,7 +384,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Napi vitamin tabletta",
    "wholesale": 7735,
-   "retail": 11044
+   "retail": 11044,
+   "ic": "tub"
   },
   {
    "id": "forever-kids",
@@ -381,7 +401,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Multivitamin rágótabletta gyerekeknek",
    "wholesale": 4861,
-   "retail": 6940
+   "retail": 6940,
+   "ic": "tub"
   },
   {
    "id": "forever-absorbent-c",
@@ -395,7 +416,8 @@ window.FV_CATALOG= {
    "size": "100 db",
    "desc": "C-vitamin rágótabletta",
    "wholesale": 7824,
-   "retail": 11179
+   "retail": 11179,
+   "ic": "tub"
   },
   {
    "id": "forever-absorbent-d",
@@ -410,7 +432,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "D- és E-vitamin rágótabletta",
    "wholesale": 4884,
-   "retail": 6978
+   "retail": 6978,
+   "ic": "tub"
   },
   {
    "id": "forever-active-pro-b",
@@ -425,7 +448,8 @@ window.FV_CATALOG= {
    "size": "30 db",
    "desc": "Probiotikum kapszula",
    "wholesale": 13633,
-   "retail": 19470
+   "retail": 19470,
+   "ic": "tub"
   },
   {
    "id": "forever-arctic-sea",
@@ -440,7 +464,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Halolaj, tintahal, olívaolaj",
    "wholesale": 12647,
-   "retail": 18063
+   "retail": 18063,
+   "ic": "tub"
   },
   {
    "id": "forever-b12-plus",
@@ -456,7 +481,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "B12-vitamin és folsav",
    "wholesale": 6856,
-   "retail": 9791
+   "retail": 9791,
+   "ic": "tub"
   },
   {
    "id": "forever-calcium",
@@ -471,7 +497,8 @@ window.FV_CATALOG= {
    "size": "90 db",
    "desc": "Kalcium tabletta",
    "wholesale": 10787,
-   "retail": 15404
+   "retail": 15404,
+   "ic": "tub"
   },
   {
    "id": "forever-cardiohealth",
@@ -487,7 +514,8 @@ window.FV_CATALOG= {
    "size": "30×3,5 g",
    "desc": "Koenzim Q10",
    "wholesale": 11095,
-   "retail": 15848
+   "retail": 15848,
+   "ic": "sachet"
   },
   {
    "id": "forever-esm-complex",
@@ -502,7 +530,8 @@ window.FV_CATALOG= {
    "size": "90 db",
    "desc": "Tojáshéj-membrán",
    "wholesale": 23733,
-   "retail": 36188
+   "retail": 36188,
+   "ic": "tub"
   },
   {
    "id": "forever-fields-of-greens",
@@ -518,7 +547,8 @@ window.FV_CATALOG= {
    "size": "80 db",
    "desc": "Zöldség alapú tabletta",
    "wholesale": 5384,
-   "retail": 7688
+   "retail": 7688,
+   "ic": "tub"
   },
   {
    "id": "forever-supergreens",
@@ -527,7 +557,8 @@ window.FV_CATALOG= {
    "aliases": [
     "zöldpor"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "sachet"
   },
   {
    "id": "forever-garlic-thyme",
@@ -542,7 +573,8 @@ window.FV_CATALOG= {
    "size": "100 db",
    "desc": "Fokhagyma-kakukkfű kapszula",
    "wholesale": 8099,
-   "retail": 11567
+   "retail": 11567,
+   "ic": "tub"
   },
   {
    "id": "forever-immublend",
@@ -556,7 +588,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Immunerősítő tabletta",
    "wholesale": 9525,
-   "retail": 13605
+   "retail": 13605,
+   "ic": "tub"
   },
   {
    "id": "forever-immune-gummy",
@@ -571,7 +604,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Gumivitamin",
    "wholesale": 12693,
-   "retail": 18129
+   "retail": 18129,
+   "ic": "tub"
   },
   {
    "id": "forever-ivision",
@@ -586,7 +620,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Lutein tartalmú tabletta",
    "wholesale": 13025,
-   "retail": 18610
+   "retail": 18610,
+   "ic": "tub"
   },
   {
    "id": "forever-lycium-plus",
@@ -600,7 +635,8 @@ window.FV_CATALOG= {
    "size": "100 db",
    "desc": "Antioxidáns tabletta",
    "wholesale": 14745,
-   "retail": 21059
+   "retail": 21059,
+   "ic": "tub"
   },
   {
    "id": "forever-multi-maca",
@@ -614,7 +650,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Vitalizáló tabletta (maca)",
    "wholesale": 11950,
-   "retail": 18391
+   "retail": 18391,
+   "ic": "tub"
   },
   {
    "id": "forever-nature-min",
@@ -629,7 +666,8 @@ window.FV_CATALOG= {
    "size": "180 db",
    "desc": "Ásványi anyag tabletta",
    "wholesale": 8099,
-   "retail": 11567
+   "retail": 11567,
+   "ic": "tub"
   },
   {
    "id": "forever-vitamin-c",
@@ -640,7 +678,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Nappali tápláló arctej",
    "wholesale": 16979,
-   "retail": 24251
+   "retail": 24251,
+   "ic": "dropper"
   },
   {
    "id": "forever-active-ha",
@@ -655,7 +694,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Hialuronsav kapszula",
    "wholesale": 13446,
-   "retail": 19208
+   "retail": 19208,
+   "ic": "tub"
   },
   {
    "id": "forever-aloeturm",
@@ -669,7 +709,8 @@ window.FV_CATALOG= {
    "size": "10 db",
    "desc": "Kurkuma-cink pasztilla",
    "wholesale": 2234,
-   "retail": 3187
+   "retail": 3187,
+   "ic": "sachet"
   },
   {
    "id": "forever-marine-collagen",
@@ -683,13 +724,15 @@ window.FV_CATALOG= {
    "size": "30×15 ml",
    "desc": "Tengeri kollagén",
    "wholesale": 29439,
-   "retail": 42053
+   "retail": 42053,
+   "ic": "sachet"
   },
   {
    "id": "forever-mor",
    "name": "Forever MÓR",
    "cat": "kieg",
-   "notInList": true
+   "notInList": true,
+   "ic": "bottle"
   },
   {
    "id": "argi",
@@ -704,7 +747,8 @@ window.FV_CATALOG= {
    "size": "30×10 g",
    "desc": "L-arginin italpor",
    "wholesale": 24452,
-   "retail": 34930
+   "retail": 34930,
+   "ic": "sachet"
   },
   {
    "id": "forever-focus",
@@ -718,7 +762,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Agyi vérellátást serkentő kapszula",
    "wholesale": 30075,
-   "retail": 42960
+   "retail": 42960,
+   "ic": "tub"
   },
   {
    "id": "forever-malosi",
@@ -734,7 +779,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Férfi parfüm",
    "wholesale": 11492,
-   "retail": 16414
+   "retail": 16414,
+   "ic": "perfume"
   },
   {
    "id": "forever-alofa",
@@ -750,7 +796,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Női parfüm",
    "wholesale": 11492,
-   "retail": 16414
+   "retail": 16414,
+   "ic": "perfume"
   },
   {
    "id": "forever-lite-ultra-csokolade",
@@ -766,7 +813,8 @@ window.FV_CATALOG= {
    "size": "375 g",
    "desc": "Csokoládés shake Aminoteinnel",
    "wholesale": 9698,
-   "retail": 13853
+   "retail": 13853,
+   "ic": "tub"
   },
   {
    "id": "forever-lite-ultra-vanilia",
@@ -782,7 +830,8 @@ window.FV_CATALOG= {
    "size": "375 g",
    "desc": "Vaníliás shake Aminoteinnel",
    "wholesale": 9698,
-   "retail": 13853
+   "retail": 13853,
+   "ic": "tub"
   },
   {
    "id": "forever-plant-protein",
@@ -798,7 +847,8 @@ window.FV_CATALOG= {
    "size": "15×26 g",
    "desc": "Növényi fehérjepor",
    "wholesale": 20078,
-   "retail": 28677
+   "retail": 28677,
+   "ic": "sachet"
   },
   {
    "id": "forever-fiber",
@@ -813,7 +863,8 @@ window.FV_CATALOG= {
    "size": "30×29 g",
    "desc": "Gluténmentes, oldódó rost",
    "wholesale": 11661,
-   "retail": 16652
+   "retail": 16652,
+   "ic": "sachet"
   },
   {
    "id": "forever-garcinia-plus",
@@ -827,7 +878,8 @@ window.FV_CATALOG= {
    "size": "70 db",
    "desc": "Garcinia cambogia kapszula",
    "wholesale": 14745,
-   "retail": 21059
+   "retail": 21059,
+   "ic": "tub"
   },
   {
    "id": "forever-therm",
@@ -842,7 +894,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Anyagcsere, energiatermelés",
    "wholesale": 13404,
-   "retail": 19148
+   "retail": 19148,
+   "ic": "tub"
   },
   {
    "id": "forever-lean",
@@ -853,7 +906,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Rost és króm kapszula",
    "wholesale": 13502,
-   "retail": 19283
+   "retail": 19283,
+   "ic": "tub"
   },
   {
    "id": "forever-sensatiable",
@@ -864,7 +918,8 @@ window.FV_CATALOG= {
    "size": "64 db",
    "desc": "Fehérje tabletta",
    "wholesale": 9006,
-   "retail": 12862
+   "retail": 12862,
+   "ic": "tub"
   },
   {
    "id": "forever-fastbreak",
@@ -879,7 +934,8 @@ window.FV_CATALOG= {
    "size": "57 g",
    "desc": "Energiaszelet",
    "wholesale": 1650,
-   "retail": 2355
+   "retail": 2355,
+   "ic": "bar"
   },
   {
    "id": "fab-forever-active-boost",
@@ -893,7 +949,8 @@ window.FV_CATALOG= {
    "size": "269 ml",
    "desc": "FAB energiaital",
    "wholesale": 1421,
-   "retail": 2024
+   "retail": 2024,
+   "ic": "can"
   },
   {
    "id": "fab-x-forever-active-boost",
@@ -908,7 +965,8 @@ window.FV_CATALOG= {
    "size": "250 ml",
    "desc": "FAB-X energiaital, 0 kalória",
    "wholesale": 1411,
-   "retail": 2014
+   "retail": 2014,
+   "ic": "can"
   },
   {
    "id": "dx4",
@@ -922,7 +980,8 @@ window.FV_CATALOG= {
    "size": "6 db/csomag",
    "desc": "Testkiegyensúlyozó csomag",
    "wholesale": 50419,
-   "retail": 72025
+   "retail": 72025,
+   "ic": "box"
   },
   {
    "id": "sonya-refreshing-gel-cleanser",
@@ -931,7 +990,8 @@ window.FV_CATALOG= {
    "aliases": [
     "arclemosó"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "pump"
   },
   {
    "id": "sonya-soothing-gel-moisturizer",
@@ -941,13 +1001,15 @@ window.FV_CATALOG= {
     "arckrém",
     "hidratáló"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "pump"
   },
   {
    "id": "sonya-illuminating-gel",
    "name": "Sonya Illuminating Gel",
    "cat": "arc",
-   "notInList": true
+   "notInList": true,
+   "ic": "dropper"
   },
   {
    "id": "sonya-refining-gel-mask",
@@ -961,13 +1023,15 @@ window.FV_CATALOG= {
    "size": "59 ml",
    "desc": "Bőrtápláló gél maszk",
    "wholesale": 8716,
-   "retail": 12450
+   "retail": 12450,
+   "ic": "tube"
   },
   {
    "id": "sonya-daily-skincare-system",
    "name": "Sonya Daily Skincare System",
    "cat": "arc",
-   "notInList": true
+   "notInList": true,
+   "ic": "box"
   },
   {
    "id": "infinite-hydrating-cleanser",
@@ -981,7 +1045,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Hidratáló arctisztító",
    "wholesale": 9730,
-   "retail": 13899
+   "retail": 13899,
+   "ic": "pump"
   },
   {
    "id": "infinite-firming-serum",
@@ -996,7 +1061,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Bőrfeszesítő szérum",
    "wholesale": 19246,
-   "retail": 27490
+   "retail": 27490,
+   "ic": "dropper"
   },
   {
    "id": "infinite-restoring-cream",
@@ -1011,7 +1077,8 @@ window.FV_CATALOG= {
    "size": "48,2 g",
    "desc": "Éjszakai regeneráló krém",
    "wholesale": 21466,
-   "retail": 30663
+   "retail": 30663,
+   "ic": "jar"
   },
   {
    "id": "infinite-collagen-ceramide",
@@ -1022,7 +1089,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Kollagén-ceramid tabletta",
    "wholesale": 19148,
-   "retail": 27355
+   "retail": 27355,
+   "ic": "tube"
   },
   {
    "id": "infinite-skin-care-kit",
@@ -1033,7 +1101,8 @@ window.FV_CATALOG= {
    "size": "4 db",
    "desc": "Bőrápoló készlet",
    "wholesale": 64767,
-   "retail": 92519
+   "retail": 92519,
+   "ic": "box"
   },
   {
    "id": "logic-aloe-gel-cleanser",
@@ -1047,7 +1116,8 @@ window.FV_CATALOG= {
    "size": "88 ml",
    "desc": "Arctisztító gél",
    "wholesale": 8576,
-   "retail": 12250
+   "retail": 12250,
+   "ic": "pump"
   },
   {
    "id": "logic-balancing-aloe-essence",
@@ -1062,7 +1132,8 @@ window.FV_CATALOG= {
    "size": "73 ml",
    "desc": "Kiegyensúlyozó arctonik",
    "wholesale": 8235,
-   "retail": 11759
+   "retail": 11759,
+   "ic": "dropper"
   },
   {
    "id": "logic-soothing-gel-moisturizer",
@@ -1077,7 +1148,8 @@ window.FV_CATALOG= {
    "size": "59 ml",
    "desc": "Nyugtató-hidratáló gél",
    "wholesale": 9090,
-   "retail": 12983
+   "retail": 12983,
+   "ic": "tube"
   },
   {
    "id": "logic-skin-care-kit",
@@ -1088,7 +1160,8 @@ window.FV_CATALOG= {
    "size": "3 db",
    "desc": "Bőrápoló rendszer",
    "wholesale": 23578,
-   "retail": 33683
+   "retail": 33683,
+   "ic": "box"
   },
   {
    "id": "balancing-toner",
@@ -1098,7 +1171,8 @@ window.FV_CATALOG= {
     "tonik",
     "arcvíz"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "spray"
   },
   {
    "id": "awakening-eye-cream",
@@ -1113,7 +1187,8 @@ window.FV_CATALOG= {
    "size": "21 g",
    "desc": "Szemkörnyékápoló",
    "wholesale": 6758,
-   "retail": 9651
+   "retail": 9651,
+   "ic": "tube"
   },
   {
    "id": "hydrating-serum",
@@ -1127,7 +1202,8 @@ window.FV_CATALOG= {
    "size": "50 ml",
    "desc": "Hidratáló szérum",
    "wholesale": 12605,
-   "retail": 18003
+   "retail": 18003,
+   "ic": "dropper"
   },
   {
    "id": "protecting-day-lotion",
@@ -1142,7 +1218,8 @@ window.FV_CATALOG= {
    "size": "60 ml",
    "desc": "Nappali krém, 20-as faktor",
    "wholesale": 12521,
-   "retail": 17881
+   "retail": 17881,
+   "ic": "tube"
   },
   {
    "id": "renewing-skin-creme",
@@ -1157,7 +1234,8 @@ window.FV_CATALOG= {
    "size": "56,7 g",
    "desc": "Arckrém",
    "wholesale": 14712,
-   "retail": 21017
+   "retail": 21017,
+   "ic": "jar"
   },
   {
    "id": "smoothing-exfoliator",
@@ -1172,13 +1250,15 @@ window.FV_CATALOG= {
    "size": "60 ml",
    "desc": "Arcradír",
    "wholesale": 6758,
-   "retail": 9651
+   "retail": 9651,
+   "ic": "tube"
   },
   {
    "id": "r3-factor",
    "name": "R3 Factor",
    "cat": "arc",
-   "notInList": true
+   "notInList": true,
+   "ic": "dropper"
   },
   {
    "id": "forever-bakuchiol",
@@ -1189,7 +1269,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Éjszakai tápláló arctej",
    "wholesale": 16979,
-   "retail": 24251
+   "retail": 24251,
+   "ic": "dropper"
   },
   {
    "id": "aloe-bio-cellulose-mask",
@@ -1204,7 +1285,8 @@ window.FV_CATALOG= {
    "size": "3×25 g",
    "desc": "Aloe bio-cellulóz arcmaszk",
    "wholesale": 10889,
-   "retail": 15554
+   "retail": 15554,
+   "ic": "mask"
   },
   {
    "id": "tightening-mask-powder",
@@ -1213,7 +1295,8 @@ window.FV_CATALOG= {
    "aliases": [
     "arcmaszk"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "jar"
   },
   {
    "id": "aloe-activator",
@@ -1228,7 +1311,8 @@ window.FV_CATALOG= {
    "size": "130 ml",
    "desc": "Arctisztító és frissítő tonik",
    "wholesale": 5094,
-   "retail": 7277
+   "retail": 7277,
+   "ic": "spray"
   },
   {
    "id": "replenishing-skin-oil",
@@ -1242,7 +1326,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Arcolaj",
    "wholesale": 10375,
-   "retail": 14820
+   "retail": 14820,
+   "ic": "dropper"
   },
   {
    "id": "aloe-vera-gelly",
@@ -1258,7 +1343,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Bőrregeneráló zselé",
    "wholesale": 6632,
-   "retail": 9469
+   "retail": 9469,
+   "ic": "tube"
   },
   {
    "id": "aloe-first",
@@ -1273,7 +1359,8 @@ window.FV_CATALOG= {
    "size": "473 ml",
    "desc": "Bőrtápláló spray",
    "wholesale": 8819,
-   "retail": 12595
+   "retail": 12595,
+   "ic": "spray"
   },
   {
    "id": "aloe-propolis-creme",
@@ -1287,7 +1374,8 @@ window.FV_CATALOG= {
    "size": "113 g",
    "desc": "Propolisz krém",
    "wholesale": 8819,
-   "retail": 12595
+   "retail": 12595,
+   "ic": "tube"
   },
   {
    "id": "aloe-msm-gel",
@@ -1302,7 +1390,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Ízületi zselé",
    "wholesale": 10287,
-   "retail": 14694
+   "retail": 14694,
+   "ic": "tube"
   },
   {
    "id": "aloe-cooling-lotion",
@@ -1316,7 +1405,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Hűsítő krém",
    "wholesale": 5407,
-   "retail": 7721
+   "retail": 7721,
+   "ic": "tube"
   },
   {
    "id": "aloe-moisturizing-lotion",
@@ -1330,7 +1420,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Hidratáló krém",
    "wholesale": 6632,
-   "retail": 9469
+   "retail": 9469,
+   "ic": "tube"
   },
   {
    "id": "aloe-body-lotion",
@@ -1344,7 +1435,8 @@ window.FV_CATALOG= {
    "size": "236 ml",
    "desc": "Aloe testápoló",
    "wholesale": 8193,
-   "retail": 11703
+   "retail": 11703,
+   "ic": "pump"
   },
   {
    "id": "aloe-deep-moisturizing-cream",
@@ -1358,7 +1450,8 @@ window.FV_CATALOG= {
    "size": "71 g",
    "desc": "Mélyhidratáló krém",
    "wholesale": 11404,
-   "retail": 16287
+   "retail": 16287,
+   "ic": "jar"
   },
   {
    "id": "aloe-body-wash",
@@ -1372,7 +1465,8 @@ window.FV_CATALOG= {
    "size": "236 ml",
    "desc": "Hidratáló tusfürdő",
    "wholesale": 8104,
-   "retail": 11577
+   "retail": 11577,
+   "ic": "pump"
   },
   {
    "id": "forever-aloe-liquid-soap",
@@ -1386,7 +1480,8 @@ window.FV_CATALOG= {
    "size": "473 ml",
    "desc": "Aloe folyékony szappan",
    "wholesale": 6968,
-   "retail": 9955
+   "retail": 9955,
+   "ic": "pump"
   },
   {
    "id": "aloe-avocado-face-body-soap",
@@ -1401,7 +1496,8 @@ window.FV_CATALOG= {
    "size": "142 g",
    "desc": "Avokádó-vaj szappan",
    "wholesale": 2173,
-   "retail": 3103
+   "retail": 3103,
+   "ic": "soap"
   },
   {
    "id": "forever-aloe-scrub",
@@ -1416,7 +1512,8 @@ window.FV_CATALOG= {
    "size": "99 g",
    "desc": "Bőrradír",
    "wholesale": 6996,
-   "retail": 9992
+   "retail": 9992,
+   "ic": "tube"
   },
   {
    "id": "aloe-lips-with-jojoba",
@@ -1431,7 +1528,8 @@ window.FV_CATALOG= {
    "size": "4,2 g",
    "desc": "Ajakápoló",
    "wholesale": 1552,
-   "retail": 2215
+   "retail": 2215,
+   "ic": "stick"
   },
   {
    "id": "aloe-sunscreen",
@@ -1446,7 +1544,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Naptej, 30-as faktor",
    "wholesale": 7702,
-   "retail": 11002
+   "retail": 11002,
+   "ic": "tube"
   },
   {
    "id": "aloe-ever-shield-deodorant",
@@ -1461,7 +1560,8 @@ window.FV_CATALOG= {
    "size": "92 g",
    "desc": "Dezodor",
    "wholesale": 3206,
-   "retail": 4580
+   "retail": 4580,
+   "ic": "stick"
   },
   {
    "id": "forever-hand-sanitizer",
@@ -1470,7 +1570,8 @@ window.FV_CATALOG= {
    "aliases": [
     "kézfertőtlenítő"
    ],
-   "notInList": true
+   "notInList": true,
+   "ic": "tube"
   },
   {
    "id": "gentleman-s-pride",
@@ -1485,7 +1586,8 @@ window.FV_CATALOG= {
    "size": "118 ml",
    "desc": "Borotválkozás utáni arctej",
    "wholesale": 6637,
-   "retail": 9483
+   "retail": 9483,
+   "ic": "tube"
   },
   {
    "id": "aloe-jojoba-shampoo",
@@ -1499,7 +1601,8 @@ window.FV_CATALOG= {
    "size": "296 ml",
    "desc": "Jojoba sampon",
    "wholesale": 7856,
-   "retail": 11221
+   "retail": 11221,
+   "ic": "pump"
   },
   {
    "id": "aloe-jojoba-conditioner",
@@ -1514,7 +1617,8 @@ window.FV_CATALOG= {
    "size": "296 ml",
    "desc": "Hajkondicionáló",
    "wholesale": 8394,
-   "retail": 11988
+   "retail": 11988,
+   "ic": "pump"
   },
   {
    "id": "nourishing-hair-oil",
@@ -1528,7 +1632,8 @@ window.FV_CATALOG= {
    "size": "30 ml",
    "desc": "Tápláló hajolaj",
    "wholesale": 9520,
-   "retail": 13596
+   "retail": 13596,
+   "ic": "dropper"
   },
   {
    "id": "forever-bright-toothgel",
@@ -1542,7 +1647,8 @@ window.FV_CATALOG= {
    "size": "130 g",
    "desc": "Fogkrém",
    "wholesale": 3402,
-   "retail": 4861
+   "retail": 4861,
+   "ic": "tube"
   },
   {
    "id": "c9-csomag",
@@ -1557,7 +1663,8 @@ window.FV_CATALOG= {
    "size": "4 db/csomag",
    "desc": "9 napos tisztító csomag",
    "wholesale": 45124,
-   "retail": 64458
+   "retail": 64458,
+   "ic": "box"
   },
   {
    "id": "f15-beginner-kezdo",
@@ -1571,7 +1678,8 @@ window.FV_CATALOG= {
    "size": "4 db/csomag",
    "desc": "Fitness program (vanília / csokoládé)",
    "wholesale": 58509,
-   "retail": 83583
+   "retail": 83583,
+   "ic": "box"
   },
   {
    "id": "f15-intermediate-kozephalado",
@@ -1585,7 +1693,8 @@ window.FV_CATALOG= {
    "size": "4 db/csomag",
    "desc": "Fitness program (vanília / csokoládé)",
    "wholesale": 58509,
-   "retail": 83583
+   "retail": 83583,
+   "ic": "box"
   },
   {
    "id": "f15-advanced-halado",
@@ -1599,7 +1708,8 @@ window.FV_CATALOG= {
    "size": "4 db/csomag",
    "desc": "Fitness program (vanília / csokoládé)",
    "wholesale": 58509,
-   "retail": 83583
+   "retail": 83583,
+   "ic": "box"
   },
   {
    "id": "vital-csomag",
@@ -1617,7 +1727,8 @@ window.FV_CATALOG= {
    "size": "1 doboz",
    "desc": "Vital⁵ doboz (8 db)",
    "wholesale": 92257,
-   "retail": 131791
+   "retail": 131791,
+   "ic": "box"
   },
   {
    "id": "start-your-journey-csomag",
@@ -1634,7 +1745,8 @@ window.FV_CATALOG= {
    "desc": "Mintakollekció (13 db) – csak csatlakozáskor / Diszkont szinten",
    "wholesale": 132398,
    "retail": 164160,
-   "noBonus": true
+   "noBonus": true,
+   "ic": "box"
   },
   {
    "id": "start-your-journey-sport",
@@ -1666,7 +1778,8 @@ window.FV_CATALOG= {
    "added": "2026-12-05",
    "wholesale": 132398,
    "retail": 164160,
-   "noBonus": true
+   "noBonus": true,
+   "ic": "box"
   },
   {
    "id": "start-your-journey-skin",
@@ -1697,7 +1810,8 @@ window.FV_CATALOG= {
    "added": "2026-12-05",
    "wholesale": 132398,
    "retail": 164160,
-   "noBonus": true
+   "noBonus": true,
+   "ic": "box"
   },
   {
    "id": "a-touch-of-forever-combo-pak",
@@ -1742,7 +1856,8 @@ window.FV_CATALOG= {
    "size": "1 doboz",
    "desc": "Mintakollekció (29 db)",
    "wholesale": 196389,
-   "retail": 280556
+   "retail": 280556,
+   "ic": "box"
   },
   {
    "id": "argi-aloe-mini-tripack",
@@ -1753,7 +1868,8 @@ window.FV_CATALOG= {
    "size": "1 doboz",
    "desc": "L-arginin és natúr gél mini csomag",
    "wholesale": 13731,
-   "retail": 19610
+   "retail": 19610,
+   "ic": "box"
   },
   {
    "id": "forever-algal-omega",
@@ -1769,7 +1885,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Alga alapú omega kapszula",
    "wholesale": 12647,
-   "retail": 18063
+   "retail": 18063,
+   "ic": "tub"
   },
   {
    "id": "vitlize-mens",
@@ -1783,7 +1900,8 @@ window.FV_CATALOG= {
    "size": "60 db",
    "desc": "Vitalizáló férfiaknak",
    "wholesale": 11936,
-   "retail": 17054
+   "retail": 17054,
+   "ic": "tub"
   },
   {
    "id": "vitlize-womens",
@@ -1797,7 +1915,8 @@ window.FV_CATALOG= {
    "size": "120 db",
    "desc": "Vitalizáló nőknek",
    "wholesale": 12235,
-   "retail": 17475
+   "retail": 17475,
+   "ic": "tub"
   },
   {
    "id": "forever-aloeturm-10-pack",
@@ -1811,7 +1930,8 @@ window.FV_CATALOG= {
    "size": "10×10 db",
    "desc": "Kurkuma-cink pasztilla, 10 csomag",
    "wholesale": 21204,
-   "retail": 30290
+   "retail": 30290,
+   "ic": "sachet"
   },
   {
    "id": "forever-vitamin-c-bakuchiol",
@@ -1822,7 +1942,8 @@ window.FV_CATALOG= {
    "size": "2×30 ml",
    "desc": "Nappali és éjszakai tápláló arctej",
    "wholesale": 32238,
-   "retail": 46054
+   "retail": 46054,
+   "ic": "dropper"
   },
   {
    "id": "retail-pak",
@@ -1837,7 +1958,8 @@ window.FV_CATALOG= {
    "size": "1 doboz",
    "desc": "Mintakollekció (24 db)",
    "wholesale": 184906,
-   "retail": 264152
+   "retail": 264152,
+   "ic": "box"
   },
   {
    "id": "vital-5-freedom",
@@ -1855,7 +1977,8 @@ window.FV_CATALOG= {
    "size": "1 doboz",
    "desc": "Vital⁵ doboz (8 db), Freedom változat",
    "wholesale": 106553,
-   "retail": 152214
+   "retail": 152214,
+   "ic": "box"
   },
   {
    "id": "forever-aloe-liquid-soap-termekminta",
@@ -1868,7 +1991,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-jojoba-shampoo-termekminta",
@@ -1881,7 +2005,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-jojoba-conditioner-termekminta",
@@ -1893,7 +2018,8 @@ window.FV_CATALOG= {
     "termékminta"
    ],
    "desc": "Termékminta (tasak)",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-bright-toothgel-termekminta",
@@ -1906,7 +2032,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "6,5 g",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-propolis-creme-termekminta",
@@ -1919,7 +2046,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-vera-gelly-termekminta",
@@ -1932,7 +2060,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-moisturizing-lotion-termekminta",
@@ -1945,7 +2074,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "forever-aloe-cooling-lotion-termekminta",
@@ -1958,7 +2088,8 @@ window.FV_CATALOG= {
    ],
    "desc": "Termékminta (tasak)",
    "size": "5 ml",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "sample"
   },
   {
    "id": "gel-kulcstarto",
@@ -1967,7 +2098,8 @@ window.FV_CATALOG= {
    "aliases": [
     "kulcstartó"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "key"
   },
   {
    "id": "freedom-kulcstarto",
@@ -1976,7 +2108,8 @@ window.FV_CATALOG= {
    "aliases": [
     "kulcstartó"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "key"
   },
   {
    "id": "forever-black-hataridonaplo",
@@ -1986,7 +2119,8 @@ window.FV_CATALOG= {
     "naptár",
     "napló"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "forever-eagle-hataridonaplo",
@@ -1996,7 +2130,8 @@ window.FV_CATALOG= {
     "naptár",
     "napló"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "fiber-fusion-dropcard",
@@ -2005,7 +2140,8 @@ window.FV_CATALOG= {
    "aliases": [
     "kártya"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "c9-munkafuzet",
@@ -2016,7 +2152,8 @@ window.FV_CATALOG= {
     "katalógus"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "infinite-fuzet",
@@ -2027,7 +2164,8 @@ window.FV_CATALOG= {
     "katalógus"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "dx4-munkafuzet",
@@ -2037,7 +2175,8 @@ window.FV_CATALOG= {
     "füzet",
     "katalógus"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "success-fuzet",
@@ -2047,7 +2186,8 @@ window.FV_CATALOG= {
     "füzet",
     "katalógus"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "piros-jegyzetfuzet",
@@ -2058,7 +2198,8 @@ window.FV_CATALOG= {
     "jegyzet"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "book"
   },
   {
    "id": "forever-ajandektaska-kicsi",
@@ -2068,7 +2209,8 @@ window.FV_CATALOG= {
     "táska",
     "ajándék"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "forever-ajandektaska-nagy",
@@ -2078,7 +2220,8 @@ window.FV_CATALOG= {
     "táska",
     "ajándék"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "papirtaska-vmm",
@@ -2089,7 +2232,8 @@ window.FV_CATALOG= {
     "szatyor"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "papirtaska-nagy-forever-barna",
@@ -2100,7 +2244,8 @@ window.FV_CATALOG= {
     "szatyor"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "papirtaska-kicsi",
@@ -2111,7 +2256,8 @@ window.FV_CATALOG= {
     "szatyor"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "wmm-vaszontaska",
@@ -2122,7 +2268,8 @@ window.FV_CATALOG= {
     "szatyor"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bag"
   },
   {
    "id": "aloe-polo-noi",
@@ -2132,7 +2279,8 @@ window.FV_CATALOG= {
     "póló",
     "ruha"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "shirt"
   },
   {
    "id": "aloe-polo-ferfi",
@@ -2142,7 +2290,8 @@ window.FV_CATALOG= {
     "póló",
     "ruha"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "shirt"
   },
   {
    "id": "polar-pulover-noi",
@@ -2153,7 +2302,8 @@ window.FV_CATALOG= {
     "ruha"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "shirt"
   },
   {
    "id": "polar-pulover-ferfi",
@@ -2164,7 +2314,8 @@ window.FV_CATALOG= {
     "ruha"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "shirt"
   },
   {
    "id": "forever-szorofejes-flakon",
@@ -2175,7 +2326,8 @@ window.FV_CATALOG= {
     "spray"
    ],
    "size": "1 × 2 oz (kb. 60 ml)",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "spray"
   },
   {
    "id": "ezustszinu-adagolopumpas-flakon",
@@ -2185,7 +2337,8 @@ window.FV_CATALOG= {
     "flakon",
     "pumpa"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "pump"
   },
   {
    "id": "plant-to-product-shaker",
@@ -2195,7 +2348,8 @@ window.FV_CATALOG= {
     "shaker",
     "keverő"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "bottle"
   },
   {
    "id": "4cc-bronz-kituzo",
@@ -2205,7 +2359,8 @@ window.FV_CATALOG= {
     "kitűző"
    ],
    "size": "1 db",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "ic": "badge"
   },
   {
    "id": "teli-turbo-csomag",
@@ -2218,7 +2373,8 @@ window.FV_CATALOG= {
    "desc": "Szezonális (téli) egységcsomag a hivatalos webshopból – tartalma és pontértéke még nincs megadva",
    "added": "2026-12-05",
    "seasonal": true,
-   "expires": "2027-03-01"
+   "expires": "2027-03-01",
+   "ic": "box"
   },
   {
    "id": "mini-mano-csomag",
@@ -2231,7 +2387,8 @@ window.FV_CATALOG= {
    "desc": "Szezonális (téli) egységcsomag a hivatalos webshopból – tartalma és pontértéke még nincs megadva",
    "added": "2026-12-05",
    "seasonal": true,
-   "expires": "2027-03-01"
+   "expires": "2027-03-01",
+   "ic": "box"
   }
  ],
  "ccSource": "Forever Living Products Magyarország árlista, 2026. december",
