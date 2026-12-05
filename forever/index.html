@@ -152,7 +152,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <script>
 (function(){
 'use strict';
-var APP_V='1.6';
+var APP_V='1.7';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -362,10 +362,10 @@ function openProduct(id){var p=id?pmap()[id]:null;S.ui={pedit:id||null};
   openSheet(h)}
 
 // ---------- mentés / visszatöltés ----------
-function exportData(){var d=new Date(),name='forever-terv-'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.json';
+function exportData(quiet){var d=new Date(),name='forever-terv-'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.json';
   var blob=new Blob([JSON.stringify({app:'forever-tervezo',v:APP_V,saved:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
   var file=null;try{file=new File([blob],name,{type:'application/json'})}catch(e){}
-  function done(){S.set.lastBackup=Date.now();save();toast('Mentve');openSettings()}
+  function done(){S.set.lastBackup=Date.now();save();toast('Mentve');if(quiet)closeSheet();else openSettings()}
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(done).catch(function(e){if(e&&e.name!=='AbortError')dl()})}
   else dl();
   function dl(){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);done()}}
@@ -405,7 +405,10 @@ document.addEventListener('click',function(e){
     ask('Megrendelve?',avI.length+' tétel kerül az Előzmények közé, '+dfmt(dt)+' dátummal.'+(naI.length?' A nem elérhető tételek ('+naI.length+' db) „nem volt elérhető” jelöléssel szintén bekerülnek (nem számítanak bele semmibe), és a tervben is maradnak a következő alkalomra.':' A terv utána kiürül.'),'Igen, megrendeltem',function(){
       var oid=uid(),bak=JSON.stringify(S.cart);S.orders.unshift({id:oid,date:dt,items:avI.concat(naI).map(function(x){var r={pid:x.pid,qty:x.qty,who:x.who,price:x.price||null};if(x.na)r.na=1;return r}),done:Date.now()});
       S.orders.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});S.cart={date:'',items:naI};save();render();
-      toast('Rögzítve ✓','Visszavonás',function(){S.orders=S.orders.filter(function(x){return x.id!==oid});S.cart=JSON.parse(bak);S.set.view='terv';save();render();toast('Visszavonva – a tételek újra a tervben')})});return}
+      var undoFn=function(){S.orders=S.orders.filter(function(x){return x.id!==oid});S.cart=JSON.parse(bak);S.set.view='terv';save();render();toast('Visszavonva – a tételek újra a tervben')};
+      S.ui={undoLast:undoFn};var lb=S.set.lastBackup;openSheet('<div class="ph"><b>✅ Rögzítve az Előzményekben</b>'+XI+'</div><p style="margin:0">Készítsünk most biztonsági mentést? '+(lb?'(Legutóbbi: '+(function(x){return dfmt(x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()))})(new Date(lb))+')':'(Még nem volt mentés.)')+'</p><button class="go" id="bBkNow">💾 Mentés most (iCloud)</button><button class="sec" data-close>Most nem</button><button class="sec" id="bUndoLast">↩️ Mégsem rendeltem meg – visszavonás</button>')});return}
+  if(t.id==='bBkNow'){exportData(true);return}
+  if(t.id==='bUndoLast'){var uf=S.ui&&S.ui.undoLast;closeSheet();if(uf)uf();return}
   if(d.undo){var uo=S.orders.filter(function(x){return x.id===d.undo})[0];
     ask('Rendelés visszavonása?','A '+dfmt(uo.date)+'-i vásárlás törlődik az Előzményekből, a tételei visszakerülnek a tervbe'+(S.cart.items.length?' (a mostani terv tételei mellé)':'')+'.','Igen, visszavonom',function(){
       uo.items.forEach(function(x){var ex=S.cart.items.filter(function(y){return !y.na==!x.na&&y.pid===x.pid&&y.who===x.who})[0];if(ex){if(!x.na)ex.qty+=x.qty}else{var ni={id:uid(),pid:x.pid,qty:x.qty,who:x.who,price:x.price||null,added:Date.now()};if(x.na)ni.na=true;S.cart.items.push(ni)}});
