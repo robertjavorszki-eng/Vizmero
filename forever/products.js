@@ -1190,17 +1190,76 @@ window.FV_CATALOG= {
    "name": "Vital⁵ csomag (Gel / Berry / Peaches)",
    "cat": "csomag",
    "cc": 1.08,
-   "code": "456"
+   "code": "456",
+   "contents": [
+    "4× Aloe ital – a választott változat: Aloe Vera Gel, Aloe Berry Nectar vagy Aloe Peaches",
+    "Forever Arctic Sea Omega-3",
+    "Forever Pro-B Ultra",
+    "Argi+ (stick pack)",
+    "Forever Daily"
+   ]
   },
   {
    "id": "start-your-journey-csomag",
-   "name": "Start Your Journey csomag",
+   "name": "Start Your Journey Pak – Best Sellers",
    "cat": "csomag",
    "cc": 2.0,
    "code": "6931",
    "aliases": [
     "mintakollekció",
     "minta"
+   ],
+   "contents": []
+  },
+  {
+   "id": "start-your-journey-sport",
+   "name": "Start Your Journey Pak – Sport",
+   "cat": "csomag",
+   "cc": 2.0,
+   "code": "692",
+   "aliases": [
+    "mintakollekció",
+    "minta",
+    "sport csomag"
+   ],
+   "contents": [
+    "4× Aloe ital (4 Pack Aloe Combo: Gel, Berry Nectar, Peaches, Mango)",
+    "Argi+ (stick pack)",
+    "Forever Therm",
+    "Aloe First",
+    "Aloe Propolis Creme",
+    "Aloe Vera Gelly",
+    "Aloe Cooling Lotion",
+    "Forever Bright Toothgel",
+    "Aloe Ever-Shield Deodorant",
+    "Aloe Body Wash",
+    "Aloe Body Lotion",
+    "Aloe-Jojoba Shampoo"
+   ]
+  },
+  {
+   "id": "start-your-journey-skin",
+   "name": "Start Your Journey Pak – Skin",
+   "cat": "csomag",
+   "cc": 2.0,
+   "code": "694",
+   "aliases": [
+    "mintakollekció",
+    "minta",
+    "bőrápoló csomag"
+   ],
+   "contents": [
+    "4× Aloe ital (4 Pack Aloe Combo: Gel, Berry Nectar, Peaches, Mango)",
+    "Forever Marine Collagen",
+    "Aloe Bio-Cellulose Mask",
+    "Logic Aloe Gel Cleanser",
+    "Logic Balancing Aloe Essence",
+    "Logic Soothing Gel Moisturizer",
+    "Forever Bright Toothgel",
+    "Aloe Ever-Shield Deodorant",
+    "Aloe-Jojoba Shampoo",
+    "Aloe-Jojoba Conditioner",
+    "Forever Aloe Liquid Soap"
    ]
   },
   {
@@ -1212,6 +1271,36 @@ window.FV_CATALOG= {
    "aliases": [
     "mintakollekció",
     "minta"
+   ],
+   "contents": [
+    "Forever Aloe Vera Gel",
+    "Forever Freedom",
+    "Aloe Blossom Herbal Tea",
+    "Forever Nature-Min",
+    "Forever Arctic Sea Omega-3",
+    "Forever Absorbent-C",
+    "Forever Garlic-Thyme",
+    "Forever Kids",
+    "Forever Calcium",
+    "Forever Pro-B Ultra",
+    "Argi+ (stick pack)",
+    "Forever Daily",
+    "Forever Absorbent-D",
+    "Forever Bee Propolis",
+    "Forever Royal Jelly",
+    "Forever Therm",
+    "Forever Lite Ultra – vanília",
+    "Forever FastBreak",
+    "Aloe First",
+    "Aloe Propolis Creme",
+    "Aloe Vera Gelly",
+    "Aloe Cooling Lotion",
+    "Aloe Lips with Jojoba ×2",
+    "Forever Bright Toothgel",
+    "Aloe Ever-Shield Deodorant",
+    "Aloe-Jojoba Shampoo",
+    "Aloe-Jojoba Conditioner",
+    "Forever Aloe Liquid Soap"
    ]
   },
   {
@@ -1286,8 +1375,16 @@ window.FV_CATALOG= {
    "name": "Vital⁵ csomag (Freedom)",
    "cat": "csomag",
    "cc": 1.245,
-   "code": "459"
+   "code": "459",
+   "contents": [
+    "Forever Freedom ×4",
+    "Forever Arctic Sea Omega-3",
+    "Forever Pro-B Ultra",
+    "Argi+ (stick pack)",
+    "Forever Daily"
+   ]
   }
  ],
- "ccSource": "Forever Living Products Magyarország árlista, 2026. december"
+ "ccSource": "Forever Living Products Magyarország árlista, 2026. december",
+ "contentsSource": "Az árlista csomagjelölései alapján (1 = Touch of Forever, 2 = Vital⁵, 3 = Start Your Journey Sport, 4 = Start Your Journey Skin)"
 };
