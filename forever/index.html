@@ -248,7 +248,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.1';
+var APP_V='4.2';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -519,11 +519,13 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.concat(XLEVELS).map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
+  h+='<div class="lab">✨ Háttér-eltávolítás fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a fotó kivágásánál megjelenik egy „✨ Háttér eltávolítása” gomb. Az első használatkor a telefon egyszer letölt egy kb. 45 MB-os képfelismerő modellt (BRIA RMBG-1.4, a Hugging Face oldalról) a böngésző tárhelyére – utána netkapcsolat nélkül is megy, a kép nem hagyja el a telefont. Wi-Fi-n érdemes.</span><div class="seg"><button data-ai="1" aria-pressed="'+(!!s.bgAi)+'">Be</button><button data-ai="0" aria-pressed="'+(!s.bgAi)+'">Ki</button></div><span class="sm mut" id="aiSize"></span><button class="sec del" id="bAiDel">🗑️ Letöltött modell törlése</button></div>';
   h+='<div class="lab">Terméklista<span class="sm" style="font-weight:500">Utolsó frissítés: '+dfmt(CAT.updated)+'. A heti ellenőrzés után itt és a főoldalon jelzem, mi változott.</span><button class="sec" id="bChgAll">🆕 Frissítések megtekintése</button></div>';
   h+='<div class="lab">Termékkategóriák<span class="sm" style="font-weight:500">Sorrend, és hogy melyik látszik alapból, melyik a „Továbbiak” alatt.</span><button class="sec" id="bCats">📂 Kategóriák kezelése</button></div>';
   h+='<div class="lab">Becenevek, keresőszavak<span class="sm" style="font-weight:500">Itt az összes termék beceneveit egy helyen átnézheted és szerkesztheted.</span><button class="sec" id="bAlias">🏷️ Becenevek kezelése</button></div>';
   var hid=Object.keys(S.hidden).filter(function(k){return S.hidden[k]});
   if(hid.length)h+='<div class="lab">Elrejtett termékek<div class="col" style="gap:6px">'+hid.map(function(id){return '<div class="row"><span class="grow" style="font-weight:600;color:var(--ink)">'+esc(pname(id))+'</span><button class="chip" data-unhide="'+id+'">Visszaállít</button></div>'}).join('')+'</div></div>';
+  setTimeout(aiSizeShow,0);
   h+='<span class="sm mut">A terméklistát rendszeresen frissítem; amit te veszel fel vagy jelölsz meg, a telefonodon marad. v'+APP_V+'</span>';
   openSheet(h)}
 
@@ -580,6 +582,19 @@ function importData(f){var r=new FileReader();r.onload=function(){try{var j=JSON
 // ---------- saját termékfotó ----------
 var picIn=document.createElement('input');picIn.type='file';picIn.accept='image/*';picIn.style.display='none';document.body.appendChild(picIn);var picFor=null;
 picIn.addEventListener('change',function(){var f=picIn.files&&picIn.files[0];picIn.value='';if(!f||!picFor)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){cropOpen(picFor,im);URL.revokeObjectURL(u)};im.onerror=function(){toast('Ezt a képet nem sikerült megnyitni.')};im.src=u});
+var AI=null,AIC='transformers-cache';
+function aiSizeShow(){var e=document.getElementById('aiSize');if(!e||!window.caches)return;caches.has(AIC).then(function(h){if(!h){e.textContent='Most nincs letöltve modell.';return}
+  caches.open(AIC).then(function(c){return c.keys().then(function(ks){return Promise.all(ks.map(function(k){return c.match(k).then(function(r){return r?r.blob().then(function(b){return b.size}):0})}))})}).then(function(a){var t=a.reduce(function(x,y){return x+y},0);e.textContent='Letöltve: kb. '+Math.round(t/1048576)+' MB'})})}
+function aiDel(){AI=null;if(!window.caches){toast('Nincs mit törölni.');return}caches.delete(AIC).then(function(){toast('Modell törölve');aiSizeShow()})}
+function aiLoad(prog){if(AI)return AI;AI=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3').then(function(T){T.env.allowLocalModels=false;T.env.useBrowserCache=true;
+    var seen={};function cb(x){if(x.status==='progress'&&x.total){seen[x.file]=[x.loaded,x.total];var l=0,t=0;Object.keys(seen).forEach(function(k){l+=seen[k][0];t+=seen[k][1]});prog('Modell letöltése… '+Math.round(l/1048576)+' / '+Math.round(t/1048576)+' MB')}}
+    return Promise.all([T.AutoModel.from_pretrained('briaai/RMBG-1.4',{config:{model_type:'custom'},dtype:'q8',progress_callback:cb}),
+      T.AutoProcessor.from_pretrained('briaai/RMBG-1.4',{config:{do_normalize:true,do_pad:false,do_rescale:true,do_resize:true,image_mean:[.5,.5,.5],feature_extractor_type:'ImageFeatureExtractor',image_std:[1,1,1],resample:2,rescale_factor:1/255,size:{width:1024,height:1024}}})]).then(function(r){return {T:T,model:r[0],proc:r[1]}})});
+  AI.catch(function(){AI=null});return AI}
+function aiCut(im,prog){var M=1024,sc=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*sc),h=Math.round(im.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+  return aiLoad(prog).then(function(A){prog('Háttér eltávolítása… (pár másodperc)');return A.T.RawImage.fromURL(c.toDataURL('image/jpeg',.92)).then(function(ri){return A.proc(ri).then(function(pp){return A.model({input:pp.pixel_values})}).then(function(o){return A.T.RawImage.fromTensor(o.output[0].mul(255).to('uint8')).resize(w,h)})})}).then(function(mask){
+    var d=x.getImageData(0,0,w,h);for(var i=0;i<w*h;i++)d.data[i*4+3]=mask.data[i];x.putImageData(d,0,0);
+    return new Promise(function(res,rej){var n=new Image();n.onload=function(){res(n)};n.onerror=rej;n.src=c.toDataURL('image/png')})})}
 function analyze(im){var N=160,sc=N/Math.max(im.width,im.height),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc)),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
   var d;try{d=x.getImageData(0,0,w,h).data}catch(e){return {alpha:false,box:null}}
   var transp=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)transp++;var alpha=transp>w*h*.02;
@@ -596,8 +611,8 @@ function analyze(im){var N=160,sc=N/Math.max(im.width,im.height),w=Math.max(1,Ma
   var cx2=span(cols),cy2=span(rows),bw=(cx2[1]-cx2[0]+1)/w,bh=(cy2[1]-cy2[0]+1)/h;
   if(bw*bh>.92)return {alpha:alpha,box:null};
   var pad=.03;var bx={x:Math.max(0,cx2[0]/w-pad),y:Math.max(0,cy2[0]/h-pad)};bx.w=Math.min(1-bx.x,bw+2*pad);bx.h=Math.min(1-bx.y,bh+2*pad);return {alpha:alpha,box:bx}}
-function cropOpen(id,im){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</div><div class="sm mut">Húzd a képet, hogy a termék középre kerüljön; a csúszkával (vagy két ujjal) nagyíthatsz.</div><div class="crop" id="crop"><canvas id="cropC" width="600" height="600"></canvas></div><label class="lab">Nagyítás<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1"></label><div class="sm mut" id="cropInfo"></div><div class="row"><button class="sec" id="cropAuto">🎯 Auto</button><button class="sec" id="cropRe">🔄 Másik</button><button class="go" id="cropOk">✅ Kész</button></div>';
-  openSheet(h);var cv=document.getElementById('cropC'),cx=cv.getContext('2d'),W=600,base=Math.max(W/im.width,W/im.height),z=1,ox=0,oy=0,zs=document.getElementById('cropZ');
+function cropOpen(id,im,orig){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</div><div class="sm mut">Húzd a képet, hogy a termék középre kerüljön; a csúszkával (vagy két ujjal) nagyíthatsz.</div><div class="crop" id="crop"><canvas id="cropC" width="600" height="600"></canvas></div><label class="lab">Nagyítás<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1"></label><div class="sm mut" id="cropInfo"></div>'+(S.set.bgAi?'<div class="row"><button class="sec" id="cropAi">✨ Háttér eltávolítása</button></div>':'')+'<div class="row"><button class="sec" id="cropAuto">🎯 Auto</button><button class="sec" id="cropRe">🔄 Másik</button><button class="go" id="cropOk">✅ Kész</button></div>';
+  openSheet(h);S.ui={crop:id};var cv=document.getElementById('cropC'),cx=cv.getContext('2d'),W=600,base=Math.max(W/im.width,W/im.height),z=1,ox=0,oy=0,zs=document.getElementById('cropZ');
   function clamp(){var sw=im.width*base*z,sh=im.height*base*z;ox=Math.min(0,Math.max(W-sw,ox));oy=Math.min(0,Math.max(W-sh,oy))}
   var an=analyze(im),tr=an.alpha;if(tr)box0().classList.add('chk');
   function draw(){clamp();cx.clearRect(0,0,W,W);if(!tr){cx.fillStyle='#fff';cx.fillRect(0,0,W,W)}cx.drawImage(im,ox,oy,im.width*base*z,im.height*base*z)}
@@ -615,7 +630,10 @@ function cropOpen(id,im){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</di
     pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){var r=box.getBoundingClientRect();zoomTo(z*d/pd,((a.x+b.x)/2-r.left)*k(),((a.y+b.y)/2-r.top)*k())}pd=d});
   function up(e){delete pts[e.pointerId];pd=null}box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   box.addEventListener('wheel',function(e){e.preventDefault();var r=box.getBoundingClientRect();zoomTo(z*(e.deltaY<0?1.1:1/1.1),(e.clientX-r.left)*k(),(e.clientY-r.top)*k())},{passive:false});
-  document.getElementById('cropAuto').onclick=auto;document.getElementById('cropRe').onclick=function(){picFor=id;picIn.click()};
+  document.getElementById('cropAuto').onclick=auto;
+  var ab=document.getElementById('cropAi');if(ab){if(orig){ab.textContent='↩️ Eredeti kép (háttérrel)';ab.onclick=function(){cropOpen(id,orig)}}
+    else ab.onclick=function(){var inf=document.getElementById('cropInfo');ab.disabled=true;function pr(t){if(inf)inf.textContent=t}pr('Előkészítés…');
+      aiCut(im,pr).then(function(n){if(S.ui&&S.ui.crop===id)cropOpen(id,n,im)}).catch(function(e){ab.disabled=false;pr('Nem sikerült a háttér eltávolítása'+(navigator.onLine?'':' (nincs internet a modell letöltéséhez)')+'. Kézzel vágva továbbra is mentheted.');console.log(e)})}}document.getElementById('cropRe').onclick=function(){picFor=id;picIn.click()};
   document.getElementById('cropOk').onclick=function(){var o=document.createElement('canvas');o.width=o.height=160;var c2=o.getContext('2d');c2.imageSmoothingQuality='high';c2.drawImage(cv,0,0,160,160);
     var old=PICS[id];PICS[id]=tr?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.82);if(!savePics()){if(old)PICS[id]=old;else delete PICS[id];return}toast('Fotó mentve');render();openInfo(id)}}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-picset]');if(a){e.preventDefault();e.stopPropagation();picFor=a.dataset.picset;picIn.click();return}
@@ -687,6 +705,8 @@ document.addEventListener('click',function(e){
   if(d.pat!=null&&t.closest('#pane')){S.set.pattern=d.pat==='1';save();applyTheme();openSettings();return}
   if(d.lvl){S.set.level=d.lvl;save();render();openSettings();return}
   if(d.md){S.set.mode=d.md;save();applyTheme();openSettings();return}
+  if(d.ai!=null&&t.closest('#pane')){S.set.bgAi=d.ai==='1';save();if(!S.set.bgAi&&window.caches){caches.has(AIC).then(function(h){if(h)toast('Kikapcsolva. A letöltött modell még a telefonon van – a 🗑️ gombbal törölheted.')})}openSettings();return}
+  if(t.id==='bAiDel'){aiDel();return}
   if(d.pdel){if(S.people.length<2){toast('Legalább egy név kell.');return}var pid=d.pdel;ask('Név törlése',esc(person(pid))+' törlődik a listából. A korábbi vásárlásokban „?” jelenik meg helyette.','Törlés',function(){S.people=S.people.filter(function(x){return x.id!==pid});S.cart.items.forEach(function(x){if(x.who===pid)x.who=S.people[0].id});save();openSettings()},true);return}
   if(t.id==='bExport'){exportData();return}
   if(t.id==='bQx'){S.q='';render();var qe=$('q');if(qe)qe.focus();return}
