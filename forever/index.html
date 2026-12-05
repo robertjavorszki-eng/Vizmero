@@ -167,6 +167,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 .cont a{color:var(--acc);font-weight:600}
 .chgb{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--acc);color:var(--accI);font-weight:700;font-size:14.5px}
 .newb{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--acc);color:var(--accI);margin-left:6px;vertical-align:2px}
+.grp{display:flex;justify-content:space-between;gap:8px;padding:8px 12px 4px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);border-top:1px solid var(--line);background:var(--soft)}
+.plist .grp:first-child{border-top:0}
+.settle{margin-top:8px}
 .catrow{padding:4px 4px 4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .catrow.off .grow{opacity:.5}
 .catrow{gap:2px}.catrow .grow{min-width:0;overflow-wrap:anywhere;font-size:15px}
@@ -238,7 +241,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='3.4';
+var APP_V='3.5';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -313,7 +316,13 @@ function backupNag(){}
 function sortItems(l){var s=S.set.sort,m=pmap();l=l.slice();
   if(s==='name')l.sort(function(a,b){return (m[a.pid]?m[a.pid].name:'').localeCompare(m[b.pid]?m[b.pid].name:'','hu')});
   else if(s==='qty')l.sort(function(a,b){return b.qty-a.qty});
+  else if(s==='who'){var ord=S.people.map(function(p){return p.id});l.sort(function(a,b){var d=ord.indexOf(a.who)-ord.indexOf(b.who);return d||(m[a.pid]?m[a.pid].name:'').localeCompare(m[b.pid]?m[b.pid].name:'','hu')})}
   return l}
+function settleData(items,isOrder){var r={};items.forEach(function(it){if(it.na)return;var py=payer(it);if(py==='p_mi')return;var u=isOrder?(it.paid||unitP(it)):unitP(it);var g=r[py]=r[py]||{tot:0,miss:0,lines:[]};if(u)g.tot+=u*it.qty;else g.miss++;g.lines.push({n:pname(it.pid),q:it.qty,u:u,who:it.who})});return r}
+function settleCard(items,isOrder,date,key){var r=settleData(items,isOrder),ks=Object.keys(r);if(!ks.length)return '';SETTLE[key]={r:r,date:date};
+  return '<div class="card col settle" style="gap:6px"><b>🧾 Elszámolás</b>'+ks.map(function(k){var g=r[k];return '<div class="sumr" style="margin-top:4px"><span><b>'+esc(person(k))+'</b> fizeti</span><b>'+money(g.tot)+'</b></div>'+g.lines.map(function(l){return '<div class="sumr sm mut"><span>'+esc(l.n.replace(/^Forever\s+/,''))+(l.who!==k?' <span class="sm">('+esc(person(l.who))+')</span>':'')+'</span><span style="white-space:nowrap">'+l.q+' × '+(l.u?money(l.u):'? Ft')+'</span></div>'}).join('')+(g.miss?'<div class="sm mut">'+g.miss+' tételnek nincs ára.</div>':'')+'<button class="sec" data-settle="'+key+'|'+k+'" style="margin-top:4px">📤 Elszámolás küldése – '+esc(person(k))+'</button>'}).join('')+'</div>'}
+var SETTLE={};
+function settleText(key,k){var o=SETTLE[key],g=o.r[k];return 'Forever rendelés'+(o.date?' – '+dfmt(o.date):'')+'\n'+g.lines.map(function(l){return '• '+l.n+': '+l.q+' db'+(l.u?' × '+money(l.u)+' = '+money(l.u*l.q):'')}).join('\n')+'\nÖsszesen: '+money(g.tot)}
 function vPlan(){
   var c=S.cart,h='';
   var dWarn=c.date&&c.date<today()?'<div class="warn">Ez a dátum már elmúlt – ha már leadott rendelést rögzítesz, nyomd meg alul a „Megrendeltem” gombot.</div>':'';
@@ -324,17 +333,19 @@ function vPlan(){
     h+='<div class="card empty">Még üres a következő vásárlás.<br><br><button class="go" data-v="termek" style="max-width:320px">🛍️ Termékek hozzáadása</button></div>';
     var last=S.orders[0];if(last)h+='<button class="sec" data-reorder="'+last.id+'">🔁 A legutóbbi vásárlás ('+dfmt(last.date)+') ismét a tervbe</button>';
     return h+naH}
-  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="sm mut" style="align-self:center;flex:none">Rendezés:</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="sm mut" style="align-self:center;flex:none">Rendezés:</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab'],['who','Kinek']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
   var tot=0,pc=0;
-  var cm=S.set.compact;h+='<div class="plist'+(cm?' cmp'+(S.set.cmpCC?' showcc':''):'')+'">'+sortItems(c.items).map(function(it){var up=unitP(it);if(up){tot+=up*it.qty;pc++}
-    return '<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(cm?pname(it.pid).replace(/^Forever\s+/,''):pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+payTag(it)+(up?' <span class="sm mut pr" style="white-space:nowrap">'+money(up)+'/db'+(it.price?' (saját ár)':'')+'</span>':'')+(ccOf(it.pid)!=null?' <span class="sm mut ccx" style="white-space:nowrap">'+ccf(ccOf(it.pid)*it.qty)+'</span>':'')+'</div>'+
+  var cm=S.set.compact;h+='<div class="plist'+(cm?' cmp'+(S.set.cmpCC?' showcc':''):'')+'">'+(function(){var pw=null,grp=S.set.sort==='who';return sortItems(c.items).map(function(it){var up=unitP(it);if(up){tot+=up*it.qty;pc++}
+    var gh='';if(grp&&it.who!==pw){pw=it.who;var gi=c.items.filter(function(x){return x.who===it.who}),gq=gi.reduce(function(a,b){return a+b.qty},0),gp=gi.reduce(function(a,b){return a+(unitP(b)||0)*b.qty},0);gh='<div class="grp"><span>'+esc(person(it.who))+'</span><span>'+gq+' db'+(gp?' · '+money(gp):'')+'</span></div>'}
+    return gh+'<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(cm?pname(it.pid).replace(/^Forever\s+/,''):pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+payTag(it)+(up?' <span class="sm mut pr" style="white-space:nowrap">'+money(up)+'/db'+(it.price?' (saját ár)':'')+'</span>':'')+(ccOf(it.pid)!=null?' <span class="sm mut ccx" style="white-space:nowrap">'+ccf(ccOf(it.pid)*it.qty)+'</span>':'')+'</div>'+
     '<div class="step"><button data-dq="'+it.id+'" aria-label="Kevesebb">−</button><b>'+it.qty+'</b><button data-iq="'+it.id+'" aria-label="Több">+</button></div>'+
-    '<button class="x" data-edit="'+it.id+'" aria-label="Szerkesztés">✎</button><button class="x" data-rm="'+it.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'</div>';
+    '<button class="x" data-edit="'+it.id+'" aria-label="Szerkesztés">✎</button><button class="x" data-rm="'+it.id+'" aria-label="Törlés">✕</button></div>'}).join('')})()+'</div>';
   var n=c.items.reduce(function(a,b){return a+b.qty},0),ccT=0,ccMiss=0;c.items.forEach(function(it){var v=ccOf(it.pid);if(v!=null)ccT+=v*it.qty;else ccMiss++});
   var byWho={},byWhoC={};c.items.forEach(function(it){byWhoC[it.who]=(byWhoC[it.who]||0)+(ccOf(it.pid)||0)*it.qty});c.items.forEach(function(it){byWho[it.who]=(byWho[it.who]||0)+it.qty});
   h+='<div class="card col" style="gap:6px"><div class="sumr"><span>Összesen</span><span>'+n+' db · '+ccf(ccT)+'</span></div>'+Object.keys(byWho).map(function(w){return '<div class="sumr sm mut" style="font-weight:600"><span>'+esc(person(w))+'</span><span>'+byWho[w]+' db · '+ccf(byWhoC[w]||0)+'</span></div>'}).join('')+(function(){if(!c.items.some(function(it){return it.pay&&it.pay!==it.who}))return '';var bp={};c.items.forEach(function(it){var k=payer(it),r=bp[k]=bp[k]||{q:0,p:0,c:0};r.q+=it.qty;r.p+=(unitP(it)||0)*it.qty;r.c+=(ccOf(it.pid)||0)*it.qty});
     return '<div class="sumr" style="margin-top:4px"><span>💳 Ki fizet</span><span></span></div>'+Object.keys(bp).map(function(k){var r=bp[k];return '<div class="sumr sm mut" style="font-weight:600"><span>'+esc(person(k))+'</span><span>'+r.q+' db · '+ccf(r.c)+(r.p?' · '+money(r.p):'')+'</span></div>'}).join('')})()+(ccMiss?'<div class="sm mut">'+ccMiss+' tételnél nincs pontérték-adat.</div>':'')+(pc?(function(){var rt=0,rc=0;c.items.forEach(function(it){var r=retailP(it.pid),u=unitP(it);if(r&&u){rt+=r*it.qty;rc+=u*it.qty}});var bw={};c.items.forEach(function(it){var u=unitP(it);if(u)bw[it.who]=(bw[it.who]||0)+u*it.qty});
   return '<div class="sumr" style="margin-top:6px;font-size:17px"><span>Fizetendő ('+lvlShort()+')</span><span>'+money(tot)+'</span></div>'+(Object.keys(bw).length>1?Object.keys(bw).map(function(w){return '<div class="sumr sm mut" style="font-weight:600"><span>'+esc(person(w))+'</span><span>'+money(bw[w])+'</span></div>'}).join(''):'')+(rt>rc?'<div class="sumr sm mut"><span>Kiskeráron</span><span>'+money(rt)+'</span></div><div class="sumr sm" style="color:var(--acc);font-weight:700"><span>Megtakarítás</span><span>'+money(rt-rc)+'</span></div>':'')+(pc<c.items.length?'<div class="sm mut">'+(c.items.length-pc)+' tételnek nincs ára – a ✎ gombbal megadhatod.</div>':'')})():'')+'</div>';
+  h+=settleCard(c.items,false,c.date,'plan');
   h+=naH+'<button class="go" id="bDone">✅ Megrendeltem</button><button class="sec" data-v="termek">🛍️ Termék hozzáadása</button><button class="sec del" id="bClear">🗑️ Terv ürítése</button>';
   return h}
 
@@ -367,7 +378,7 @@ function vHistory(){
   return naBar(tn)+S.orders.map(function(o){var bi=o.items.filter(function(x){return !x.na}),nn=o.items.length-bi.length,n=bi.reduce(function(a,b){return a+b.qty},0),pr=bi.reduce(function(a,b){return a+(unitP(b)||0)*b.qty},0),oc=bi.reduce(function(a,b){return a+(ccOf(b.pid)||0)*b.qty},0);
     return '<details class="card ord"><summary><div class="grow"><b>'+dfmt(o.date)+'</b><div class="sm mut">'+bi.length+' tétel · '+n+' db'+(oc?' · '+ccf(oc):'')+(pr?' · '+money(pr):'')+(nn?' · 🚫 '+nn+' nem volt elérhető'+(S.set.hideNa?' (elrejtve)':''):'')+'</div></div><span class="mut">▾</span></summary>'+
     '<div class="col" style="gap:0;margin-top:8px">'+o.items.map(function(it,i){if(it.na&&S.set.hideNa)return '';return '<div class="item'+(it.na?' wasna':'')+'" style="padding-left:0"><div class="grow"><div style="font-weight:600">'+esc(pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+payTag(it)+(it.na?' <span class="sm" style="white-space:nowrap;color:var(--warnI);background:var(--warn);border-radius:6px;padding:1px 6px;font-weight:700">🚫 nem volt elérhető</span>':'')+(it.price?' <span class="sm mut" style="white-space:nowrap">'+money(it.price)+'/db</span>':'')+'</div><b style="font-variant-numeric:tabular-nums">'+it.qty+' db</b><button class="x" data-ona="'+o.id+':'+i+'" aria-label="'+(it.na?'Mégis megvettük':'Nem volt elérhető')+'" title="'+(it.na?'Mégis megvettük':'Nem volt elérhető')+'">'+(it.na?'✅':'🚫')+'</button><button class="add" data-again="'+o.id+':'+i+'" aria-label="Újra a tervbe">+</button></div>'}).join('')+'</div>'+
-    '<div class="col" style="gap:8px;margin-top:10px"><button class="sec" data-reorder="'+o.id+'">🔁 Mind újra a tervbe</button><button class="sec" data-undo="'+o.id+'">↩️ Rendelés visszavonása (vissza a tervbe)</button><div class="row"><button class="sec" data-odate="'+o.id+'">📅 Dátum módosítása</button><button class="sec del" data-odel="'+o.id+'">🗑️ Törlés</button></div></div></details>'}).join('')}
+    settleCard(o.items,true,o.date,o.id)+'<div class="col" style="gap:8px;margin-top:10px"><button class="sec" data-reorder="'+o.id+'">🔁 Mind újra a tervbe</button><button class="sec" data-undo="'+o.id+'">↩️ Rendelés visszavonása (vissza a tervbe)</button><div class="row"><button class="sec" data-odate="'+o.id+'">📅 Dátum módosítása</button><button class="sec del" data-odel="'+o.id+'">🗑️ Törlés</button></div></div></details>'}).join('')}
 
 function vStats(){
   var all=[],naAll=[],ords=[];S.orders.forEach(function(o){var any=0;o.items.forEach(function(it){if(it.na){naAll.push({d:o.date,pid:it.pid,qty:it.qty});return}any=1;all.push({d:o.date,o:o.id,pid:it.pid,qty:it.qty,who:it.who,pay:payer(it),price:unitP(it)||0,retail:retailP(it.pid)||0})});if(any)ords.push(o)});
@@ -596,6 +607,7 @@ document.addEventListener('click',function(e){
   if(t.id==='bChg'){openChanges(false);return}
   if(t.id==='bChgAll'){openChanges(true);return}
   if(t.id==='bChgOk'){S.set.seenKeys=S.set.seenKeys||{};chgList().forEach(function(c){S.set.seenKeys[chgKey(c)]=1});save();closeSheet();render();return}
+  if(d.settle){var sp=d.settle.split('|'),tx=settleText(sp[0],sp[1]);if(navigator.share){navigator.share({text:tx}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(tx).then(function(){toast('Vágólapra másolva')})}else{toast('A küldés itt nem támogatott')}return}
   if(t.id==='bCats'){openCats();return}
   if(d.cup){catMove(d.cup,-1);return}
   if(d.cdn){catMove(d.cdn,1);return}
