@@ -144,7 +144,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .pw{display:inline-flex;cursor:pointer;flex:none}.picbtn{position:relative;padding:0;border:0;background:none;flex:none;cursor:pointer}.picam{position:absolute;right:-4px;bottom:-4px;font-size:14px;background:var(--card);border-radius:999px;width:24px;height:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .item .pic{width:32px;height:32px;border-radius:9px}.item .pic svg{width:21px;height:21px}.plist .item{padding-left:8px}
 .cmpmode .pic{width:28px;height:28px;border-radius:8px}.cmpmode .pic svg{width:18px;height:18px}.cmpmode .pic.big{width:56px;height:56px}.cmpmode .pic.big svg{width:34px;height:34px}
-.crop{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;touch-action:none;cursor:grab}.crop canvas{width:100%;height:100%;display:block}
+.crop{position:relative;width:min(300px,80vw);aspect-ratio:1;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;touch-action:none;cursor:grab}.crop.chk{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/24px 24px}.crop canvas{width:100%;height:100%;display:block}
 .pi .nm{flex:1;min-width:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
 .pi .nm small{display:block;font-weight:500;color:var(--mut);font-size:12px}
 .star{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;flex:none}
@@ -248,7 +248,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.0';
+var APP_V='4.1';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -580,11 +580,31 @@ function importData(f){var r=new FileReader();r.onload=function(){try{var j=JSON
 // ---------- saját termékfotó ----------
 var picIn=document.createElement('input');picIn.type='file';picIn.accept='image/*';picIn.style.display='none';document.body.appendChild(picIn);var picFor=null;
 picIn.addEventListener('change',function(){var f=picIn.files&&picIn.files[0];picIn.value='';if(!f||!picFor)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){cropOpen(picFor,im);URL.revokeObjectURL(u)};im.onerror=function(){toast('Ezt a képet nem sikerült megnyitni.')};im.src=u});
-function cropOpen(id,im){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</div><div class="sm mut">Húzd a képet, hogy a termék középre kerüljön; a csúszkával (vagy két ujjal) nagyíthatsz.</div><div class="crop" id="crop"><canvas id="cropC" width="600" height="600"></canvas></div><label class="lab">Nagyítás<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1"></label><div class="row"><button class="sec" id="cropRe">🔄 Másik kép</button><button class="go" id="cropOk">✅ Kész</button></div>';
+function analyze(im){var N=160,sc=N/Math.max(im.width,im.height),w=Math.max(1,Math.round(im.width*sc)),h=Math.max(1,Math.round(im.height*sc)),c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+  var d;try{d=x.getImageData(0,0,w,h).data}catch(e){return {alpha:false,box:null}}
+  var transp=0;for(var i=3;i<d.length;i+=4)if(d[i]<200)transp++;var alpha=transp>w*h*.02;
+  var mask=new Uint8Array(w*h);
+  if(alpha){for(var j=0;j<w*h;j++)mask[j]=d[j*4+3]>40?1:0}
+  else{var br=[],bg=[],bb=[];function add(px,py){var k=(py*w+px)*4;br.push(d[k]);bg.push(d[k+1]);bb.push(d[k+2])}
+    for(var px=0;px<w;px++){add(px,0);add(px,1);add(px,h-1);add(px,h-2)}for(var py=0;py<h;py++){add(0,py);add(1,py);add(w-1,py);add(w-2,py)}
+    function med(a){a.sort(function(p,q){return p-q});return a[a.length>>1]}var R=med(br),G=med(bg),B=med(bb);
+    var dev=[];for(var t=0;t<br.length;t++)dev.push(Math.abs(br[t]-R)+Math.abs(bg[t]-G)+Math.abs(bb[t]-B));var th=Math.max(48,med(dev)*3+30);
+    for(var j2=0;j2<w*h;j2++){var k2=j2*4;mask[j2]=(Math.abs(d[k2]-R)+Math.abs(d[k2+1]-G)+Math.abs(d[k2+2]-B))>th?1:0}}
+  var cols=new Array(w).fill(0),rows=new Array(h).fill(0),tot=0;for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++)if(mask[yy*w+xx]){cols[xx]++;rows[yy]++;tot++}
+  if(tot<w*h*.015)return {alpha:alpha,box:null};
+  function span(a,len,lim){var cut=tot*.01,s=0,lo=0,hi=a.length-1;while(lo<hi&&s+a[lo]<=cut){s+=a[lo];lo++}s=0;while(hi>lo&&s+a[hi]<=cut){s+=a[hi];hi--}return [lo,hi]}
+  var cx2=span(cols),cy2=span(rows),bw=(cx2[1]-cx2[0]+1)/w,bh=(cy2[1]-cy2[0]+1)/h;
+  if(bw*bh>.92)return {alpha:alpha,box:null};
+  var pad=.03;var bx={x:Math.max(0,cx2[0]/w-pad),y:Math.max(0,cy2[0]/h-pad)};bx.w=Math.min(1-bx.x,bw+2*pad);bx.h=Math.min(1-bx.y,bh+2*pad);return {alpha:alpha,box:bx}}
+function cropOpen(id,im){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</div><div class="sm mut">Húzd a képet, hogy a termék középre kerüljön; a csúszkával (vagy két ujjal) nagyíthatsz.</div><div class="crop" id="crop"><canvas id="cropC" width="600" height="600"></canvas></div><label class="lab">Nagyítás<input type="range" id="cropZ" min="1" max="4" step="0.01" value="1"></label><div class="sm mut" id="cropInfo"></div><div class="row"><button class="sec" id="cropAuto">🎯 Auto</button><button class="sec" id="cropRe">🔄 Másik</button><button class="go" id="cropOk">✅ Kész</button></div>';
   openSheet(h);var cv=document.getElementById('cropC'),cx=cv.getContext('2d'),W=600,base=Math.max(W/im.width,W/im.height),z=1,ox=0,oy=0,zs=document.getElementById('cropZ');
   function clamp(){var sw=im.width*base*z,sh=im.height*base*z;ox=Math.min(0,Math.max(W-sw,ox));oy=Math.min(0,Math.max(W-sh,oy))}
-  function draw(){clamp();cx.fillStyle='#fff';cx.fillRect(0,0,W,W);cx.drawImage(im,ox,oy,im.width*base*z,im.height*base*z)}
-  ox=(W-im.width*base)/2;oy=(W-im.height*base)/2;draw();
+  var an=analyze(im),tr=an.alpha;if(tr)box0().classList.add('chk');
+  function draw(){clamp();cx.clearRect(0,0,W,W);if(!tr){cx.fillStyle='#fff';cx.fillRect(0,0,W,W)}cx.drawImage(im,ox,oy,im.width*base*z,im.height*base*z)}
+  function box0(){return document.getElementById('crop')}
+  function auto(){var b=an.box;z=1;ox=(W-im.width*base)/2;oy=(W-im.height*base)/2;if(b){var bw=b.w*im.width*base,bh=b.h*im.height*base;
+      z=Math.max(1,Math.min(4,W*.86/Math.max(bw,bh)));var cxp=(b.x+b.w/2)*im.width*base*z,cyp=(b.y+b.h/2)*im.height*base*z;ox=W/2-cxp;oy=W/2-cyp}zs.value=z;draw()}
+  auto();document.getElementById('cropInfo').textContent=(an.box?'🎯 Automatikusan rákereteztem a termékre – húzással, nagyítással finomíthatsz.':'Nem találtam egyértelmű terméket a háttér előtt – igazítsd kézzel.')+(tr?' Átlátszó háttér: megmarad.':'');
   function zoomTo(nz,px,py){nz=Math.max(1,Math.min(4,nz));px=px==null?W/2:px;py=py==null?W/2:py;ox=px-(px-ox)*nz/z;oy=py-(py-oy)*nz/z;z=nz;zs.value=z;draw()}
   zs.addEventListener('input',function(){zoomTo(+zs.value)});
   var pts={},last=null,pd=null,box=document.getElementById('crop');
@@ -595,9 +615,9 @@ function cropOpen(id,im){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+'</di
     pts[e.pointerId]={x:e.clientX,y:e.clientY};var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){var r=box.getBoundingClientRect();zoomTo(z*d/pd,((a.x+b.x)/2-r.left)*k(),((a.y+b.y)/2-r.top)*k())}pd=d});
   function up(e){delete pts[e.pointerId];pd=null}box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   box.addEventListener('wheel',function(e){e.preventDefault();var r=box.getBoundingClientRect();zoomTo(z*(e.deltaY<0?1.1:1/1.1),(e.clientX-r.left)*k(),(e.clientY-r.top)*k())},{passive:false});
-  document.getElementById('cropRe').onclick=function(){picFor=id;picIn.click()};
+  document.getElementById('cropAuto').onclick=auto;document.getElementById('cropRe').onclick=function(){picFor=id;picIn.click()};
   document.getElementById('cropOk').onclick=function(){var o=document.createElement('canvas');o.width=o.height=160;var c2=o.getContext('2d');c2.imageSmoothingQuality='high';c2.drawImage(cv,0,0,160,160);
-    var old=PICS[id];PICS[id]=o.toDataURL('image/jpeg',.82);if(!savePics()){if(old)PICS[id]=old;else delete PICS[id];return}toast('Fotó mentve');render();openInfo(id)}}
+    var old=PICS[id];PICS[id]=tr?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.82);if(!savePics()){if(old)PICS[id]=old;else delete PICS[id];return}toast('Fotó mentve');render();openInfo(id)}}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-picset]');if(a){e.preventDefault();e.stopPropagation();picFor=a.dataset.picset;picIn.click();return}
   var d=e.target.closest('[data-picdel]');if(d){e.preventDefault();e.stopPropagation();var id=d.dataset.picdel;ask('Fotó törlése','Törlöd a saját fotót? Utána újra a rajzolt ikon látszik.','Törlés',function(){delete PICS[id];savePics();render();openInfo(id)})}},true);
 
