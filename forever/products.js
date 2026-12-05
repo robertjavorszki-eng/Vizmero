@@ -44,8 +44,14 @@ window.FV_CATALOG= {
    "icon": "📦"
   },
   {
+   "id": "minta",
+   "name": "Termékminták",
+   "icon": "🧪",
+   "hide": true
+  },
+  {
    "id": "egyeb",
-   "name": "Minták, kiegészítők, katalógusok",
+   "name": "Kiegészítők, katalógusok",
    "icon": "🗂️",
    "hide": true
   }
@@ -1451,7 +1457,8 @@ window.FV_CATALOG= {
     "Aloe-Jojoba Shampoo"
    ],
    "size": "1 doboz",
-   "desc": "Mintakollekció (15 db) – csak csatlakozáskor / Diszkont szinten"
+   "desc": "Mintakollekció (15 db) – csak csatlakozáskor / Diszkont szinten",
+   "added": "2026-12-05"
   },
   {
    "id": "start-your-journey-skin",
@@ -1478,7 +1485,8 @@ window.FV_CATALOG= {
     "Forever Aloe Liquid Soap"
    ],
    "size": "1 doboz",
-   "desc": "Mintakollekció (14 db) – csak csatlakozáskor / Diszkont szinten"
+   "desc": "Mintakollekció (14 db) – csak csatlakozáskor / Diszkont szinten",
+   "added": "2026-12-05"
   },
   {
    "id": "a-touch-of-forever-combo-pak",
@@ -1619,12 +1627,411 @@ window.FV_CATALOG= {
    ],
    "size": "1 doboz",
    "desc": "Vital⁵ doboz (8 db), Freedom változat"
+  },
+  {
+   "id": "forever-aloe-liquid-soap-termekminta",
+   "name": "Forever Aloe Liquid Soap termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-jojoba-shampoo-termekminta",
+   "name": "Forever Aloe-Jojoba Shampoo termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-jojoba-conditioner-termekminta",
+   "name": "Forever Aloe-Jojoba Conditioner termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-bright-toothgel-termekminta",
+   "name": "Forever Bright Toothgel termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "6,5 g",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-propolis-creme-termekminta",
+   "name": "Forever Aloe Propolis Creme termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-vera-gelly-termekminta",
+   "name": "Forever Aloe Vera Gelly termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-moisturizing-lotion-termekminta",
+   "name": "Forever Aloe Moisturizing Lotion termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-aloe-cooling-lotion-termekminta",
+   "name": "Forever Aloe Cooling Lotion termékminta",
+   "cat": "minta",
+   "aliases": [
+    "minta",
+    "tasak",
+    "termékminta"
+   ],
+   "desc": "Termékminta (tasak)",
+   "size": "5 ml",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "gel-kulcstarto",
+   "name": "Gél kulcstartó",
+   "cat": "egyeb",
+   "aliases": [
+    "kulcstartó"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "freedom-kulcstarto",
+   "name": "Freedom kulcstartó",
+   "cat": "egyeb",
+   "aliases": [
+    "kulcstartó"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-black-hataridonaplo",
+   "name": "Forever Black határidőnapló",
+   "cat": "egyeb",
+   "aliases": [
+    "naptár",
+    "napló"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-eagle-hataridonaplo",
+   "name": "Forever Eagle határidőnapló",
+   "cat": "egyeb",
+   "aliases": [
+    "naptár",
+    "napló"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "fiber-fusion-dropcard",
+   "name": "Fiber Fusion Dropcard",
+   "cat": "egyeb",
+   "aliases": [
+    "kártya"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "c9-munkafuzet",
+   "name": "C9 munkafüzet",
+   "cat": "egyeb",
+   "aliases": [
+    "füzet",
+    "katalógus"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "infinite-fuzet",
+   "name": "Infinite füzet",
+   "cat": "egyeb",
+   "aliases": [
+    "füzet",
+    "katalógus"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "dx4-munkafuzet",
+   "name": "DX4 munkafüzet",
+   "cat": "egyeb",
+   "aliases": [
+    "füzet",
+    "katalógus"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "success-fuzet",
+   "name": "Success füzet",
+   "cat": "egyeb",
+   "aliases": [
+    "füzet",
+    "katalógus"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "piros-jegyzetfuzet",
+   "name": "Piros jegyzetfüzet",
+   "cat": "egyeb",
+   "aliases": [
+    "füzet",
+    "jegyzet"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-ajandektaska-kicsi",
+   "name": "Forever ajándéktáska (kicsi)",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "ajándék"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-ajandektaska-nagy",
+   "name": "Forever ajándéktáska (nagy)",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "ajándék"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "papirtaska-vmm",
+   "name": "Papírtáska – VMM",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "szatyor"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "papirtaska-nagy-forever-barna",
+   "name": "Papírtáska nagy, Forever barna",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "szatyor"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "papirtaska-kicsi",
+   "name": "Papírtáska kicsi",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "szatyor"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "wmm-vaszontaska",
+   "name": "WMM vászontáska",
+   "cat": "egyeb",
+   "aliases": [
+    "táska",
+    "szatyor"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "aloe-polo-noi",
+   "name": "Aloe póló – női",
+   "cat": "egyeb",
+   "aliases": [
+    "póló",
+    "ruha"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "aloe-polo-ferfi",
+   "name": "Aloe póló – férfi",
+   "cat": "egyeb",
+   "aliases": [
+    "póló",
+    "ruha"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "polar-pulover-noi",
+   "name": "Polár pulóver – női",
+   "cat": "egyeb",
+   "aliases": [
+    "pulóver",
+    "ruha"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "polar-pulover-ferfi",
+   "name": "Polár pulóver – férfi",
+   "cat": "egyeb",
+   "aliases": [
+    "pulóver",
+    "ruha"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "forever-szorofejes-flakon",
+   "name": "Forever szórófejes flakon",
+   "cat": "egyeb",
+   "aliases": [
+    "flakon",
+    "spray"
+   ],
+   "size": "1 × 2 oz (kb. 60 ml)",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "ezustszinu-adagolopumpas-flakon",
+   "name": "Ezüstszínű adagolópumpás flakon",
+   "cat": "egyeb",
+   "aliases": [
+    "flakon",
+    "pumpa"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "plant-to-product-shaker",
+   "name": "Plant to Product shaker",
+   "cat": "egyeb",
+   "aliases": [
+    "shaker",
+    "keverő"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "id": "4cc-bronz-kituzo",
+   "name": "4CC bronz kitűző",
+   "cat": "egyeb",
+   "aliases": [
+    "kitűző"
+   ],
+   "size": "1 db",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "teli-turbo-csomag",
+   "name": "Téli Turbó csomag",
+   "cat": "csomag",
+   "aliases": [
+    "téli",
+    "szezonális csomag"
+   ],
+   "desc": "Szezonális egységcsomag (a hivatalos webshopban) – tartalma és pontértéke még nincs megadva",
+   "added": "2026-12-05"
+  },
+  {
+   "id": "mini-mano-csomag",
+   "name": "Mini Manó csomag",
+   "cat": "csomag",
+   "aliases": [
+    "gyerek",
+    "szezonális csomag"
+   ],
+   "desc": "Szezonális egységcsomag (a hivatalos webshopban) – tartalma és pontértéke még nincs megadva",
+   "added": "2026-12-05"
   }
  ],
  "ccSource": "Forever Living Products Magyarország árlista, 2026. december",
  "contentsSource": "Az árlista csomagjelölései alapján (1 = Touch of Forever, 2 = Vital⁵, 3 = Start Your Journey Sport, 4 = Start Your Journey Skin)",
  "descSource": "Termékleírás és kiszerelés: Forever Living Products Magyarország árlista, 2026. december",
  "changes": [
+  {
+   "date": "2026-12-05",
+   "title": "Termékminták, kiegészítők, új csomagok (hivatalos webshop)",
+   "items": [
+    {
+     "kind": "new",
+     "id": "forever-aloe-liquid-soap-termekminta",
+     "text": "Új rejtett kategória: 🧪 Termékminták – 8 db (Liquid Soap, Shampoo, Conditioner, Toothgel, Propolis Creme, Gelly, Moisturizing és Cooling Lotion)"
+    },
+    {
+     "kind": "new",
+     "id": "forever-szorofejes-flakon",
+     "text": "🗂️ Kiegészítők, katalógusok – 24 tétel (táskák, füzetek, határidőnapló, póló, pulóver, flakonok, shaker, kulcstartók, kitűző)"
+    },
+    {
+     "kind": "new",
+     "id": "teli-turbo-csomag",
+     "text": "Új: Téli Turbó csomag"
+    },
+    {
+     "kind": "new",
+     "id": "mini-mano-csomag",
+     "text": "Új: Mini Manó csomag"
+    }
+   ],
+   "id": "2026-12-05-2"
+  },
   {
    "date": "2026-12-05",
    "title": "Adatlapok, csomagtartalmak, új csomagok",
@@ -1656,7 +2063,8 @@ window.FV_CATALOG= {
      "kind": "info",
      "text": "10 termék nem szerepel az aktuális árlistán – az adatlapjukon jelölve"
     }
-   ]
+   ],
+   "id": "2026-12-05-1"
   },
   {
    "date": "2026-12-04",
@@ -1681,7 +2089,8 @@ window.FV_CATALOG= {
      "id": "forever-vitamin-c-bakuchiol",
      "text": "Új: Forever Vitamin C & Bakuchiol, AloeTurm 10 pack, Retail Pak, Vital⁵ Freedom"
     }
-   ]
+   ],
+   "id": "2026-12-04-1"
   }
  ]
 };
