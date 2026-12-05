@@ -183,7 +183,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='2.6';
+var APP_V='2.7';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -206,7 +206,7 @@ if(!S||typeof S!=='object')S=defaults();
 (function fix(){var d=defaults();Object.keys(d).forEach(function(k){if(S[k]==null)S[k]=d[k]});Object.keys(d.set).forEach(function(k){if(S.set[k]==null)S.set[k]=d.set[k]});if(!S.cart.items)S.cart.items=[]})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Nem sikerült menteni a böngészőbe!')}}
 
-function products(){var l=CAT.products.map(function(p){return {id:p.id,name:S.renamed[p.id]||p.name,cat:p.cat,base:true,cc:(S.ccOver&&S.ccOver[p.id]!=null)?S.ccOver[p.id]:(p.cc!=null?p.cc:null),code:p.code||'',aliases:(S.aliasOver&&S.aliasOver[p.id])||p.aliases||[],url:(S.urlOver&&S.urlOver[p.id]!=null)?S.urlOver[p.id]:(p.url||''),contents:(S.contOver&&S.contOver[p.id])||p.contents||[],desc:p.desc||'',size:p.size||'',nil:!!p.notInList}});
+function products(){var l=CAT.products.map(function(p){return {id:p.id,name:S.renamed[p.id]||p.name,cat:p.cat,base:true,cc:(S.ccOver&&S.ccOver[p.id]!=null)?S.ccOver[p.id]:(p.cc!=null?p.cc:null),code:p.code||'',aliases:(S.aliasOver&&S.aliasOver[p.id])||p.aliases||[],url:(S.urlOver&&S.urlOver[p.id]!=null)?S.urlOver[p.id]:(p.url||''),contents:(S.contOver&&S.contOver[p.id])||p.contents||[],desc:p.desc||'',size:p.size||'',nil:!!p.notInList,seasonal:!!p.seasonal,expires:p.expires||'',gone:!!p.retired||!!(p.expires&&today()>=p.expires)}});
   S.custom.forEach(function(p){l.push({id:p.id,name:p.name,cat:p.cat,base:false,cc:p.cc!=null?p.cc:null,code:'',aliases:p.aliases||[],url:p.url||'',contents:p.contents||[]})});return l}
 function fold(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')}
 function toks(q){return String(q||'').split(/\s+/).map(fold).filter(Boolean)}
@@ -280,7 +280,7 @@ function vProducts(){
   var q=(S.q||'').toLowerCase(),cat=S.set.cat,cnt=counts(),inCart={};S.cart.items.forEach(function(it){inCart[it.pid]=(inCart[it.pid]||0)+it.qty});
   var h='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="tx" id="q" type="search" placeholder="Keresés, pl. halolaj…" value="'+esc(S.q||'')+'" autocomplete="off">'+(S.q?'<button class="qx" id="bQx" aria-label="Keresés törlése">✕</button>':'')+'</div>';
   h+='<div class="chips" role="group" aria-label="Kategória">'+[['all','Mind'],['fav','⭐ Kedvencek'],['top','🔁 Gyakoriak']].concat(cats().filter(function(c){return !catHid(c.id)||moreCats||cat===c.id}).map(function(c){return [c.id,c.icon+' '+c.name]})).map(function(o){return '<button class="chip" data-cat="'+o[0]+'" aria-pressed="'+(cat===o[0])+'">'+esc(o[1])+'</button>'}).join('')+(nHid?'<button class="chip" data-more>'+(moreCats?'▴ Kevesebb':'▾ Továbbiak ('+nHid+')')+'</button>':'')+'</div>';
-  var l=products().filter(function(p){return !S.hidden[p.id]});
+  var l=products().filter(function(p){return !S.hidden[p.id]&&!p.gone});
   if(q){var tk=toks(q);l=l.filter(function(p){var m=pmatch(p,tk);if(m)p.hit=(m===true?'':m);return m})}
   else if(cat==='fav')l=l.filter(function(p){return S.fav[p.id]});
   else if(cat==='top')l=l.filter(function(p){return cnt[p.id]}).sort(function(a,b){return cnt[b.id]-cnt[a.id]}).slice(0,20);
@@ -381,7 +381,7 @@ function addPerson(after){S.ui=Object.assign({},S.ui||{},{after:after});openShee
 function baseAl(id){return (CAT.products.filter(function(x){return x.id===id})[0]||{}).aliases||[]}
 function setAl(id,arr){var p=pmap()[id];if(!p)return;if(p.base){S.aliasOver=S.aliasOver||{};if(arr.join('|')!==baseAl(id).join('|'))S.aliasOver[id]=arr;else delete S.aliasOver[id]}else{S.custom.filter(function(x){return x.id===id})[0].aliases=arr}save()}
 function openAliases(){S.ui={alias:1,aq:'',only:false};openSheet('<div class="ph"><b>🏷️ Becenevek kezelése</b>'+XI+'</div><span class="sm mut">Vesszővel válaszd el őket. Minden módosítás azonnal mentődik. A ↺ visszaállítja a gyári beceneveket.</span><input class="tx" id="aq" type="search" placeholder="Szűrés név vagy becenév szerint…" autocomplete="off"><div class="seg"><button data-aonly="0" aria-pressed="true">Mind</button><button data-aonly="1" aria-pressed="false">Csak becenév nélküliek</button><button data-aonly="2" aria-pressed="false">Általam módosított</button></div><div id="alist" class="col" style="gap:8px"></div>');alRender()}
-function alRender(){var u=S.ui,tk=toks(u.aq),l=products().filter(function(p){return !S.hidden[p.id]});
+function alRender(){var u=S.ui,tk=toks(u.aq),l=products().filter(function(p){return !S.hidden[p.id]&&!p.gone});
   if(tk.length)l=l.filter(function(p){return pmatch(p,tk)});
   if(u.only==1)l=l.filter(function(p){return !p.aliases.length});
   if(u.only==2)l=l.filter(function(p){return !p.base||(S.aliasOver&&S.aliasOver[p.id])});
@@ -421,6 +421,8 @@ function openInfo(id){var p=pmap()[id];if(!p)return;S.ui={info:id};var cnt=count
   var h='<div class="ph"><div><b>'+esc(p.name)+'</b><div class="sm mut">'+esc(catName(p.cat))+(p.code?' · kód: '+esc(p.code):'')+'</div></div>'+XI+'</div>';
   h+='<div class="sm mut">'+[p.cc!=null?'Pontérték: <b style="color:var(--ink)">'+ccf(p.cc)+'</b>':'Pontérték: nincs adat',cnt[id]?'eddig '+cnt[id]+' db vettetek':''].filter(Boolean).join(' · ')+'</div>';
   if(p.desc||p.size)h+='<div style="font-size:15.5px">'+esc([p.size,p.desc].filter(Boolean).join(' · '))+'</div>';
+  if(p.gone)h+='<div class="warn">Ez a termék már nem kapható, ezért a terméklistában nem jelenik meg.</div>';
+  else if(p.seasonal)h+='<div class="sm mut">🎄 Szezonális termék'+(p.expires?' – '+dfmt(p.expires)+'-ig látszik a listában, utána magától eltűnik':'')+'.</div>';
   if(p.nil)h+='<div class="warn">Ez a termék nem szerepel az aktuális árlistán – lehet, hogy már nem kapható.</div>';
   if(p.aliases.length)h+='<div class="sm mut">Becenevek: '+esc(p.aliases.join(', '))+'</div>';
   if(p.contents.length){var tot=0;p.contents.forEach(function(l){var m=/[×x]\s*(\d+)\s*$/.exec(l)||/^(\d+)\s*[×x]/.exec(l);tot+=m?+m[1]:1});

@@ -1986,8 +1986,10 @@ window.FV_CATALOG= {
     "téli",
     "szezonális csomag"
    ],
-   "desc": "Szezonális egységcsomag (a hivatalos webshopban) – tartalma és pontértéke még nincs megadva",
-   "added": "2026-12-05"
+   "desc": "Szezonális (téli) egységcsomag a hivatalos webshopból – tartalma és pontértéke még nincs megadva",
+   "added": "2026-12-05",
+   "seasonal": true,
+   "expires": "2027-03-01"
   },
   {
    "id": "mini-mano-csomag",
@@ -1997,8 +1999,10 @@ window.FV_CATALOG= {
     "gyerek",
     "szezonális csomag"
    ],
-   "desc": "Szezonális egységcsomag (a hivatalos webshopban) – tartalma és pontértéke még nincs megadva",
-   "added": "2026-12-05"
+   "desc": "Szezonális (téli) egységcsomag a hivatalos webshopból – tartalma és pontértéke még nincs megadva",
+   "added": "2026-12-05",
+   "seasonal": true,
+   "expires": "2027-03-01"
   }
  ],
  "ccSource": "Forever Living Products Magyarország árlista, 2026. december",
