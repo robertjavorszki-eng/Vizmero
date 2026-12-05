@@ -176,7 +176,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <script>
 (function(){
 'use strict';
-var APP_V='2.1';
+var APP_V='2.2';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -215,7 +215,7 @@ function cats(){var c=CAT.cats.slice();if(!c.some(function(x){return x.id==='saj
 function payLabel(id){return id==='p_mi'?'mi fizetjük':person(id)+' fizeti'}
 function payer(it){return it.pay||it.who}
 function payTag(it){return it.pay&&it.pay!==it.who?' <span class="sm" style="white-space:nowrap;font-weight:700;color:var(--acc)">💳 '+esc(payLabel(it.pay))+'</span>':''}
-function catHid(id){return !!(S.set.catHide&&S.set.catHide[id])}
+function catHid(id){var v=S.set.catHide&&S.set.catHide[id];if(v!=null)return !!v;var c=CAT.cats.filter(function(x){return x.id===id})[0];return !!(c&&c.hide)}
 var moreCats=false;
 function catName(id){var c=cats().filter(function(x){return x.id===id})[0];return c?c.icon+' '+c.name:id}
 function person(id){var p=S.people.filter(function(x){return x.id===id})[0];return p?p.name:'?'}
@@ -485,7 +485,7 @@ document.addEventListener('click',function(e){
   if(t.id==='bCats'){openCats();return}
   if(d.cup){catMove(d.cup,-1);return}
   if(d.cdn){catMove(d.cdn,1);return}
-  if(d.chid){S.set.catHide=S.set.catHide||{};if(S.set.catHide[d.chid])delete S.set.catHide[d.chid];else S.set.catHide[d.chid]=true;save();render();var y2=$('pane').scrollTop;openCats();$('pane').scrollTop=y2;return}
+  if(d.chid){S.set.catHide=S.set.catHide||{};S.set.catHide[d.chid]=!catHid(d.chid);save();render();var y2=$('pane').scrollTop;openCats();$('pane').scrollTop=y2;return}
   if(t.id==='bCatReset'){delete S.set.catOrder;delete S.set.catHide;save();render();openCats();return}
   if(t.hasAttribute('data-more')){moreCats=!moreCats;render();return}
   if(t.id==='bAlias'){openAliases();return}

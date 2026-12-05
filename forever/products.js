@@ -42,6 +42,12 @@ window.FV_CATALOG= {
    "id": "csomag",
    "name": "Csomagok",
    "icon": "📦"
+  },
+  {
+   "id": "egyeb",
+   "name": "Minták, kiegészítők, katalógusok",
+   "icon": "🗂️",
+   "hide": true
   }
  ],
  "products": [
@@ -536,17 +542,27 @@ window.FV_CATALOG= {
   },
   {
    "id": "forever-malosi",
-   "name": "Forever Malosi",
-   "cat": "kieg",
+   "name": "Forever Malosi (férfi parfüm)",
+   "cat": "test",
    "cc": 0.134,
-   "code": "644"
+   "code": "644",
+   "aliases": [
+    "parfüm",
+    "férfi parfüm",
+    "illat"
+   ]
   },
   {
    "id": "forever-alofa",
-   "name": "Forever Alofa",
-   "cat": "kieg",
+   "name": "Forever Alofa (női parfüm)",
+   "cat": "test",
    "cc": 0.134,
-   "code": "643"
+   "code": "643",
+   "aliases": [
+    "parfüm",
+    "női parfüm",
+    "illat"
+   ]
   },
   {
    "id": "forever-lite-ultra-csokolade",
@@ -1181,14 +1197,22 @@ window.FV_CATALOG= {
    "name": "Start Your Journey csomag",
    "cat": "csomag",
    "cc": 2.0,
-   "code": "6931"
+   "code": "6931",
+   "aliases": [
+    "mintakollekció",
+    "minta"
+   ]
   },
   {
    "id": "a-touch-of-forever-combo-pak",
    "name": "A Touch of Forever Combo Pak",
    "cat": "csomag",
    "cc": 2.0,
-   "code": "001"
+   "code": "001",
+   "aliases": [
+    "mintakollekció",
+    "minta"
+   ]
   },
   {
    "id": "argi-aloe-mini-tripack",
@@ -1251,7 +1275,11 @@ window.FV_CATALOG= {
    "name": "Retail Pak",
    "cat": "csomag",
    "cc": 2.0,
-   "code": "697"
+   "code": "697",
+   "aliases": [
+    "mintakollekció",
+    "minta"
+   ]
   },
   {
    "id": "vital-5-freedom",
