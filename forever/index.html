@@ -93,7 +93,9 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .item{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
 .plist.cmp .item{padding:3px 2px 3px 12px;gap:4px;min-height:50px}
-.plist.cmp .grow>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.plist.cmp .grow>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.plist.cmp .ccx{display:none}
+.plist.cmp.showcc .ccx{display:inline}
 .plist.cmp .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
 .plist.cmp .who{font-size:11px;padding:0 6px;margin-top:1px}
 .plist.cmp .grow .sm{font-size:11.5px}
@@ -168,7 +170,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <script>
 (function(){
 'use strict';
-var APP_V='1.8';
+var APP_V='1.9';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -242,8 +244,8 @@ function vPlan(){
     return h+naH}
   h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="mut" style="align-self:center;flex:none;font-size:17px" aria-hidden="true">⇅</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'<button class="sw" data-cmp aria-pressed="'+!!S.set.compact+'" aria-label="Kompakt nézet">Kompakt<i></i></button></div>';
   var tot=0,pc=0;
-  h+='<div class="plist'+(S.set.compact?' cmp':'')+'">'+sortItems(c.items).map(function(it){if(it.price){tot+=it.price*it.qty;pc++}
-    return '<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+(it.price?' <span class="sm mut pr" style="white-space:nowrap">'+money(it.price)+'/db</span>':'')+(ccOf(it.pid)!=null?' <span class="sm mut" style="white-space:nowrap">'+ccf(ccOf(it.pid)*it.qty)+'</span>':'')+'</div>'+
+  var cm=S.set.compact;h+='<div class="plist'+(cm?' cmp'+(S.set.cmpCC?' showcc':''):'')+'">'+sortItems(c.items).map(function(it){if(it.price){tot+=it.price*it.qty;pc++}
+    return '<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(cm?pname(it.pid).replace(/^Forever\s+/,''):pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span>'+(it.price?' <span class="sm mut pr" style="white-space:nowrap">'+money(it.price)+'/db</span>':'')+(ccOf(it.pid)!=null?' <span class="sm mut ccx" style="white-space:nowrap">'+ccf(ccOf(it.pid)*it.qty)+'</span>':'')+'</div>'+
     '<div class="step"><button data-dq="'+it.id+'" aria-label="Kevesebb">−</button><b>'+it.qty+'</b><button data-iq="'+it.id+'" aria-label="Több">+</button></div>'+
     '<button class="x" data-edit="'+it.id+'" aria-label="Szerkesztés">✎</button><button class="x" data-rm="'+it.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'</div>';
   var n=c.items.reduce(function(a,b){return a+b.qty},0),ccT=0,ccMiss=0;c.items.forEach(function(it){var v=ccOf(it.pid);if(v!=null)ccT+=v*it.qty;else ccMiss++});
@@ -359,6 +361,7 @@ function openSettings(){var s=S.set;
   var h='<div class="ph"><b>Beállítások</b>'+XI+'</div>';
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
+  h+='<div class="lab">Kompakt tervnézet<div class="seg"><button data-ccs="1" aria-pressed="'+!!s.cmpCC+'">Pontérték a sorokban</button><button data-ccs="0" aria-pressed="'+!s.cmpCC+'">Csak az összesítőben</button></div></div>';
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
@@ -430,6 +433,7 @@ document.addEventListener('click',function(e){
       uo.items.forEach(function(x){var ex=S.cart.items.filter(function(y){return !y.na==!x.na&&y.pid===x.pid&&y.who===x.who})[0];if(ex){if(!x.na)ex.qty+=x.qty}else{var ni={id:uid(),pid:x.pid,qty:x.qty,who:x.who,price:x.price||null,added:Date.now()};if(x.na)ni.na=true;S.cart.items.push(ni)}});
       if(!S.cart.date)S.cart.date=uo.date;S.orders=S.orders.filter(function(x){return x.id!==uo.id});S.set.view='terv';save();render();toast('Visszavonva – a tételek a tervben')});return}
   if(d.reorder){var o=S.orders.filter(function(x){return x.id===d.reorder})[0];o.items.forEach(function(x){var ex=S.cart.items.filter(function(y){return !y.na&&y.pid===x.pid&&y.who===x.who})[0];if(ex)ex.qty+=x.qty;else S.cart.items.push({id:uid(),pid:x.pid,qty:x.qty,who:x.who,price:x.price||null,added:Date.now()})});save();S.set.view='terv';render();toast('Tervbe téve');return}
+  if(d.ccs!=null){S.set.cmpCC=d.ccs==='1';save();render();openSettings();return}
   if(t.hasAttribute('data-cmp')){S.set.compact=!S.set.compact;save();render();return}
   if(t.hasAttribute('data-hidena')){S.set.hideNa=!S.set.hideNa;save();render();return}
   if(d.ona){var oa=d.ona.split(':'),oo=S.orders.filter(function(x){return x.id===oa[0]})[0],ii=oo.items[+oa[1]];if(ii.na)delete ii.na;else ii.na=1;save();render();var dd=document.querySelectorAll('details.ord')[S.orders.indexOf(oo)];if(dd)dd.open=true;toast(ii.na?'Jelölve: nem volt elérhető':'Jelölve: megvettük');return}
