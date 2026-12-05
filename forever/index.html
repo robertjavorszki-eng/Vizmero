@@ -238,7 +238,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='3.3';
+var APP_V='3.4';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -250,7 +250,7 @@ var HN=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.',
 var HNL=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 function dfmt(k){if(!k)return '';var a=k.split('-');return a[0]+'. '+HN[+a[1]-1]+' '+(+a[2])+'.'}
 var LEVELS=[['kisker','Vásárló (kiskerár)',null],['as','Asszisztens supervisor (nagyker)',0],['sup','Supervisor (8% kedvezmény)',.08],['am','Asszisztens menedzser (13%)',.13],['mgr','Menedzser (18%)',.18]];
-function lvl(){var k=S.set.level||'sup';return LEVELS.filter(function(l){return l[0]===k})[0]||LEVELS[2]}
+function lvl(){var k=S.set.level||'kisker';return LEVELS.filter(function(l){return l[0]===k})[0]||LEVELS[0]}
 function r5(n){return Math.round(n/5)*5}
 function lvlPrice(pid){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl();if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
 function unitP(it){return it.price||it.paid||lvlPrice(it.pid)}
