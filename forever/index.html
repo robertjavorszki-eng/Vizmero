@@ -248,8 +248,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.4';
+var APP_V='4.5';
 var APP_CHG=[
+ ['4.5','🧪 Két új kísérleti funkció (Beállításokban kapcsolható): 🎤 diktálás – mondd ki, mit tegyek a tervbe; 📷 felismerés fotóról – az app elolvassa a címkét és megkeresi a terméket.'],
  ['4.4','A fotó kivágásánál kisebbre is veheted a képet (pl. álló, keskeny termékeknél), és bármerre szabadon mozgathatod; az üres részt a háttér színével vagy átlátszóan tölti ki.'],
  ['4.3','Frissítés után rövid értesítés jön, „Mi újság?” gombbal. Ha nyitva van az app, amikor új verzió jelenik meg, egy gombbal frissítheted.'],
  ['4.2','✨ Kísérleti háttér-eltávolítás fotóról (Beállításokban kapcsolható, a letöltött modell törölhető).'],
@@ -372,7 +373,7 @@ function vPlan(){
 function vProducts(){
   var nHid=cats().filter(function(c){return catHid(c.id)}).length;
   var q=(S.q||'').toLowerCase(),cat=S.set.cat,cnt=counts(),inCart={};S.cart.items.forEach(function(it){inCart[it.pid]=(inCart[it.pid]||0)+it.qty});
-  var h='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="tx" id="q" type="search" placeholder="Keresés, pl. halolaj…" value="'+esc(S.q||'')+'" autocomplete="off">'+(S.q?'<button class="qx" id="bQx" aria-label="Keresés törlése">✕</button>':'')+'</div>';
+  var h='<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="tx" id="q" type="search" placeholder="Keresés, pl. halolaj…" value="'+esc(S.q||'')+'" autocomplete="off">'+(S.q?'<button class="qx" id="bQx" aria-label="Keresés törlése">✕</button>':'')+'</div>'+((S.set.voice||S.set.scan)?'<div class="row" style="gap:8px">'+(S.set.voice?'<button class="sec" data-voice style="flex:1">🎤 Diktálás</button>':'')+(S.set.scan?'<button class="sec" data-scan style="flex:1">📷 Felismerés</button>':'')+'</div>':'');
   h+='<div class="chips" role="group" aria-label="Kategória">'+[['all','Mind'],['fav','⭐ Kedvencek'],['top','🔁 Gyakoriak']].concat(cats().filter(function(c){return !catHid(c.id)||moreCats||cat===c.id}).map(function(c){return [c.id,c.icon+' '+c.name]})).map(function(o){return '<button class="chip" data-cat="'+o[0]+'" aria-pressed="'+(cat===o[0])+'">'+esc(o[1])+'</button>'}).join('')+(nHid?'<button class="chip" data-more>'+(moreCats?'▴ Kevesebb':'▾ Továbbiak ('+nHid+')')+'</button>':'')+'</div>';
   var l=products().filter(function(p){return !S.hidden[p.id]&&!p.gone});
   if(q){var tk=toks(q);l=l.filter(function(p){var m=pmatch(p,tk);if(m)p.hit=(m===true?'':m);return m})}
@@ -527,7 +528,10 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.concat(XLEVELS).map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
-  h+='<div class="lab">✨ Háttér-eltávolítás fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a fotó kivágásánál megjelenik egy „✨ Háttér eltávolítása” gomb. Az első használatkor a telefon egyszer letölt egy kb. 45 MB-os képfelismerő modellt (BRIA RMBG-1.4, a Hugging Face oldalról) a böngésző tárhelyére – utána netkapcsolat nélkül is megy, a kép nem hagyja el a telefont. Wi-Fi-n érdemes.</span><div class="seg"><button data-ai="1" aria-pressed="'+(!!s.bgAi)+'">Be</button><button data-ai="0" aria-pressed="'+(!s.bgAi)+'">Ki</button></div><span class="sm mut" id="aiSize"></span><button class="sec del" id="bAiDel">🗑️ Letöltött modell törlése</button></div>';
+  h+='<div class="lab">✨ Háttér-eltávolítás fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a fotó kivágásánál megjelenik egy „✨ Háttér eltávolítása” gomb. Az első használatkor a telefon egyszer letölt egy kb. 45 MB-os képfelismerő modellt (BRIA RMBG-1.4, a Hugging Face oldalról) a böngésző tárhelyére – utána netkapcsolat nélkül is megy, a kép nem hagyja el a telefont. Wi-Fi-n érdemes.</span><div class="seg"><button data-ai="1" aria-pressed="'+(!!s.bgAi)+'">Be</button><button data-ai="0" aria-pressed="'+(!s.bgAi)+'">Ki</button></div><span class="sm mut" id="aiSize"></span><button class="sec del" id="bAiDel">🗑️ Letöltött modellek törlése (háttér-eltávolító, Whisper)</button></div>';
+  var hasW=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
+  h+='<div class="lab">🎤 Diktálás (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a Termékek fülön megjelenik a 🎤 Diktálás gomb: mondd ki, mit tegyek a tervbe (pl. „két Aloe Vera Gel és egy méz Mamáéknak”), jóváhagyás után bekerül.</span><div class="seg"><button data-vo="1" aria-pressed="'+(!!s.voice)+'">Be</button><button data-vo="0" aria-pressed="'+(!s.voice)+'">Ki</button></div>'+(s.voice?'<span class="sm" style="font-weight:500">Felismerő:</span><div class="seg" style="flex-wrap:wrap"><button data-ve="web" aria-pressed="'+(s.voiceEng!=='whisper')+'"'+(hasW?'':' disabled')+'>A telefon beépített felismerője'+(hasW?'':' (itt nem elérhető)')+'</button><button data-ve="whisper" aria-pressed="'+(s.voiceEng==='whisper'||!hasW)+'">Whisper (letöltős)</button></div><span class="sm mut">Beépített: nincs letöltés, gyors, de a hangot az Apple/Google szervere dolgozza fel. Whisper: első használatkor kb. 80 MB-os modellt tölt le, utána a hang nem hagyja el a telefont, kicsit lassabb.</span>':'')+'</div>';
+  h+='<div class="lab">📷 Felismerés fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a Termékek fülön megjelenik a 📷 Felismerés gomb: lefotózod a terméket, az app elolvassa a címkén a nevét, és megkeresi a listában. Első használatkor kb. 10 MB-os szövegfelismerőt tölt le (Tesseract), a fotó nem hagyja el a telefont.</span><div class="seg"><button data-sc="1" aria-pressed="'+(!!s.scan)+'">Be</button><button data-sc="0" aria-pressed="'+(!s.scan)+'">Ki</button></div><button class="sec del" id="bOcrDel">🗑️ Szövegfelismerő adatainak törlése</button></div>';
   h+='<div class="lab">Terméklista<span class="sm" style="font-weight:500">Utolsó frissítés: '+dfmt(CAT.updated)+'. A heti ellenőrzés után itt és a főoldalon jelzem, mi változott.</span><button class="sec" id="bChgAll">🆕 Frissítések megtekintése</button></div>';
   h+='<div class="lab">Termékkategóriák<span class="sm" style="font-weight:500">Sorrend, és hogy melyik látszik alapból, melyik a „Továbbiak” alatt.</span><button class="sec" id="bCats">📂 Kategóriák kezelése</button></div>';
   h+='<div class="lab">Becenevek, keresőszavak<span class="sm" style="font-weight:500">Itt az összes termék beceneveit egy helyen átnézheted és szerkesztheted.</span><button class="sec" id="bAlias">🏷️ Becenevek kezelése</button></div>';
@@ -594,7 +598,7 @@ picIn.addEventListener('change',function(){var f=picIn.files&&picIn.files[0];pic
 var AI=null,AIC='transformers-cache';
 function aiSizeShow(){var e=document.getElementById('aiSize');if(!e||!window.caches)return;caches.has(AIC).then(function(h){if(!h){e.textContent='Most nincs letöltve modell.';return}
   caches.open(AIC).then(function(c){return c.keys().then(function(ks){return Promise.all(ks.map(function(k){return c.match(k).then(function(r){return r?r.blob().then(function(b){return b.size}):0})}))})}).then(function(a){var t=a.reduce(function(x,y){return x+y},0);e.textContent='Letöltve: kb. '+Math.round(t/1048576)+' MB'})})}
-function aiDel(){AI=null;if(!window.caches){toast('Nincs mit törölni.');return}caches.delete(AIC).then(function(){toast('Modell törölve');aiSizeShow()})}
+function aiDel(){AI=null;WASR=null;if(!window.caches){toast('Nincs mit törölni.');return}caches.delete(AIC).then(function(){toast('Modell törölve');aiSizeShow()})}
 function aiLoad(prog){if(AI)return AI;AI=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3').then(function(T){T.env.allowLocalModels=false;T.env.useBrowserCache=true;
     var seen={};function cb(x){if(x.status==='progress'&&x.total){seen[x.file]=[x.loaded,x.total];var l=0,t=0;Object.keys(seen).forEach(function(k){l+=seen[k][0];t+=seen[k][1]});prog('Modell letöltése… '+Math.round(l/1048576)+' / '+Math.round(t/1048576)+' MB')}}
     return Promise.all([T.AutoModel.from_pretrained('briaai/RMBG-1.4',{config:{model_type:'custom'},dtype:'q8',progress_callback:cb}),
@@ -647,6 +651,90 @@ function cropOpen(id,im,orig){var h='<div class="ph"><b>Ikon kivágása</b>'+XI+
     var old=PICS[id];PICS[id]=tr?o.toDataURL('image/png'):o.toDataURL('image/jpeg',.82);if(!savePics()){if(old)PICS[id]=old;else delete PICS[id];return}toast('Fotó mentve');render();openInfo(id)}}
 document.addEventListener('click',function(e){var a=e.target.closest('[data-picset]');if(a){e.preventDefault();e.stopPropagation();picFor=a.dataset.picset;picIn.click();return}
   var d=e.target.closest('[data-picdel]');if(d){e.preventDefault();e.stopPropagation();var id=d.dataset.picdel;ask('Fotó törlése','Törlöd a saját fotót? Utána újra a rajzolt ikon látszik.','Törlés',function(){delete PICS[id];savePics();render();openInfo(id)})}},true);
+
+// ---------- kísérleti: diktálás ----------
+var HUN={'egy':1,'egyet':1,'ket':2,'ketto':2,'kettot':2,'harom':3,'harmat':3,'negy':4,'negyet':4,'ot':5,'otot':5,'hat':6,'hatot':6,'het':7,'hetet':7,'nyolc':8,'nyolcat':8,'kilenc':9,'kilencet':9,'tiz':10,'tizet':10,'tizenegy':11,'tizenketto':12};
+var FILL={'darab':1,'darabot':1,'db':1,'kerek':1,'kene':1,'kell':1,'teszek':1,'tegyel':1,'tedd':1,'be':1,'bele':1,'a':1,'az':1,'tervbe':1,'listara':1,'es':1,'meg':1,'is':1,'plusz':1,'forever':1,'nekem':1,'kerem':1,'legyen':1,'vegyel':1,'veszunk':1,'rendelj':1,'rendelunk':1,'szamara':1,'reszere':1,'doboz':1,'dobozt':1,'uveg':1,'uveget':1,'csomag':1};
+function vPeople(){return S.people.map(function(p){var f=fold(p.name),st=f.replace(/(eknak|eknek|nak|nek|ek|k)$/,'');if(st.length<3)st=f.slice(0,3);return {id:p.id,st:st}})}
+function ph(t){return t.replace(/ck|c/g,'k').replace(/w/g,'v').replace(/y/g,'i').replace(/ph/g,'f')}
+var VCNT=null;
+function vScore(p,tk){if(!tk.length)return 0;var nm=ph(fold(p.name)),al=p.aliases.map(function(a){return ph(fold(a))}),cd=fold(p.code),sc=0,wd=String(p.name).split(/[^A-Za-zÀ-ž0-9]+/).map(function(w){return ph(fold(w))}),tkp=tk.map(ph);
+  tkp.forEach(function(t){if(t.length>=3&&wd.indexOf(t)>=0)sc+=1;if(t.length>=3&&al.indexOf(t)>=0)sc+=1});
+  var pk=/(^|\s)(\d+\s*pack|pack|\d+\s*×)/i.test(p.name);if(pk&&!tkp.some(function(t){return /^(pack|pak|pakk|csomag|karton|4|12)/.test(t)}))sc-=.8;
+  if(VCNT&&VCNT[p.id])sc+=Math.min(.6,VCNT[p.id]*.1);if(S.fav[p.id])sc+=.3;tk=tkp;
+  tk.forEach(function(t){if(t.length<2)return;if(nm.indexOf(t)>=0||(cd&&cd===t))sc+=t.length>=4?2:1;else if(al.some(function(a){return a.indexOf(t)>=0||t.indexOf(a)>=0&&a.length>=4}))sc+=2;
+    else if(t.length>=5&&(nm.indexOf(t.slice(0,-1))>=0||nm.indexOf(t.slice(0,-2))>=0))sc+=1.5});
+  if(sc&&p.notInList)sc-=.2;if(sc&&(p.cat==='minta'||p.cat==='egyeb'))sc-=.3;return sc}
+function vCands(tk){VCNT=counts();return products().filter(function(p){return !S.hidden[p.id]&&!p.gone}).map(function(p){return {p:p,s:vScore(p,tk)}}).filter(function(x){return x.s>=1}).sort(function(a,b){return b.s-a.s||a.p.name.length-b.p.name.length}).slice(0,6)}
+function vParse(text){var segs=String(text||'').replace(/\s+(és|meg|plusz|valamint)\s+/gi,',').split(/[,;.]+/).map(function(x){return x.trim()}).filter(Boolean),pp=vPeople(),out=[],lastWho=null;
+  segs.forEach(function(sg){var words=sg.split(/\s+/),qty=null,who=null,rest=[];
+    words.forEach(function(w){var f=fold(w);if(!f)return;if(qty==null&&/^\d{1,2}$/.test(f)){qty=+f;return}if(qty==null&&HUN[f]){qty=HUN[f];return}
+      var m=pp.filter(function(x){return f.indexOf(x.st)===0})[0];if(m&&f.length>=x_len(m)){who=m.id;return}if(FILL[f])return;rest.push(f)});
+    var c=vCands(rest);if(!c.length&&!who)return;if(!c.length&&who){if(out.length&&!out[out.length-1].whoSet){out[out.length-1].who=who;out[out.length-1].whoSet=true}lastWho=who;return}
+    out.push({qty:qty||1,who:who,whoSet:!!who,pid:c[0].p.id,alts:c.map(function(x){return x.p.id}),heard:sg})});
+  out.forEach(function(o,i){if(o.who)return;for(var j=i+1;j<out.length;j++)if(out[j].whoSet){o.who=out[j].who;return}for(var k=i-1;k>=0;k--)if(out[k].whoSet){o.who=out[k].who;return}o.who=lastWho||S.set.lastWho||S.people[0].id});return out}
+function x_len(m){return m.st.length}
+var VREC=null;
+function vEngine(){var w=window.SpeechRecognition||window.webkitSpeechRecognition;return S.set.voiceEng==='whisper'||!w?'whisper':'web'}
+function openVoice(prefill){S.ui={voice:1};var h='<div class="ph"><b>🎤 Diktálás</b>'+XI+'</div><div class="sm mut">Mondd például: <i>„két Aloe Vera Gel és egy méz Mamáéknak”</i>. Több tételt „és”-sel vagy szünettel választhatsz el.</div>'+
+  '<button class="go" id="vRec">🎤 Felvétel indítása</button><div class="sm mut" id="vStat"></div><label class="lab">Amit hallottam (javíthatod is)<textarea class="tx" id="vTxt" rows="2" placeholder="pl. 2 berry nectar Mamának">'+esc(prefill||'')+'</textarea></label><button class="sec" id="vParse">🔎 Értelmezés</button><div id="vRes"></div>';
+  openSheet(h);if(prefill)vShow()}
+function vStat(t){var e=$('vStat');if(e)e.textContent=t}
+function vShow(){var t=($('vTxt')||{}).value||'',r=vParse(t);S.ui.vres=r;vRender()}
+function vRender(){var r=S.ui.vres||[],e=$('vRes');if(!e)return;if(!r.length){e.innerHTML=($('vTxt').value.trim()?'<div class="warn">Nem találtam terméket a mondatban. Próbáld a termék nevével vagy becenevével.</div>':'');return}
+  e.innerHTML='<div class="col" style="gap:8px">'+r.map(function(o,i){return '<div class="card" style="padding:10px 12px"><div class="row" style="gap:8px;align-items:center">'+picH(o.pid)+'<select class="tx" data-vpid="'+i+'" style="flex:1;min-width:0;height:42px;padding:0 8px">'+o.alts.map(function(id){return '<option value="'+id+'"'+(id===o.pid?' selected':'')+'>'+esc(pname(id))+'</option>'}).join('')+'</select><button class="x" data-vdel="'+i+'" aria-label="Kihagyás">✕</button></div>'+
+    '<div class="row" style="gap:8px;margin-top:6px;align-items:center"><div class="step"><button data-vq="'+i+'" data-d="-1" aria-label="Kevesebb">−</button><b>'+o.qty+'</b><button data-vq="'+i+'" data-d="1" aria-label="Több">+</button></div><select class="tx" data-vwho="'+i+'" style="flex:1;min-width:0;height:42px;padding:0 8px">'+S.people.map(function(p){return '<option value="'+p.id+'"'+(p.id===o.who?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select></div><div class="sm mut" style="margin-top:4px">„'+esc(o.heard)+'”</div></div>'}).join('')+
+    '<button class="go" id="vAdd">🛒 Mind a tervbe ('+r.length+')</button></div>'}
+function vAddAll(){var r=S.ui.vres||[];r.forEach(function(o){var ex=S.cart.items.filter(function(x){return !x.na&&x.pid===o.pid&&x.who===o.who&&!x.pay})[0];if(ex)ex.qty+=o.qty;else S.cart.items.push({id:uid(),pid:o.pid,qty:o.qty,who:o.who,price:null,added:Date.now()})});
+  if(r.length)S.set.lastWho=r[r.length-1].who;save();closeSheet();render();toast(r.length+' tétel a tervbe téve')}
+function vStart(){var b=$('vRec');if(VREC){VREC.stop();return}
+  if(vEngine()==='web'){var R=window.SpeechRecognition||window.webkitSpeechRecognition,rec=new R();rec.lang='hu-HU';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;var fin='';
+    rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;fin=t;var x=$('vTxt');if(x)x.value=t};
+    rec.onerror=function(ev){vStat(ev.error==='not-allowed'?'Nincs engedély a mikrofonhoz. (Beállítások → Safari → Mikrofon)':ev.error==='no-speech'?'Nem hallottam semmit – próbáld újra.':'Hiba: '+ev.error+'. Beállításokban válthatsz a Whisper motorra.')};
+    rec.onend=function(){VREC=null;var bb=$('vRec');if(bb)bb.textContent='🎤 Újra';if(fin){vStat('');vShow()}};
+    try{rec.start();VREC=rec;b.textContent='⏹️ Kész';vStat('Hallgatlak…')}catch(e){vStat('Nem indult a felvétel: '+e.message)}return}
+  // Whisper
+  if(!navigator.mediaDevices||!window.MediaRecorder){vStat('Ez a böngésző nem tud hangot felvenni.');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var ch=[],mr=new MediaRecorder(st);mr.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+    mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});VREC=null;var bb=$('vRec');if(bb){bb.textContent='🎤 Újra';bb.disabled=true}
+      wTranscribe(new Blob(ch,{type:mr.mimeType||'audio/mp4'})).then(function(t){var x=$('vTxt');if(x)x.value=t;vStat('');vShow()}).catch(function(e){console.log(e);vStat('Nem sikerült a felismerés'+(navigator.onLine?'':' (nincs internet a modell letöltéséhez)')+'.')}).then(function(){var bb=$('vRec');if(bb)bb.disabled=false})};
+    mr.start();VREC={stop:function(){mr.stop()}};b.textContent='⏹️ Kész';vStat('Hallgatlak… ha végeztél, nyomd meg a Kész gombot.')}).catch(function(){vStat('Nincs engedély a mikrofonhoz.')})}
+var WASR=null;
+function wTranscribe(blob){vStat('Hang feldolgozása…');return blob.arrayBuffer().then(function(ab){var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();return new Promise(function(res,rej){ac.decodeAudioData(ab,res,rej)}).then(function(buf){try{ac.close()}catch(e){}
+    var oc=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*16000)),16000),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();return oc.startRendering()})}).then(function(r){var pcm=r.getChannelData(0);
+    if(!WASR){WASR=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3').then(function(T){T.env.allowLocalModels=false;var seen={};
+      return T.pipeline('automatic-speech-recognition','Xenova/whisper-base',{dtype:'q8',progress_callback:function(x){if(x.status==='progress'&&x.total){seen[x.file]=[x.loaded,x.total];var l=0,t=0;Object.keys(seen).forEach(function(k){l+=seen[k][0];t+=seen[k][1]});vStat('Beszédmodell letöltése… '+Math.round(l/1048576)+' / '+Math.round(t/1048576)+' MB')}}})});WASR.catch(function(){WASR=null})}
+    return WASR.then(function(asr){vStat('Felismerés… (pár másodperc)');return asr(pcm,{language:'hungarian',task:'transcribe'})}).then(function(o){return String(o&&o.text||'').trim()})})}
+
+// ---------- kísérleti: kép alapján felismerés (címke leolvasása) ----------
+var OCRW=null,scanIn=document.createElement('input');scanIn.type='file';scanIn.accept='image/*';scanIn.style.display='none';document.body.appendChild(scanIn);
+scanIn.addEventListener('change',function(){var f=scanIn.files&&scanIn.files[0];scanIn.value='';if(!f)return;var u=URL.createObjectURL(f),im=new Image();im.onload=function(){scanRun(im,u)};im.onerror=function(){toast('Ezt a képet nem sikerült megnyitni.')};im.src=u});
+function sStat(t){var e=$('sStat');if(e)e.textContent=t}
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function ocrWorker(){if(OCRW)return OCRW;OCRW=(window.Tesseract?Promise.resolve():loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')).then(function(){
+    return Tesseract.createWorker('eng',1,{logger:function(m){if(m.status&&/loading|initializ/.test(m.status))sStat('Szövegfelismerő betöltése… '+Math.round((m.progress||0)*100)+'%');else if(m.status==='recognizing text')sStat('Címke olvasása… '+Math.round((m.progress||0)*100)+'%')}})});OCRW.catch(function(){OCRW=null});return OCRW}
+function scanOpen(){S.ui={scan:1};openSheet('<div class="ph"><b>📷 Felismerés fotóról</b>'+XI+'</div><div class="sm mut">Fotózd le a terméket úgy, hogy a <b>neve jól olvasható</b> legyen a címkén – az app elolvassa, és megkeresi a listában.</div><button class="go" id="sPick">📷 Fotó készítése / választása</button><div class="sm mut" id="sStat"></div><div id="sRes"></div>')}
+function scanRun(im,u){if(!S.ui||!S.ui.scan)scanOpen();var M=1600,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  var r=$('sRes');if(r)r.innerHTML='<img src="'+c.toDataURL('image/jpeg',.7)+'" alt="" style="width:100%;max-height:200px;object-fit:contain;border-radius:12px;margin-top:8px">';
+  sStat('Előkészítés…');ocrWorker().then(function(w){return w.recognize(c)}).then(function(o){var txt=String(o&&o.data&&o.data.text||'');scanShow(txt)}).catch(function(e){console.log(e);sStat('Nem sikerült a felismerés'+(navigator.onLine?'':' (nincs internet az első letöltéshez)')+'. Próbáld újra, vagy keress a névre.')})}
+function scanShow(txt){var tk=txt.split(/[^A-Za-zÀ-ž0-9]+/).map(fold).filter(function(t){return t.length>=3&&!/^\d+$/.test(t)}),seen={};tk=tk.filter(function(t){if(seen[t])return false;seen[t]=1;return true});
+  var c=vCands(tk),r=$('sRes');sStat(c.length?'Ezeket találtam – koppints a megfelelőre:':'Nem találtam a listában illő terméket. Próbáld közelebbről, a névre fókuszálva.');
+  if(r)r.innerHTML+=(c.length?'<div class="plist" style="margin-top:8px">'+c.slice(0,5).map(function(x,i){return '<div class="pi" data-scanp="'+x.p.id+'" style="cursor:pointer">'+picH(x.p.id)+'<div class="nm">'+esc(x.p.name)+(i===0?'<small>legvalószínűbb</small>':'')+'</div><span class="add">+</span></div>'}).join('')+'</div>':'')+
+    '<details style="margin-top:8px"><summary class="sm mut">Leolvasott szöveg</summary><div class="sm mut" style="white-space:pre-wrap">'+esc(txt.trim()||'(semmi)')+'</div></details>'}
+function expDel(which){if(which==='ocr'){OCRW=null;try{indexedDB.deleteDatabase('keyval-store')}catch(e){}toast('Szövegfelismerő adatai törölve');return}}
+document.addEventListener('click',function(e){var t=e.target;
+  if(t.closest('[data-voice]')){e.preventDefault();e.stopPropagation();openVoice();return}
+  if(t.closest('[data-scan]')){e.preventDefault();e.stopPropagation();scanOpen();scanIn.click();return}
+  if(t.id==='sPick'){e.preventDefault();e.stopPropagation();scanIn.click();return}
+  var sp=t.closest('[data-scanp]');if(sp){e.preventDefault();e.stopPropagation();openAdd(sp.dataset.scanp);return}
+  if(t.id==='vRec'){e.preventDefault();e.stopPropagation();vStart();return}
+  if(t.id==='vParse'){e.preventDefault();e.stopPropagation();vShow();return}
+  if(t.id==='vAdd'){e.preventDefault();e.stopPropagation();vAddAll();return}
+  var vd=t.closest('[data-vdel]');if(vd){e.preventDefault();e.stopPropagation();S.ui.vres.splice(+vd.dataset.vdel,1);vRender();return}
+  var vq=t.closest('[data-vq]');if(vq){e.preventDefault();e.stopPropagation();var o=S.ui.vres[+vq.dataset.vq];o.qty=Math.max(1,o.qty+(+vq.dataset.d));vRender();return}},true);
+document.addEventListener('change',function(e){var t=e.target;if(!S.ui||!S.ui.vres)return;
+  if(t.dataset.vpid!=null){S.ui.vres[+t.dataset.vpid].pid=t.value;vRender()}
+  if(t.dataset.vwho!=null){S.ui.vres[+t.dataset.vwho].who=t.value}},true);
 
 // ---------- események ----------
 document.addEventListener('click',function(e){
@@ -716,6 +804,10 @@ document.addEventListener('click',function(e){
   if(d.md){S.set.mode=d.md;save();applyTheme();openSettings();return}
   if(d.ai!=null&&t.closest('#pane')){S.set.bgAi=d.ai==='1';save();if(!S.set.bgAi&&window.caches){caches.has(AIC).then(function(h){if(h)toast('Kikapcsolva. A letöltött modell még a telefonon van – a 🗑️ gombbal törölheted.')})}openSettings();return}
   if(t.id==='bAiDel'){aiDel();return}
+  if(t.id==='bOcrDel'){expDel('ocr');return}
+  if(d.vo!=null&&t.closest('#pane')){S.set.voice=d.vo==='1';save();render();openSettings();return}
+  if(d.ve&&t.closest('#pane')){S.set.voiceEng=d.ve;save();openSettings();return}
+  if(d.sc!=null&&t.closest('#pane')){S.set.scan=d.sc==='1';save();render();openSettings();return}
   if(t.id==='bAppChg'){openAppChg();return}
   if(d.pdel){if(S.people.length<2){toast('Legalább egy név kell.');return}var pid=d.pdel;ask('Név törlése',esc(person(pid))+' törlődik a listából. A korábbi vásárlásokban „?” jelenik meg helyette.','Törlés',function(){S.people=S.people.filter(function(x){return x.id!==pid});S.cart.items.forEach(function(x){if(x.who===pid)x.who=S.people[0].id});save();openSettings()},true);return}
   if(t.id==='bExport'){exportData();return}

@@ -1523,7 +1523,9 @@ window.FV_CATALOG={
    "code": "022",
    "aliases": [
     "ajakír",
-    "szájbalzsam"
+    "szájbalzsam",
+    "ajakbalzsam",
+    "lips"
    ],
    "size": "4,2 g",
    "desc": "Ajakápoló",
