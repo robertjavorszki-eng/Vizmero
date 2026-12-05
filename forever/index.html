@@ -241,7 +241,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='3.8';
+var APP_V='3.9';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -253,14 +253,15 @@ var HN=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.',
 var HNL=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 function dfmt(k){if(!k)return '';var a=k.split('-');return a[0]+'. '+HN[+a[1]-1]+' '+(+a[2])+'.'}
 var LEVELS=[['kisker','Vásárló (kiskerár)',null],['as','Asszisztens supervisor (nagyker)',0],['sup','Supervisor (8% kedvezmény)',.08],['am','Asszisztens menedzser (13%)',.13],['mgr','Menedzser (18%)',.18]];
-function lvl(k){k=k||S.set.level||'kisker';return LEVELS.filter(function(l){return l[0]===k})[0]||LEVELS[0]}
+var XLEVELS=[['ndp','Középár – kiskerár − 15% (régi NDP)','ndp']];
+function lvl(k){k=k||S.set.level||'kisker';return LEVELS.concat(XLEVELS).filter(function(l){return l[0]===k})[0]||LEVELS[0]}
 function pLvl(pid){var p=S.people.filter(function(x){return x.id===pid})[0];return p&&p.level?p.level:null}
 function ccS(v){return S.set.compact?'':' · '+ccf(v)}
 function r5(n){return Math.round(n/5)*5}
-function lvlPrice(pid,lk){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl(lk);if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
+function lvlPrice(pid,lk){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl(lk);if(L[2]==='ndp')return p.retail?r5(p.retail*.85):null;if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
 function unitP(it){return it.price||it.paid||lvlPrice(it.pid)}
 function retailP(pid){var p=pmap()[pid];return p&&p.retail?p.retail:null}
-function lvlShort(k){return {kisker:'kiskerár',as:'nagyker',sup:'supervisor-ár',am:'asszisztens menedzser ár',mgr:'menedzser ár'}[lvl(k)[0]]}
+function lvlShort(k){return {kisker:'kiskerár',as:'nagyker',sup:'supervisor-ár',am:'asszisztens menedzser ár',mgr:'menedzser ár',ndp:'középár'}[lvl(k)[0]]}
 function chargeP(it,py){if(it.price)return it.price;var lk=pLvl(py);return lk?lvlPrice(it.pid,lk):unitP(it)}
 function money(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
 function toast(t,act,fn){var e=$('toast');e.textContent=t;if(act){var b=document.createElement('button');b.className='tact';b.textContent=act;b.onclick=function(){e.hidden=true;fn()};e.appendChild(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},act?8000:2400)}
@@ -477,7 +478,7 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
+  h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.concat(XLEVELS).map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
   h+='<div class="lab">Terméklista<span class="sm" style="font-weight:500">Utolsó frissítés: '+dfmt(CAT.updated)+'. A heti ellenőrzés után itt és a főoldalon jelzem, mi változott.</span><button class="sec" id="bChgAll">🆕 Frissítések megtekintése</button></div>';
