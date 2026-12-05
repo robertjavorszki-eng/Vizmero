@@ -241,7 +241,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='3.7';
+var APP_V='3.8';
 var CAT=window.FV_CATALOG||{cats:[],products:[]};
 var KEY='fv_data_v1';
 var $=function(id){return document.getElementById(id)};
@@ -253,13 +253,15 @@ var HN=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.',
 var HNL=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
 function dfmt(k){if(!k)return '';var a=k.split('-');return a[0]+'. '+HN[+a[1]-1]+' '+(+a[2])+'.'}
 var LEVELS=[['kisker','Vásárló (kiskerár)',null],['as','Asszisztens supervisor (nagyker)',0],['sup','Supervisor (8% kedvezmény)',.08],['am','Asszisztens menedzser (13%)',.13],['mgr','Menedzser (18%)',.18]];
-function lvl(){var k=S.set.level||'kisker';return LEVELS.filter(function(l){return l[0]===k})[0]||LEVELS[0]}
+function lvl(k){k=k||S.set.level||'kisker';return LEVELS.filter(function(l){return l[0]===k})[0]||LEVELS[0]}
+function pLvl(pid){var p=S.people.filter(function(x){return x.id===pid})[0];return p&&p.level?p.level:null}
 function ccS(v){return S.set.compact?'':' · '+ccf(v)}
 function r5(n){return Math.round(n/5)*5}
-function lvlPrice(pid){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl();if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
+function lvlPrice(pid,lk){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl(lk);if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
 function unitP(it){return it.price||it.paid||lvlPrice(it.pid)}
 function retailP(pid){var p=pmap()[pid];return p&&p.retail?p.retail:null}
-function lvlShort(){return {kisker:'kiskerár',as:'nagyker',sup:'supervisor-ár',am:'asszisztens menedzser ár',mgr:'menedzser ár'}[lvl()[0]]}
+function lvlShort(k){return {kisker:'kiskerár',as:'nagyker',sup:'supervisor-ár',am:'asszisztens menedzser ár',mgr:'menedzser ár'}[lvl(k)[0]]}
+function chargeP(it,py){if(it.price)return it.price;var lk=pLvl(py);return lk?lvlPrice(it.pid,lk):unitP(it)}
 function money(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Ft'}
 function toast(t,act,fn){var e=$('toast');e.textContent=t;if(act){var b=document.createElement('button');b.className='tact';b.textContent=act;b.onclick=function(){e.hidden=true;fn()};e.appendChild(b)}e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},act?8000:2400)}
 
@@ -319,9 +321,9 @@ function sortItems(l){var s=S.set.sort,m=pmap();l=l.slice();
   else if(s==='qty')l.sort(function(a,b){return b.qty-a.qty});
   else if(s==='who'){var ord=S.people.map(function(p){return p.id});l.sort(function(a,b){var d=ord.indexOf(a.who)-ord.indexOf(b.who);return d||(m[a.pid]?m[a.pid].name:'').localeCompare(m[b.pid]?m[b.pid].name:'','hu')})}
   return l}
-function settleData(items,isOrder){var r={};items.forEach(function(it){if(it.na)return;var py=payer(it);if(py==='p_mi')return;var u=isOrder?(it.paid||unitP(it)):unitP(it);var g=r[py]=r[py]||{tot:0,miss:0,lines:[]};if(u)g.tot+=u*it.qty;else g.miss++;g.lines.push({n:pname(it.pid),q:it.qty,u:u,who:it.who})});return r}
+function settleData(items,isOrder){var r={};items.forEach(function(it){if(it.na)return;var py=payer(it);if(py==='p_mi')return;var u=isOrder?(it.chg||it.paid||unitP(it)):chargeP(it,py);var g=r[py]=r[py]||{tot:0,miss:0,lines:[]};if(u)g.tot+=u*it.qty;else g.miss++;g.lines.push({n:pname(it.pid),q:it.qty,u:u,who:it.who})});return r}
 function settleCard(items,isOrder,date,key){var r=settleData(items,isOrder),ks=Object.keys(r);if(!ks.length)return '';SETTLE[key]={r:r,date:date};
-  return '<div class="card col settle" style="gap:6px"><b>🧾 Elszámolás</b>'+ks.map(function(k){var g=r[k];return '<div class="sumr" style="margin-top:4px"><span><b>'+esc(person(k))+'</b> fizeti</span><b>'+money(g.tot)+'</b></div>'+(S.set.compact?'':g.lines.map(function(l){return '<div class="sumr sm mut"><span>'+esc(l.n.replace(/^Forever\s+/,''))+(l.who!==k?' <span class="sm">('+esc(person(l.who))+')</span>':'')+'</span><span style="white-space:nowrap">'+l.q+' × '+(l.u?money(l.u):'? Ft')+'</span></div>'}).join(''))+(g.miss?'<div class="sm mut">'+g.miss+' tételnek nincs ára.</div>':'')+'<button class="sec" data-settle="'+key+'|'+k+'" style="margin-top:4px">📤 Elszámolás küldése – '+esc(person(k))+'</button>'}).join('')+'</div>'}
+  return '<div class="card col settle" style="gap:6px"><b>🧾 Elszámolás</b>'+ks.map(function(k){var g=r[k];return '<div class="sumr" style="margin-top:4px"><span><b>'+esc(person(k))+'</b> fizeti'+(pLvl(k)&&!isOrder?' <span class="sm mut">('+lvlShort(pLvl(k))+')</span>':'')+'</span><b>'+money(g.tot)+'</b></div>'+(S.set.compact?'':g.lines.map(function(l){return '<div class="sumr sm mut"><span>'+esc(l.n.replace(/^Forever\s+/,''))+(l.who!==k?' <span class="sm">('+esc(person(l.who))+')</span>':'')+'</span><span style="white-space:nowrap">'+l.q+' × '+(l.u?money(l.u):'? Ft')+'</span></div>'}).join(''))+(g.miss?'<div class="sm mut">'+g.miss+' tételnek nincs ára.</div>':'')+'<button class="sec" data-settle="'+key+'|'+k+'" style="margin-top:4px">📤 Elszámolás küldése – '+esc(person(k))+'</button>'}).join('')+'</div>'}
 var SETTLE={};
 function settleText(key,k){var o=SETTLE[key],g=o.r[k];return 'Forever rendelés'+(o.date?' – '+dfmt(o.date):'')+'\n'+g.lines.map(function(l){return '• '+l.n+': '+l.q+' db'+(l.u?' × '+money(l.u)+' = '+money(l.u*l.q):'')}).join('\n')+'\nÖsszesen: '+money(g.tot)}
 function vPlan(){
@@ -475,7 +477,7 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
+  h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
   h+='<div class="lab">Mentés (pl. iCloud Drive-ba)<span class="sm" style="font-weight:500">Legutóbb: '+(lb?lb.getFullYear()+'. '+HN[lb.getMonth()]+' '+lb.getDate()+'.':'még soha')+' – A Mentés gombnál válaszd: <b>Mentés a Fájlokba</b> → iCloud Drive → a mappád.</span><button class="go" id="bExport">💾 Mentés fájlba</button><button class="sec" id="bImport">📂 Visszatöltés fájlból</button><input type="file" id="fImport" accept="application/json,.json" hidden></div>';
   h+='<div class="lab">Terméklista<span class="sm" style="font-weight:500">Utolsó frissítés: '+dfmt(CAT.updated)+'. A heti ellenőrzés után itt és a főoldalon jelzem, mi változott.</span><button class="sec" id="bChgAll">🆕 Frissítések megtekintése</button></div>';
@@ -565,7 +567,7 @@ document.addEventListener('click',function(e){
   if(t.id==='bDone'){var dt=S.cart.date||today(),avI=S.cart.items.filter(function(x){return !x.na}),naI=S.cart.items.filter(function(x){return x.na});
     if(!avI.length){toast('Nincs rendelhető tétel a tervben');return}
     ask('Megrendelve?',avI.length+' tétel kerül az Előzmények közé, '+dfmt(dt)+' dátummal.'+(naI.length?' A nem elérhető tételek ('+naI.length+' db) „nem volt elérhető” jelöléssel szintén bekerülnek (nem számítanak bele semmibe), és a tervben is maradnak a következő alkalomra.':' A terv utána kiürül.'),'Igen, megrendeltem',function(){
-      var oid=uid(),bak=JSON.stringify(S.cart);S.orders.unshift({id:oid,date:dt,items:avI.concat(naI).map(function(x){var r={pid:x.pid,qty:x.qty,who:x.who,price:x.price||null};var pd=unitP(x);if(pd&&!x.na)r.paid=pd;if(x.na)r.na=1;if(x.pay)r.pay=x.pay;return r}),done:Date.now()});
+      var oid=uid(),bak=JSON.stringify(S.cart);S.orders.unshift({id:oid,date:dt,items:avI.concat(naI).map(function(x){var r={pid:x.pid,qty:x.qty,who:x.who,price:x.price||null};var pd=unitP(x);if(pd&&!x.na)r.paid=pd;var py0=payer(x);if(py0!=='p_mi'&&!x.na){var cg=chargeP(x,py0);if(cg)r.chg=cg}if(x.na)r.na=1;if(x.pay)r.pay=x.pay;return r}),done:Date.now()});
       S.orders.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});S.cart={date:'',items:naI};save();render();
       var undoFn=function(){S.orders=S.orders.filter(function(x){return x.id!==oid});S.cart=JSON.parse(bak);S.set.view='terv';save();render();toast('Visszavonva – a tételek újra a tervben')};
       S.ui={undoLast:undoFn};var lb=S.set.lastBackup;openSheet('<div class="ph"><b>✅ Rögzítve az Előzményekben</b>'+XI+'</div><p style="margin:0">Készítsünk most biztonsági mentést? '+(lb?'(Legutóbbi: '+(function(x){return dfmt(x.getFullYear()+'-'+p2(x.getMonth()+1)+'-'+p2(x.getDate()))})(new Date(lb))+')':'(Még nem volt mentés.)')+'</p><button class="go" id="bBkNow">💾 Mentés most (iCloud)</button><button class="sec" data-close>Most nem</button><button class="sec" id="bUndoLast">↩️ Mégsem rendeltem meg – visszavonás</button>')});return}
@@ -636,6 +638,7 @@ document.addEventListener('input',function(e){
   if(e.target.dataset&&e.target.dataset.pn){var p=S.people.filter(function(x){return x.id===e.target.dataset.pn})[0];if(p){p.name=e.target.value.trim()||p.name;save()}}
 });
 document.addEventListener('change',function(e){
+  if(e.target.dataset&&e.target.dataset.plvl){var pp=S.people.filter(function(x){return x.id===e.target.dataset.plvl})[0];if(e.target.value)pp.level=e.target.value;else delete pp.level;save();render();toast('Elmentve');return}
   if(e.target.dataset&&e.target.dataset.al){setAl(e.target.dataset.al,e.target.value.split(',').map(function(x){return x.trim()}).filter(Boolean));var y=$('pane').scrollTop;alRender();$('pane').scrollTop=y;return}
   if(e.target.id==='pdate'){var v=e.target.value;
     if(v&&v<today()){ask('Korábbi dátum','A '+dfmt(v)+' már elmúlt. Már leadott rendelést szeretnél rögzíteni? Ha igen, a tételek felvétele után nyomd meg a „Megrendeltem” gombot.','Igen, ez a dátum',function(){S.cart.date=v;save();render()});render();return}
