@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F3F7F1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <style>
 :root{--r:16px}
 [data-theme="aloe"][data-mode="light"]{--bg:#F3F7F1;--card:#FFFFFF;--ink:#1B2A1F;--mut:#55665A;--line:#DCE6D8;--acc:#2E7D4F;--accI:#FFFFFF;--soft:#E3EFE2;--warn:#FFF1D6;--warnI:#7A4300}
@@ -48,6 +48,7 @@
 [data-theme="sarga"][data-mode="light"]{--bg:#FFFBEA;--card:#FFFFFF;--ink:#141414;--mut:#5C5646;--line:#EEE5C2;--acc:#F2C200;--accI:#111111;--soft:#FFF3C4;--warn:#FFF1D6;--warnI:#7A4300;--pat:repeating-linear-gradient(45deg,rgba(0,0,0,.025) 0 3px,transparent 3px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.02) 0 3px,transparent 3px 6px),linear-gradient(180deg,#FFFBEA,#FFFBEA)}
 [data-theme="sarga"][data-mode="dark"]{--bg:#0B0B0B;--card:#181818;--ink:#F6F6F6;--mut:#B5AE97;--line:#2E2E2E;--acc:#FFCC00;--accI:#111111;--soft:#262418;--warn:#3E2A10;--warnI:#FFD08A;--pat:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 3px,transparent 3px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 3px,transparent 3px 6px),linear-gradient(180deg,#141414,#0A0A0A)}
 [data-theme="sarga"] h1{font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+[data-theme="sarga"] .top h1,[data-theme="piros"] .top h1,[data-theme="neon"] .top h1{font-size:clamp(17px,5.2vw,24px)}
 [data-theme="sarga"] h1::after{content:"";display:block;height:8px;width:132px;margin-top:5px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/8px 8px;border-radius:1px}
 [data-theme="sarga"] .go{font-style:italic;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 3px 0 rgba(0,0,0,.25)}
 [data-theme="sarga"] .tabs button[aria-pressed="true"]{background:var(--acc);color:var(--accI);font-style:italic}
@@ -138,6 +139,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .pi{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-top:1px solid var(--line);min-height:56px}
 .pi:first-child{border-top:0}
+.logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.cmpmode .logo{width:34px;height:34px;border-radius:9px}
 .pic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;color:var(--acc)}
 .pic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pic svg .f{fill:currentColor;fill-opacity:.35}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.big{width:64px;height:64px;border-radius:16px}.pic.big svg{width:40px;height:40px}
@@ -232,7 +234,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div class="wrap">
   <div class="hdr">
     <div class="top">
-      <div><small>Forever</small><h1>Vásárlástervező</h1></div>
+      <div class="row" style="gap:10px;align-items:center;min-width:0"><img src="icon.svg?v=2" alt="" class="logo" width="44" height="44"><div style="min-width:0"><small>Forever</small><h1>Vásárlástervező</h1></div></div>
       <button class="ib" id="bCmp" data-cmp aria-pressed="false" aria-label="Kompakt nézet" title="Kompakt nézet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="cmp-a" d="M4 6h16M4 12h16M4 18h16"/><path class="cmp-b" d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg></button><button class="ib" id="bSet" aria-label="Beállítások"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="tabs" role="group" aria-label="Nézet">
@@ -248,8 +250,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.6';
+var APP_V='4.7';
 var APP_CHG=[
+ ['4.7','🌵 Új app ikon: virágzó aloé vera (Aloe barbadensis Miller). A főképernyőn akkor cserélődik, ha az appot újra hozzáadod a Főképernyőhöz.'],
  ['4.6','🎤 Whisper javítás: nem ismételget végtelenül, zajos felvételnél levágja a csendet; választható a pontosabb (nagyobb) Whisper small modell is.'],
  ['4.5','🧪 Két új kísérleti funkció (Beállításokban kapcsolható): 🎤 diktálás – mondd ki, mit tegyek a tervbe; 📷 felismerés fotóról – az app elolvassa a címkét és megkeresi a terméket.'],
  ['4.4','A fotó kivágásánál kisebbre is veheted a képet (pl. álló, keskeny termékeknél), és bármerre szabadon mozgathatod; az üres részt a háttér színével vagy átlátszóan tölti ki.'],
@@ -532,7 +535,7 @@ function openSettings(){var s=S.set;
   h+='<div class="lab">✨ Háttér-eltávolítás fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a fotó kivágásánál megjelenik egy „✨ Háttér eltávolítása” gomb. Az első használatkor a telefon egyszer letölt egy kb. 45 MB-os képfelismerő modellt (BRIA RMBG-1.4, a Hugging Face oldalról) a böngésző tárhelyére – utána netkapcsolat nélkül is megy, a kép nem hagyja el a telefont. Wi-Fi-n érdemes.</span><div class="seg"><button data-ai="1" aria-pressed="'+(!!s.bgAi)+'">Be</button><button data-ai="0" aria-pressed="'+(!s.bgAi)+'">Ki</button></div><span class="sm mut" id="aiSize"></span><button class="sec del" id="bAiDel">🗑️ Letöltött modellek törlése (háttér-eltávolító, Whisper)</button></div>';
   var hasW=!!(window.SpeechRecognition||window.webkitSpeechRecognition);
   h+='<div class="lab">🎤 Diktálás (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a Termékek fülön megjelenik a 🎤 Diktálás gomb: mondd ki, mit tegyek a tervbe (pl. „két Aloe Vera Gel és egy méz Mamáéknak”), jóváhagyás után bekerül.</span><div class="seg"><button data-vo="1" aria-pressed="'+(!!s.voice)+'">Be</button><button data-vo="0" aria-pressed="'+(!s.voice)+'">Ki</button></div>'+(s.voice?'<span class="sm" style="font-weight:500">Felismerő:</span><div class="seg" style="flex-wrap:wrap"><button data-ve="web" aria-pressed="'+(s.voiceEng!=='whisper')+'"'+(hasW?'':' disabled')+'>A telefon beépített felismerője'+(hasW?'':' (itt nem elérhető)')+'</button><button data-ve="whisper" aria-pressed="'+(s.voiceEng==='whisper'||(!hasW&&s.voiceEng!=='whisper-small'))+'">Whisper base (~80 MB)</button><button data-ve="whisper-small" aria-pressed="'+(s.voiceEng==='whisper-small')+'">Whisper small – pontosabb (~250 MB)</button></div><span class="sm mut">Beépített: nincs letöltés, gyors, de a hangot az Apple/Google szervere dolgozza fel. Whisper: első használatkor letölti a modellt, utána a hang nem hagyja el a telefont, lassabb. Magyarul a „small” sokkal jobb, mint a „base”. Mindkettőnél segít, ha csendesebb helyen, közelről beszélsz.</span>':'')+'</div>';
-  h+='<div class="lab">📷 Felismerés fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a Termékek fülön megjelenik a 📷 Felismerés gomb: lefotózod a terméket, az app elolvassa a címkén a nevét, és megkeresi a listában. Első használatkor kb. 10 MB-os szövegfelismerőt tölt le (Tesseract), a fotó nem hagyja el a telefont.</span><div class="seg"><button data-sc="1" aria-pressed="'+(!!s.scan)+'">Be</button><button data-sc="0" aria-pressed="'+(!s.scan)+'">Ki</button></div><button class="sec del" id="bOcrDel">🗑️ Szövegfelismerő adatainak törlése</button></div>';
+  h+='<div class="lab">📷 Felismerés fotóról (kísérleti)<span class="sm" style="font-weight:500">Bekapcsolva a Termékek fülön megjelenik a 📷 Felismerés gomb: lefotózod a terméket, az app elolvassa a címkén a nevét, és megkeresi a listában. Első használatkor kb. 10 MB-os szövegfelismerőt tölt le (Tesseract), a fotó nem hagyja el a telefont.</span><div class="seg"><button data-scn="1" aria-pressed="'+(!!s.scan)+'">Be</button><button data-scn="0" aria-pressed="'+(!s.scan)+'">Ki</button></div><button class="sec del" id="bOcrDel">🗑️ Szövegfelismerő adatainak törlése</button></div>';
   h+='<div class="lab">Terméklista<span class="sm" style="font-weight:500">Utolsó frissítés: '+dfmt(CAT.updated)+'. A heti ellenőrzés után itt és a főoldalon jelzem, mi változott.</span><button class="sec" id="bChgAll">🆕 Frissítések megtekintése</button></div>';
   h+='<div class="lab">Termékkategóriák<span class="sm" style="font-weight:500">Sorrend, és hogy melyik látszik alapból, melyik a „Továbbiak” alatt.</span><button class="sec" id="bCats">📂 Kategóriák kezelése</button></div>';
   h+='<div class="lab">Becenevek, keresőszavak<span class="sm" style="font-weight:500">Itt az összes termék beceneveit egy helyen átnézheted és szerkesztheted.</span><button class="sec" id="bAlias">🏷️ Becenevek kezelése</button></div>';
@@ -813,7 +816,7 @@ document.addEventListener('click',function(e){
   if(t.id==='bOcrDel'){expDel('ocr');return}
   if(d.vo!=null&&t.closest('#pane')){S.set.voice=d.vo==='1';save();render();openSettings();return}
   if(d.ve&&t.closest('#pane')){S.set.voiceEng=d.ve;save();openSettings();return}
-  if(d.sc!=null&&t.closest('#pane')){S.set.scan=d.sc==='1';save();render();openSettings();return}
+  if(d.scn!=null&&t.closest("#pane")){S.set.scan=d.scn==="1";save();render();openSettings();return}
   if(t.id==='bAppChg'){openAppChg();return}
   if(d.pdel){if(S.people.length<2){toast('Legalább egy név kell.');return}var pid=d.pdel;ask('Név törlése',esc(person(pid))+' törlődik a listából. A korábbi vásárlásokban „?” jelenik meg helyette.','Törlés',function(){S.people=S.people.filter(function(x){return x.id!==pid});S.cart.items.forEach(function(x){if(x.who===pid)x.who=S.people[0].id});save();openSettings()},true);return}
   if(t.id==='bExport'){exportData();return}
