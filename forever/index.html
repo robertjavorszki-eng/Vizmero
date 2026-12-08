@@ -121,6 +121,11 @@ html{background:var(--pat,none) var(--bg);background-color:var(--bg)}
 [data-theme="neon"][data-mode="light"]{--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28212%2C0%2C111%2C0.38%29%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M40%20120%20C42%20100%2044%2086%2050%2070%22/%3E%3Cpath%20d%3D%22M50%2070%20c-10%20-2%20-18%202%20-24%208%22/%3E%3Cpath%20d%3D%22M50%2070%20c8%20-6%2018%20-6%2026%20-2%22/%3E%3Cpath%20d%3D%22M50%2070%20c-4%20-8%20-12%20-12%20-20%20-12%22/%3E%3Cpath%20d%3D%22M50%2070%20c4%20-9%2012%20-13%2022%20-12%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%280%2C179%2C199%2C0.60%29%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2240%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%22120%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22140%22%20r%3D%221%22/%3E%3C/g%3E%3C/svg%3E")}
 [data-theme="neon"][data-mode="dark"]{--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C45%2C149%2C0.34%29%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M40%20120%20C42%20100%2044%2086%2050%2070%22/%3E%3Cpath%20d%3D%22M50%2070%20c-10%20-2%20-18%202%20-24%208%22/%3E%3Cpath%20d%3D%22M50%2070%20c8%20-6%2018%20-6%2026%20-2%22/%3E%3Cpath%20d%3D%22M50%2070%20c-4%20-8%20-12%20-12%20-20%20-12%22/%3E%3Cpath%20d%3D%22M50%2070%20c4%20-9%2012%20-13%2022%20-12%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%2834%2C230%2C242%2C0.60%29%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2240%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%22120%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22140%22%20r%3D%221%22/%3E%3C/g%3E%3C/svg%3E")}
 html[data-pat="off"]{background-image:none}
+html[data-patmove="on"]{background-image:none!important}
+html[data-patmove="on"] body::before{content:"";position:fixed;left:calc(-1 * var(--ptw,150px));top:calc(-1 * var(--pth,150px));right:0;bottom:0;z-index:-1;pointer-events:none;background-image:var(--pat,none);background-size:var(--ptw,150px) var(--pth,150px);animation:pat-drift 75s linear infinite;will-change:transform}
+@keyframes pat-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ptw,150px),var(--pth,150px),0)}}
+@media (prefers-reduced-motion:reduce){html[data-patmove="on"] body::before{animation:none}}
+
 html[data-theme="gyemant"],html[data-theme="zafir"],html[data-theme="smaragd"],html[data-theme="rubin"],html[data-theme="ametiszt"]{background-size:150px 150px,100% 100%}
 html[data-pat="on"] .card,html[data-pat="on"] .plist,html[data-pat="on"] .tabs{background:color-mix(in srgb,var(--card) 84%,transparent)}
 html[data-pat="on"] .tabs{background:color-mix(in srgb,var(--soft) 84%,transparent)}
@@ -472,8 +477,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='5.9';
+var APP_V='6.0';
 var APP_CHG=[
+ ['6.0','A háttérminta lassan úszik minden témánál, nappal és éjjel (Beállítások → A minta lassan úszik). Új: Minden indításkor más téma 🎲 (alapból ki).'],
  ['5.9','Minden téma fejléce éjjel is animált (sötét ég, csillagok, a nap helyett hold), és decemberben a Mikulás is megjelenik puttonnyal, integetve.'],
  ['5.8','🗓️ Havi témák: 12 hónap saját, animált témával (újév és hóember, farsang, tavasz, húsvét, virágzó kert, Balaton, napraforgó, aug. 20., szüret, hegyi túra, Márton-nap, karácsony, szilveszter), nappal és éjjel is. Automatikusan vált a hónap szerint, vagy választhatsz kézzel (Beállítások → Havi témák).'],
  ['5.7','Az animáció a fejléc üres részére került, mint a Családi tervben (színes fejléc, talaj, mozgó rajz a gombok mellett); a Beállítások alján Tetejére és Rendben gomb.'],
@@ -563,13 +569,16 @@ function mpv(t,md){var a=ART[t];return '<div class="mp" data-theme="'+t+'" data-
 
 var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(){var m=S.set.mode==='auto'?(mq&&mq.matches?'dark':'light'):S.set.mode,TH=curTheme();
-  document.documentElement.setAttribute('data-theme',TH);document.documentElement.setAttribute('data-mode',m);document.documentElement.setAttribute('data-pat',S.set.pattern===false?'off':'on');var bn=S.set.banner||'anim',de=document.documentElement;de.setAttribute('data-vivid',bn!=='off'&&ART[TH]?'on':'off');de.setAttribute('data-anim',bn==='still'?'off':'on');
+  document.documentElement.setAttribute('data-theme',TH);document.documentElement.setAttribute('data-mode',m);document.documentElement.setAttribute('data-pat',S.set.pattern===false?'off':'on');var bn=S.set.banner||'anim',de=document.documentElement;de.setAttribute('data-vivid',bn!=='off'&&ART[TH]?'on':'off');de.setAttribute('data-anim',bn==='still'?'off':'on');patMove(S.set.patmove!==false);
   var ar=document.getElementById('art'),a=ART[TH];if(ar&&a&&ar.getAttribute('data-k')!==TH+newYear()){ar.setAttribute('data-k',TH+newYear());var am=document.getElementById('artm');if(am){am.className=a[3]?'car':'';am.innerHTML='<svg viewBox="0 0 '+a[1]+' '+a[2]+'"'+(a[3]?'':' preserveAspectRatio="xMaxYMax meet"')+'>'+a[0].replace(/__Y__/g,newYear())+'</svg>'}ar.innerHTML='<div class="gr"></div>'+(a[4]?'<div class="fly"><svg width="72" height="20" viewBox="0 0 60 18" style="overflow:visible;display:block">'+a[4]+'</svg></div>':'')}
   setTimeout(fitArt,0);var bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();var tc=document.querySelector('meta[name=theme-color]');if(tc&&bg)tc.setAttribute('content',bg)}
 function fitArt(){var am=$('artm'),tp=document.querySelector('.top');if(!am||!tp||getComputedStyle(am).display==='none')return;var h=tp.querySelector('h1'),b=$('bCmp');if(!h||!b)return;var r=document.createRange();r.selectNodeContents(h);var tr=r.getBoundingClientRect().right,bl=b.getBoundingClientRect().left,R=tp.getBoundingClientRect().right;var w=Math.max(70,Math.min(140,bl-tr-6));am.style.width=w+'px';am.style.right=(R-bl+4)+'px'}
 window.addEventListener('resize',function(){setTimeout(fitArt,50)});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&S.set.theme==='havi')applyTheme()});
 if(mq){try{mq.addEventListener('change',applyTheme)}catch(e){mq.addListener(applyTheme)}}
+function patMove(on){var de=document.documentElement;de.setAttribute('data-patmove','off');if(!on||de.getAttribute('data-pat')==='off')return;var cs=getComputedStyle(de),sz=(cs.backgroundSize||'').split(',')[0].trim(),w=0,h=0,m=sz.match(/^(\d+(?:\.\d+)?)px(?:\s+(\d+(?:\.\d+)?)px)?/);if(m){w=+m[1];h=+(m[2]||m[1])}else{var p=cs.getPropertyValue('--pat')||'',a=p.match(/width(?:%3D%22|=\\?["'])(\d+)/),b=p.match(/height(?:%3D%22|=\\?["'])(\d+)/);if(!a&&!p.match(/url/))return;w=a?+a[1]:150;h=b?+b[1]:w}de.style.setProperty('--ptw',w+'px');de.style.setProperty('--pth',h+'px');de.setAttribute('data-patmove','on')}
+var FVTH=["sivatag", "aloe", "mez", "lev", "tenger", "neon", "gyemant", "zafir", "smaragd", "rubin", "ametiszt", "sarga", "piros", "tel", "gorog", "karacsony", "szilveszter"];
+if(S.set.rand){(function(){var all=FVTH.concat(MONTHLY.map(function(x){return x[0]})).filter(function(v,i,a){return a.indexOf(v)===i}),cur=curTheme();all=all.filter(function(x){return x!==cur});S.set.theme=all[Math.floor(Math.random()*all.length)];save()})()}
 applyTheme();
 
 // ---------- nézetek ----------
@@ -794,6 +803,8 @@ function openSettings(){var s=S.set;
   h+='<button class="mbar" data-monthly aria-pressed="'+(!!mo)+'"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Havi témák – 12 hónap</b><small>'+(s.theme==='havi'?'Automatikus: most „'+mo[2]+'”':(mo?'Kézzel választva: „'+mo[2]+'”':'Hónap szerint magától vált, vagy válassz kézzel'))+'</small></span><span style="font-size:20px;color:var(--mut)">›</span></button>';
   h+='<div class="lab">Animált fejléc<div class="seg">'+[['anim','🎬 Mozgó'],['still','Álló kép'],['off','Ki']].map(function(t){return '<button data-bnr="'+t[0]+'" aria-pressed="'+((s.banner||'anim')===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><span class="sm" style="font-weight:500">Minden témánál nappal és éjjel is látszik; a rajz a fejléc üres részén mozog.</span></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
+  h+='<div class="lab">A minta lassan úszik<div class="seg"><button data-pmv="1" aria-pressed="'+(s.patmove!==false)+'">Be</button><button data-pmv="0" aria-pressed="'+(s.patmove===false)+'">Ki</button></div></div>';
+  h+='<div class="lab">Minden indításkor más téma<div class="seg"><button data-rnd="0" aria-pressed="'+(!s.rand)+'">Ki</button><button data-rnd="1" aria-pressed="'+(!!s.rand)+'">🎲 Be</button></div><span class="sm" style="font-weight:500">Bekapcsolva minden megnyitáskor véletlenszerűen választ a témák (és a havi témák) közül. Automatikus módban a napszaknak megfelelő nappali vagy éjszakai változat jön.</span></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.concat(XLEVELS).map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
   var lb=s.lastBackup?new Date(s.lastBackup):null;
@@ -1084,6 +1095,8 @@ document.addEventListener('click',function(e){
   if(d.mpick){S.set.theme=d.mpick;save();applyTheme();openMonthly();return}
   if(d.bnr){S.set.banner=d.bnr;save();applyTheme();openSettings();return}
   if(d.th){S.set.theme=d.th;save();applyTheme();openSettings();return}
+  if(d.pmv!=null){S.set.patmove=d.pmv==='1';save();applyTheme();openSettings();return}
+  if(d.rnd!=null){S.set.rand=d.rnd==='1';save();openSettings();return}
   if(d.pat!=null&&t.closest('#pane')){S.set.pattern=d.pat==='1';save();applyTheme();openSettings();return}
   if(d.lvl){S.set.level=d.lvl;save();render();openSettings();return}
   if(d.md){S.set.mode=d.md;save();applyTheme();openSettings();return}

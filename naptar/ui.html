@@ -197,6 +197,11 @@ html[data-theme="gyemant"],html[data-theme="zafir"],html[data-theme="smaragd"],h
 .pv[data-vivid="on"] .c{border-color:var(--vline)}
 html{background:var(--pat,none) var(--bg);background-color:var(--bg)}
 html[data-pat="off"]{background-image:none}
+html[data-patmove="on"]{background-image:none!important}
+html[data-patmove="on"] body::before{content:"";position:fixed;left:calc(-1 * var(--ptw,150px));top:calc(-1 * var(--pth,150px));right:0;bottom:0;z-index:-1;pointer-events:none;background-image:var(--pat,none);background-size:var(--ptw,150px) var(--pth,150px);animation:pat-drift 75s linear infinite;will-change:transform}
+@keyframes pat-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ptw,150px),var(--pth,150px),0)}}
+@media (prefers-reduced-motion:reduce){html[data-patmove="on"] body::before{animation:none}}
+
 body{background:transparent!important}
 html[data-pat="on"] .card,html[data-pat="on"] .box,html[data-pat="on"] .sum>div,html[data-pat="on"] .ym,html[data-pat="on"] .szb,html[data-pat="on"] .mc{background:color-mix(in srgb,var(--card) 86%,transparent)}
 html[data-pat="on"] .tabs{background:color-mix(in srgb,var(--tab) 86%,transparent)}
@@ -385,7 +390,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v22 · 2026.12.08.</p>
+  <p class="small">Felület v23 · 2026.12.08.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -401,11 +406,11 @@ var WHO=[['k','Kristóf','K'],['p','Panna','P'],['o','Oli','O'],['f','Család','
 var THEMES=[["lila", "Levendula (alap)", "Lila, az eredeti"], ["erdo", "Erdő", "Nyugodt zöldek"], ["tenger", "Tenger", "Hűvös kékek"], ["nap", "Naplemente", "Meleg, vidám színek"], ["mez", "Méz", "Borostyán, méhsejt"], ["sivatag", "Aloé sivatag 🌵", "Kék ég, terrakotta, aloé"], ["gyemant", "Gyémánt 💎", "Csillogó, hűvös"], ["zafir", "Zafír 🔷", "Mélykék drágakő"], ["smaragd", "Smaragd 💚", "Zöld drágakő"], ["rubin", "Rubin ❤️", "Vörös drágakő"], ["ametiszt", "Ametiszt 💜", "Lila drágakő"], ["neon", "Neon 🌴", "GTA-hangulat"], ["sarga", "Versenysárga 🏁", "Ferrari / Lambo sárga"], ["piros", "Versenypiros 🏁", "Ferrari piros"], ["tel", "Téli kandalló 🔥", "Hó, fenyő, pattogó tűz – nappal és éjjel is mozog"], ["gorog", "Görög tengerpart 🏛️", "Fehér házak, kék kupolák, sziklák, vitorlás"], ["karacsony", "Karácsony 🎅", "Feldíszített fa, ajándékok, hóember, Mikulás szánja"], ["szilveszter", "Szilveszter 🎆", "Tűzijáték, pezsgő, konfetti, városi éjszaka"]];
 
 var S={data:null,map:{},view:'het',cur:null,flt:'all',today:null};
-var MEM={},SKEYS=['nt_theme','nt_mode','nt_pat','nt_vivid','nt_anim','nt_view'],SVT=null;
+var MEM={},SKEYS=['nt_theme','nt_mode','nt_pat','nt_vivid','nt_anim','nt_view','nt_rand','nt_pmov'],SVT=null;
 function ls(k,v){if(v===undefined){try{var x=localStorage.getItem(k);if(x!==null)return x}catch(e){}return MEM.hasOwnProperty(k)?MEM[k]:null}
   MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}if(SKEYS.indexOf(k)>=0)saveSet()}
 function saveSet(){clearTimeout(SVT);SVT=setTimeout(function(){var o={};SKEYS.forEach(function(k){var x=ls(k);if(x!==null)o[k]=x});try{google.script.run.withFailureHandler(function(){}).saveSettings(JSON.stringify(o))}catch(e){}},800)}
-function loadSet(){try{google.script.run.withSuccessHandler(function(j){if(!j)return;var o;try{o=JSON.parse(j)}catch(e){return}var ch=false;SKEYS.forEach(function(k){if(o[k]!=null&&ls(k)!==o[k]){MEM[k]=o[k];try{localStorage.setItem(k,o[k])}catch(e){}ch=true}});if(ch){applyTheme();if(o.nt_view&&typeof S!=='undefined'&&S.view!==o.nt_view){S.view=o.nt_view;try{render()}catch(e){}}}}).withFailureHandler(function(){}).getSettings()}catch(e){}}
+function loadSet(){try{google.script.run.withSuccessHandler(function(j){if(!j)return;var o;try{o=JSON.parse(j)}catch(e){return}var ch=false;if(o.nt_rand==='on'&&!RANDDONE){MEM.nt_rand='on';try{localStorage.setItem('nt_rand','on')}catch(e){}randTheme()}SKEYS.forEach(function(k){if(RANDDONE&&k==='nt_theme')return;if(o[k]!=null&&ls(k)!==o[k]){MEM[k]=o[k];try{localStorage.setItem(k,o[k])}catch(e){}ch=true}});if(ch){applyTheme();if(o.nt_view&&typeof S!=='undefined'&&S.view!==o.nt_view){S.view=o.nt_view;try{render()}catch(e){}}}}).withFailureHandler(function(){}).getSettings()}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pd(k){var a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])}
@@ -459,14 +464,17 @@ function applyTheme(){var de=document.documentElement,t=ls('nt_theme')||'lila',m
   if(t==='auto'){t='lila';m='auto'}else if(t==='ejj'){t='lila';m='dark'}else if(t==='lev'){t='lila'}
   if(!THEMES.some(function(x){return x[0]===t})&&!MONTHLY.some(function(x){return x[0]===t}))t='lila';
   var md=m==='auto'?(MQ&&MQ.matches?'dark':'light'):m;de.setAttribute('data-theme',t);de.setAttribute('data-mode',md);de.setAttribute('data-pat',ls('nt_pat')==='off'?'off':'on');
-  de.setAttribute('data-vivid',ls('nt_vivid')!=='off'?'on':'off');de.setAttribute('data-anim',ls('nt_anim')==='off'?'off':'on');
+  de.setAttribute('data-vivid',ls('nt_vivid')!=='off'?'on':'off');patMove(ls('nt_pmov')!=='off');de.setAttribute('data-anim',ls('nt_anim')==='off'?'off':'on');
   var ar=document.getElementById('art'),a=ART[t];if(ar&&a&&ar.getAttribute('data-k')!==t+newYear()){ar.setAttribute('data-k',t+newYear());var z=a[3]?1.25:(a[1]>=100?1.3:1.55);ar.innerHTML='<div class="gr"></div><div class="mo'+(a[3]?' car':'')+'"><svg width="'+Math.round(a[1]*z)+'" height="'+Math.round(a[2]*z)+'" viewBox="0 0 '+a[1]+' '+a[2]+'" style="overflow:visible;display:block">'+a[0].replace(/__Y__/g,newYear())+'</svg></div>'+(a[4]?'<div class="fly"><svg width="72" height="20" viewBox="0 0 60 18" style="overflow:visible;display:block">'+a[4]+'</svg></div>':'')}
   var mc=document.querySelector('meta[name=theme-color]'),bg=getComputedStyle(de).getPropertyValue('--bg').trim();if(mc&&bg)mc.setAttribute('content',bg)}
 (function(){var o=ls('nt_theme');if(o==='auto'){ls('nt_theme','lila');ls('nt_mode','auto')}else if(o==='ejj'){ls('nt_theme','lila');ls('nt_mode','dark')}else if(o==='lev'){ls('nt_theme','lila');if(!ls('nt_mode'))ls('nt_mode','light')}else if(o&&!ls('nt_mode'))ls('nt_mode','light')})();
+function patMove(on){var de=document.documentElement;de.setAttribute('data-patmove','off');if(!on||de.getAttribute('data-pat')==='off')return;var cs=getComputedStyle(de),sz=(cs.backgroundSize||'').split(',')[0].trim(),w=0,h=0,m=sz.match(/^(\d+(?:\.\d+)?)px(?:\s+(\d+(?:\.\d+)?)px)?/);if(m){w=+m[1];h=+(m[2]||m[1])}else{var p=cs.getPropertyValue('--pat')||'',a=p.match(/width(?:%3D%22|=\\?["'])(\d+)/),b=p.match(/height(?:%3D%22|=\\?["'])(\d+)/);if(!a&&!p.match(/url/))return;w=a?+a[1]:150;h=b?+b[1]:w}de.style.setProperty('--ptw',w+'px');de.style.setProperty('--pth',h+'px');de.setAttribute('data-patmove','on')}
+var RANDDONE=false;
+function randTheme(){if(RANDDONE)return;RANDDONE=true;var all=THEMES.map(function(x){return x[0]}).concat(MONTHLY.map(function(x){return x[0]})).filter(function(v,i,a){return a.indexOf(v)===i});var cur=document.documentElement.getAttribute('data-theme');all=all.filter(function(x){return x!==cur});ls('nt_theme',all[Math.floor(Math.random()*all.length)]);applyTheme()}
 function setTheme(t){ls('nt_theme',t);applyTheme()}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&ls('nt_theme')==='havi')applyTheme()});
 applyTheme();if(MQ){var f=function(){if((ls('nt_mode')||'auto')==='auto')applyTheme()};if(MQ.addEventListener)MQ.addEventListener('change',f);else if(MQ.addListener)MQ.addListener(f)}
-var sv=ls('nt_view');if(sv)S.view=sv;loadSet();
+var sv=ls('nt_view');if(sv)S.view=sv;if(ls('nt_rand')==='on')randTheme();loadSet();
 
 var LTRY=0,LTIMER=null,OFFL=false;
 function load(manual){clearTimeout(LTIMER);if(manual)LTRY=0;
@@ -842,6 +850,8 @@ function openTheme(){
   h+='<div class="tlab">Fejléc stílusa (nappal és éjjel)</div>'+seg('tviv',[['on','🎨 Élénk'],['off','Visszafogott']],ls('nt_vivid')==='off'?'off':'on');
   h+='<div class="tlab">Mozgó rajz a fejlécben</div>'+seg('tanim',[['on','Be'],['off','Ki']],ls('nt_anim')==='off'?'off':'on');
   h+='<div class="tlab">Háttérminta</div>'+seg('tpat',[['on','Mintás'],['off','Sima']],pat);
+  h+='<div class="tlab">A minta lassan úszik</div>'+seg('tpmov',[['on','Be'],['off','Ki']],ls('nt_pmov')==='off'?'off':'on');
+  h+='<div class="tlab">Minden indításkor más téma</div>'+seg('trand',[['off','Ki'],['on','🎲 Be']],ls('nt_rand')==='on'?'on':'off')+'<span class="small" style="text-align:left">Bekapcsolva minden megnyitáskor véletlenszerűen választ a témák (és a havi témák) közül. Automatikus módban a napszaknak megfelelő nappali vagy éjszakai változat jön.</span>';
   var hv=ls('nt_theme')==='havi',ism=MONTHLY.some(function(x){return x[0]===cur});
   h+='<div class="tlab">Havi témák</div><button class="mbar" data-monthly aria-pressed="'+(hv||ism)+'"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Havi témák – 12 hónap</b><small>'+(hv?'Automatikus: most „'+MONTHLY.filter(function(x){return x[0]===cur})[0][2]+'”':(ism?'Kézzel választva: „'+MONTHLY.filter(function(x){return x[0]===cur})[0][2]+'”':'Hónap szerint magától vált, vagy válassz kézzel'))+'</small></span><span style="font-size:20px;color:var(--mut)">›</span></button>';
   h+='<div class="tlab">Téma</div><div class="th">';
@@ -901,6 +911,8 @@ document.addEventListener('click',function(e){
   if(t.dataset.tviv){ls('nt_vivid',t.dataset.tviv);applyTheme();openTheme();return}
   if(t.dataset.tanim){ls('nt_anim',t.dataset.tanim);applyTheme();openTheme();return}
   if(t.dataset.tpat){ls('nt_pat',t.dataset.tpat);applyTheme();openTheme();return}
+  if(t.dataset.tpmov){ls('nt_pmov',t.dataset.tpmov);applyTheme();openTheme();return}
+  if(t.dataset.trand){ls('nt_rand',t.dataset.trand);openTheme();return}
   if(t.id==='bTheme'){openTheme();return}
   if(t.id==='bRef'){toast('Frissítés…');load(true);return}
   if(t.id==='bRetry'){toast('Újrapróbálom…');load(true);return}
