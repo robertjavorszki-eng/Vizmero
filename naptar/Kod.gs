@@ -292,3 +292,18 @@ function lapIr(nev, ertekek) {
   }
   return lapOlvas(nev);
 }
+
+// ---- Felület-beállítások (téma stb.) mentése: a telefon böngészője nem őrzi meg tartósan ----
+function beallKulcs_() {
+  let en = '';
+  try { en = Session.getActiveUser().getEmail() || ''; } catch (e) {}
+  return 'beall_' + (en ? en.toLowerCase() : 'kozos');
+}
+function getSettings() {
+  return PropertiesService.getScriptProperties().getProperty(beallKulcs_()) || '';
+}
+function saveSettings(json) {
+  if (typeof json !== 'string' || json.length > 2000) return false;
+  PropertiesService.getScriptProperties().setProperty(beallKulcs_(), json);
+  return true;
+}

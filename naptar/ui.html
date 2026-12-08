@@ -385,7 +385,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v21 · 2026.12.08.</p>
+  <p class="small">Felület v22 · 2026.12.08.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -401,7 +401,11 @@ var WHO=[['k','Kristóf','K'],['p','Panna','P'],['o','Oli','O'],['f','Család','
 var THEMES=[["lila", "Levendula (alap)", "Lila, az eredeti"], ["erdo", "Erdő", "Nyugodt zöldek"], ["tenger", "Tenger", "Hűvös kékek"], ["nap", "Naplemente", "Meleg, vidám színek"], ["mez", "Méz", "Borostyán, méhsejt"], ["sivatag", "Aloé sivatag 🌵", "Kék ég, terrakotta, aloé"], ["gyemant", "Gyémánt 💎", "Csillogó, hűvös"], ["zafir", "Zafír 🔷", "Mélykék drágakő"], ["smaragd", "Smaragd 💚", "Zöld drágakő"], ["rubin", "Rubin ❤️", "Vörös drágakő"], ["ametiszt", "Ametiszt 💜", "Lila drágakő"], ["neon", "Neon 🌴", "GTA-hangulat"], ["sarga", "Versenysárga 🏁", "Ferrari / Lambo sárga"], ["piros", "Versenypiros 🏁", "Ferrari piros"], ["tel", "Téli kandalló 🔥", "Hó, fenyő, pattogó tűz – nappal és éjjel is mozog"], ["gorog", "Görög tengerpart 🏛️", "Fehér házak, kék kupolák, sziklák, vitorlás"], ["karacsony", "Karácsony 🎅", "Feldíszített fa, ajándékok, hóember, Mikulás szánja"], ["szilveszter", "Szilveszter 🎆", "Tűzijáték, pezsgő, konfetti, városi éjszaka"]];
 
 var S={data:null,map:{},view:'het',cur:null,flt:'all',today:null};
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var MEM={},SKEYS=['nt_theme','nt_mode','nt_pat','nt_vivid','nt_anim','nt_view'],SVT=null;
+function ls(k,v){if(v===undefined){try{var x=localStorage.getItem(k);if(x!==null)return x}catch(e){}return MEM.hasOwnProperty(k)?MEM[k]:null}
+  MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}if(SKEYS.indexOf(k)>=0)saveSet()}
+function saveSet(){clearTimeout(SVT);SVT=setTimeout(function(){var o={};SKEYS.forEach(function(k){var x=ls(k);if(x!==null)o[k]=x});try{google.script.run.withFailureHandler(function(){}).saveSettings(JSON.stringify(o))}catch(e){}},800)}
+function loadSet(){try{google.script.run.withSuccessHandler(function(j){if(!j)return;var o;try{o=JSON.parse(j)}catch(e){return}var ch=false;SKEYS.forEach(function(k){if(o[k]!=null&&ls(k)!==o[k]){MEM[k]=o[k];try{localStorage.setItem(k,o[k])}catch(e){}ch=true}});if(ch){applyTheme();if(o.nt_view&&typeof S!=='undefined'&&S.view!==o.nt_view){S.view=o.nt_view;try{render()}catch(e){}}}}).withFailureHandler(function(){}).getSettings()}catch(e){}}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function pd(k){var a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])}
@@ -462,7 +466,7 @@ function applyTheme(){var de=document.documentElement,t=ls('nt_theme')||'lila',m
 function setTheme(t){ls('nt_theme',t);applyTheme()}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&ls('nt_theme')==='havi')applyTheme()});
 applyTheme();if(MQ){var f=function(){if((ls('nt_mode')||'auto')==='auto')applyTheme()};if(MQ.addEventListener)MQ.addEventListener('change',f);else if(MQ.addListener)MQ.addListener(f)}
-var sv=ls('nt_view');if(sv)S.view=sv;
+var sv=ls('nt_view');if(sv)S.view=sv;loadSet();
 
 var LTRY=0,LTIMER=null,OFFL=false;
 function load(manual){clearTimeout(LTIMER);if(manual)LTRY=0;
