@@ -73,7 +73,14 @@ window.FV_CATALOG={
    "desc": "Natúr aloe gél ital",
    "wholesale": 11277,
    "retail": 16110,
-   "ic": "carton"
+   "ic": "carton",
+   "shop": {
+    "sup": 9985,
+    "w": 11277,
+    "r": 16110,
+    "d": "2026-12-08"
+   },
+   "dep": 1
   },
   {
    "id": "forever-aloe-berry-nectar",
@@ -90,7 +97,14 @@ window.FV_CATALOG={
    "desc": "Áfonyás aloe ivólé",
    "wholesale": 11277,
    "retail": 16110,
-   "ic": "carton"
+   "ic": "carton",
+   "shop": {
+    "sup": 9985,
+    "w": 11277,
+    "r": 16110,
+    "d": "2026-12-08"
+   },
+   "dep": 1
   },
   {
    "id": "forever-aloe-peaches",
@@ -106,7 +120,8 @@ window.FV_CATALOG={
    "desc": "Őszibarackos aloe ivólé",
    "wholesale": 11277,
    "retail": 16110,
-   "ic": "carton"
+   "ic": "carton",
+   "dep": 1
   },
   {
    "id": "forever-aloe-mango",
@@ -121,7 +136,8 @@ window.FV_CATALOG={
    "desc": "Mangós aloe ivólé",
    "wholesale": 11277,
    "retail": 16110,
-   "ic": "carton"
+   "ic": "carton",
+   "dep": 1
   },
   {
    "id": "forever-freedom",
@@ -139,7 +155,8 @@ window.FV_CATALOG={
    "desc": "Freedom ízületi ivólé",
    "wholesale": 15395,
    "retail": 21989,
-   "ic": "carton"
+   "ic": "carton",
+   "dep": 1
   },
   {
    "id": "aloe-blossom-herbal-tea",
@@ -228,7 +245,8 @@ window.FV_CATALOG={
    "desc": "Natúr gél, 4 db",
    "wholesale": 45100,
    "retail": 64430,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "4-pack-aloe-berry-nectar",
@@ -246,7 +264,8 @@ window.FV_CATALOG={
    "desc": "Áfonyás ivólé, 4 db",
    "wholesale": 45100,
    "retail": 64430,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "4-pack-aloe-peaches",
@@ -263,7 +282,8 @@ window.FV_CATALOG={
    "desc": "Őszibarackos ivólé, 4 db",
    "wholesale": 45100,
    "retail": 64430,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "4-pack-aloe-mango",
@@ -279,7 +299,8 @@ window.FV_CATALOG={
    "desc": "Mangós ivólé, 4 db",
    "wholesale": 45100,
    "retail": 64430,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "4-pack-forever-freedom",
@@ -298,7 +319,8 @@ window.FV_CATALOG={
    "desc": "Freedom ivólé, 4 db",
    "wholesale": 61570,
    "retail": 87957,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "4-pack-aloe-combo",
@@ -310,7 +332,8 @@ window.FV_CATALOG={
    "desc": "Gél, Berry, Peaches és Mango ivólé vegyesen",
    "wholesale": 45100,
    "retail": 64430,
-   "ic": "multi"
+   "ic": "multi",
+   "dep": 4
   },
   {
    "id": "forever-bee-honey",
@@ -465,7 +488,13 @@ window.FV_CATALOG={
    "desc": "Halolaj, tintahal, olívaolaj",
    "wholesale": 12647,
    "retail": 18063,
-   "ic": "tub"
+   "ic": "tub",
+   "shop": {
+    "sup": 11205,
+    "w": 12647,
+    "r": 18063,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "forever-b12-plus",
@@ -667,7 +696,13 @@ window.FV_CATALOG={
    "desc": "Ásványi anyag tabletta",
    "wholesale": 8099,
    "retail": 11567,
-   "ic": "tub"
+   "ic": "tub",
+   "shop": {
+    "sup": 7175,
+    "w": 8099,
+    "r": 11567,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "forever-vitamin-c",
@@ -1312,7 +1347,13 @@ window.FV_CATALOG={
    "desc": "Arctisztító és frissítő tonik",
    "wholesale": 5094,
    "retail": 7277,
-   "ic": "spray"
+   "ic": "spray",
+   "shop": {
+    "sup": 4510,
+    "w": 5094,
+    "r": 7277,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "replenishing-skin-oil",
@@ -1481,7 +1522,13 @@ window.FV_CATALOG={
    "desc": "Aloe folyékony szappan",
    "wholesale": 6968,
    "retail": 9955,
-   "ic": "pump"
+   "ic": "pump",
+   "shop": {
+    "sup": 6170,
+    "w": 6968,
+    "r": 9955,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "aloe-avocado-face-body-soap",
@@ -1497,7 +1544,13 @@ window.FV_CATALOG={
    "desc": "Avokádó-vaj szappan",
    "wholesale": 2173,
    "retail": 3103,
-   "ic": "soap"
+   "ic": "soap",
+   "shop": {
+    "sup": 1925,
+    "w": 2173,
+    "r": 3103,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "forever-aloe-scrub",
@@ -1604,7 +1657,13 @@ window.FV_CATALOG={
    "desc": "Jojoba sampon",
    "wholesale": 7856,
    "retail": 11221,
-   "ic": "pump"
+   "ic": "pump",
+   "shop": {
+    "sup": 6935,
+    "w": 7856,
+    "r": 11221,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "aloe-jojoba-conditioner",
@@ -1620,7 +1679,13 @@ window.FV_CATALOG={
    "desc": "Hajkondicionáló",
    "wholesale": 8394,
    "retail": 11988,
-   "ic": "pump"
+   "ic": "pump",
+   "shop": {
+    "sup": 7410,
+    "w": 8394,
+    "r": 11988,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "nourishing-hair-oil",
@@ -1650,7 +1715,13 @@ window.FV_CATALOG={
    "desc": "Fogkrém",
    "wholesale": 3402,
    "retail": 4861,
-   "ic": "tube"
+   "ic": "tube",
+   "shop": {
+    "sup": 3015,
+    "w": 3402,
+    "r": 4861,
+    "d": "2026-12-08"
+   }
   },
   {
    "id": "c9-csomag",
@@ -2397,6 +2468,15 @@ window.FV_CATALOG={
  "contentsSource": "Az árlista csomagjelölései alapján (1 = Touch of Forever, 2 = Vital⁵, 3 = Start Your Journey Sport, 4 = Start Your Journey Skin)",
  "descSource": "Termékleírás és kiszerelés: Forever Living Products Magyarország árlista, 2026. december",
  "changes": [
+  {
+   "id": "2026-12-08-1",
+   "date": "2026-12-08",
+   "title": "Webshop-árak és visszaváltási díj",
+   "items": [
+    "10 terméknél a supervisor ár a webshop szerinti (Nature-Min, Arctic Sea, Aloe Vera Gel, Bright Toothgel, Liquid Soap, Avocado Soap, Berry Nectar, Jojoba Shampoo és Conditioner, Activator)",
+    "PET-palackos aloés italoknál +50 Ft visszaváltási díj palackonként (4-es csomagnál 4 palack)"
+   ]
+  },
   {
    "date": "2026-12-05",
    "title": "Termékminták, kiegészítők, új csomagok (hivatalos webshop)",
