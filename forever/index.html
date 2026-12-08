@@ -6,7 +6,7 @@
 <title>Forever tervező</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Forever">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#F3F7F1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
@@ -122,6 +122,8 @@ html{background:var(--pat,none) var(--bg);background-color:var(--bg)}
 [data-theme="neon"][data-mode="dark"]{--pat:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C45%2C149%2C0.34%29%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M40%20120%20C42%20100%2044%2086%2050%2070%22/%3E%3Cpath%20d%3D%22M50%2070%20c-10%20-2%20-18%202%20-24%208%22/%3E%3Cpath%20d%3D%22M50%2070%20c8%20-6%2018%20-6%2026%20-2%22/%3E%3Cpath%20d%3D%22M50%2070%20c-4%20-8%20-12%20-12%20-20%20-12%22/%3E%3Cpath%20d%3D%22M50%2070%20c4%20-9%2012%20-13%2022%20-12%22/%3E%3C/g%3E%3Cg%20fill%3D%22rgba%2834%2C230%2C242%2C0.60%29%22%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2240%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%22120%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22140%22%20r%3D%221%22/%3E%3C/g%3E%3C/svg%3E")}
 html[data-pat="off"]{background-image:none}
 html[data-patmove="on"]{background-image:none!important}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);z-index:30;pointer-events:none;background:transparent}
+html[data-vivid="off"][data-mode="light"]:not([data-theme="sivatag"]) body::after{background:var(--acc)}
 html[data-patmove="on"] body::before{content:"";position:fixed;left:calc(-1 * var(--ptw,150px));top:calc(-1 * var(--pth,150px));right:0;bottom:0;z-index:-1;pointer-events:none;background-image:var(--pat,none);background-size:var(--ptw,150px) var(--pth,150px);animation:pat-drift 75s linear infinite;will-change:transform}
 @keyframes pat-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--ptw,150px),var(--pth,150px),0)}}
 @media (prefers-reduced-motion:reduce){html[data-patmove="on"] body::before{animation:none}}
@@ -477,8 +479,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='6.0';
+var APP_V='6.1';
 var APP_CHG=[
+ ['6.1','A telefon felső sávja (óra, akku) mögé is a téma fejléce kerül – este sötét, nem fehér.'],
  ['6.0','A háttérminta lassan úszik minden témánál, nappal és éjjel (Beállítások → A minta lassan úszik). Új: Minden indításkor más téma 🎲 (alapból ki).'],
  ['5.9','Minden téma fejléce éjjel is animált (sötét ég, csillagok, a nap helyett hold), és decemberben a Mikulás is megjelenik puttonnyal, integetve.'],
  ['5.8','🗓️ Havi témák: 12 hónap saját, animált témával (újév és hóember, farsang, tavasz, húsvét, virágzó kert, Balaton, napraforgó, aug. 20., szüret, hegyi túra, Márton-nap, karácsony, szilveszter), nappal és éjjel is. Automatikusan vált a hónap szerint, vagy választhatsz kézzel (Beállítások → Havi témák).'],
