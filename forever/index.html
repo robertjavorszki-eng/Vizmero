@@ -274,8 +274,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='5.3';
+var APP_V='5.4';
 var APP_CHG=[
+ ['5.4','Árak a Forever hivatalos árlistája szerint (2026.11.23-tól); a webshophoz jobban illeszkedő kerekítés; visszaváltási díj a csomagoknál és a FAB italoknál is.'],
  ['5.3','Webshop szerinti supervisor árak 10 terméknél; PET-palackos aloés italoknál +50 Ft visszaváltási díj palackonként, külön sorban az összesítőben és az elszámolásban.'],
  ['5.2','Kompakt módban a rendezés jele egy tiszta ikon lett az emoji helyett.'],
  ['5.1','Kompakt módban a fejléc és a lapfülek (Terv, Termékek…) is kisebbek.'],
@@ -309,7 +310,7 @@ function pLvl(pid){var p=S.people.filter(function(x){return x.id===pid})[0];retu
 function ccS(v){return S.set.compact?'':' · '+ccf(v)}
 function r5(n){return Math.round(n/5)*5}
 var DEP=50;function depOf(pid){var p=pmap()[pid];return p&&p.dep||0}
-function lvlPrice(pid,lk){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl(lk);if(L[0]==='sup'&&p.shop&&p.shop.sup&&p.shop.w===p.wholesale&&p.shop.r===p.retail)return p.shop.sup;if(L[2]==='ndp')return p.retail?r5(p.retail*.85):null;if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale)-r5(L[2]*(p.retail||0))}
+function lvlPrice(pid,lk){var p=pmap()[pid];if(!p||(!p.wholesale&&!p.retail))return null;var L=lvl(lk);if(L[0]==='sup'&&p.shop&&p.shop.sup&&p.shop.w===p.wholesale&&p.shop.r===p.retail)return p.shop.sup;if(L[2]==='ndp')return p.retail?r5(p.retail*.85):null;if(L[2]===null||!p.wholesale)return p.retail;if(p.noBonus)return r5(p.wholesale);return r5(p.wholesale-L[2]*(p.retail||0))}
 function unitP(it){return it.price||it.paid||lvlPrice(it.pid)}
 function retailP(pid){var p=pmap()[pid];return p&&p.retail?p.retail:null}
 function lvlShort(k){return {kisker:'kiskerár',as:'nagyker',sup:'supervisor-ár',am:'asszisztens menedzser ár',mgr:'menedzser ár',ndp:'középár'}[lvl(k)[0]]}
