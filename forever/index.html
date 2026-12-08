@@ -152,7 +152,12 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .pi{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-top:1px solid var(--line);min-height:56px}
 .pi:first-child{border-top:0}
-.logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.cmpmode .logo{width:34px;height:34px;border-radius:9px}
+.logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.lshort{display:none}.cmpmode .lshort{display:inline}.cmpmode .lfull{display:none}
+.cmpmode .pdc{padding:6px 8px 6px 12px;gap:4px!important}
+.cmpmode .pdc .lab{flex-direction:row;align-items:center;gap:10px;font-size:14px;white-space:nowrap;margin:0}
+.cmpmode .pdc .tx{min-height:36px;height:36px;padding:4px 10px;font-size:15px;flex:1;width:auto}
+.cmpmode .srt{gap:5px}.cmpmode .srt .chip{height:30px;padding:0 10px;font-size:13px}
+.cmpmode .logo{width:34px;height:34px;border-radius:9px}
 .pic{flex:none;width:38px;height:38px;border-radius:10px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;color:var(--acc)}
 .pic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.pic svg .f{fill:currentColor;fill-opacity:.35}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}.pic.big{width:64px;height:64px;border-radius:16px}.pic.big svg{width:40px;height:40px}
@@ -263,8 +268,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='4.8';
+var APP_V='4.9';
 var APP_CHG=[
+ ['4.9','Kompakt módban a Terv tetején a vásárlás dátuma egy keskeny sorba került, a rendezés gombjai kisebbek lettek.'],
  ['4.8','🌵 Új téma: Aloé sivatag – nappal kék ég és terrakotta, éjjel csillagos ég holddal. „Automatikus” módban a telefon világos/sötét beállítását követi.'],
  ['4.7','🌵 Új app ikon: virágzó aloé vera (Aloe barbadensis Miller). A főképernyőn akkor cserélődik, ha az appot újra hozzáadod a Főképernyőhöz.'],
  ['4.6','🎤 Whisper javítás: nem ismételget végtelenül, zajos felvételnél levágja a csendet; választható a pontosabb (nagyobb) Whisper small modell is.'],
@@ -364,14 +370,14 @@ function settleText(key,k){var o=SETTLE[key],g=o.r[k];return 'Forever rendelés'
 function vPlan(){
   var c=S.cart,h='';
   var dWarn=c.date&&c.date<today()?'<div class="warn">Ez a dátum már elmúlt – ha már leadott rendelést rögzítesz, nyomd meg alul a „Megrendeltem” gombot.</div>':'';
-  h+='<div class="card col" style="gap:8px"><label class="lab" for="pdate">Tervezett vásárlás napja<input class="tx" type="date" id="pdate" value="'+esc(c.date)+'"></label>'+dWarn+'</div>';
+  h+='<div class="card col pdc" style="gap:8px"><label class="lab" for="pdate"><span class="lfull">Tervezett vásárlás napja</span><span class="lshort">🗓️ Vásárlás</span><input class="tx" type="date" id="pdate" value="'+esc(c.date)+'"></label>'+dWarn+'</div>';
   var all=c.items;c={date:c.date,items:all.filter(function(x){return !x.na})};var naL=all.filter(function(x){return x.na});
   var naH=naL.length&&S.set.hideNa?naBar(naL.length):naL.length?naBar(naL.length)+'<span class="sect">🚫 Most nem elérhető – következő alkalomra</span><div class="plist na">'+naL.map(function(it){return '<div class="item"><div class="grow"><div style="font-weight:700;overflow-wrap:anywhere">'+esc(pname(it.pid))+'</div><span class="who">'+esc(person(it.who))+'</span> <span class="sm mut" style="white-space:nowrap">'+it.qty+' db</span></div><button class="chip" data-avail="'+it.id+'">✅ Elérhető</button><button class="x" data-rm="'+it.id+'" aria-label="Törlés">✕</button></div>'}).join('')+'</div>':'';
   if(!c.items.length){
     h+='<div class="card empty">Még üres a következő vásárlás.<br><br><button class="go" data-v="termek" style="max-width:320px">🛍️ Termékek hozzáadása</button></div>';
     var last=S.orders[0];if(last)h+='<button class="sec" data-reorder="'+last.id+'">🔁 A legutóbbi vásárlás ('+dfmt(last.date)+') ismét a tervbe</button>';
     return h+naH}
-  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="sm mut" style="align-self:center;flex:none">Rendezés:</span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab'],['who','Kinek']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="chips srt" role="group" aria-label="Rendezés"><span class="sm mut" style="align-self:center;flex:none"><span class="lfull">Rendezés:</span><span class="lshort">↕️</span></span>'+[['orig','Felvétel'],['name','Név'],['qty','Darab'],['who','Kinek']].map(function(o){return '<button class="chip" data-sort="'+o[0]+'" aria-pressed="'+(S.set.sort===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>';
   var tot=0,pc=0;
   var cm=S.set.compact;h+='<div class="plist'+(cm?' cmp':'')+'">'+(function(){var pw=null,grp=S.set.sort==='who';return sortItems(c.items).map(function(it){var up=unitP(it);if(up){tot+=up*it.qty;pc++}
     var gh='';if(grp&&it.who!==pw){pw=it.who;var gi=c.items.filter(function(x){return x.who===it.who}),gq=gi.reduce(function(a,b){return a+b.qty},0),gp=gi.reduce(function(a,b){return a+(unitP(b)||0)*b.qty},0);gh='<div class="grp"><span>'+esc(person(it.who))+'</span><span>'+gq+' db'+(gp?' · '+money(gp):'')+'</span></div>'}
