@@ -299,7 +299,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v18 · 2026.12.08.</p>
+  <p class="small">Felület v19 · 2026.12.08.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -736,7 +736,7 @@ function openTheme(){
   h+='<div class="tlab">Háttérminta</div>'+seg('tpat',[['on','Mintás'],['off','Sima']],pat);
   h+='<div class="tlab">Téma</div><div class="th">';
   THEMES.forEach(function(t){h+='<button class="tp" data-theme-pick="'+t[0]+'" aria-pressed="'+(cur===t[0])+'"><span><b>'+t[1]+'</b><small>'+t[2]+'</small></span><div class="tpv">'+pv(t[0],'light')+pv(t[0],'dark')+'</div></button>'});
-  var sc=$('pane').scrollTop;$('pane').innerHTML=h+'</div>';$('sheet').hidden=false;$('pane').scrollTop=sc;
+  var sc=$('pane').scrollTop;$('pane').innerHTML=h+'</div>'+'<div style="display:flex;gap:8px;margin-top:10px"><button class="sec" data-totop style="flex:1">⬆️ Tetejére</button><button class="go" data-close style="flex:1">👍 Rendben</button></div>';$('sheet').hidden=false;$('pane').scrollTop=sc;
 }
 
 document.addEventListener('click',function(e){
@@ -752,7 +752,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.day){openDay(t.dataset.day);return}
   if(t.dataset.month!=null){S.cur=t.dataset.month+'-01';S.view='ho';ls('nt_view','ho');render();window.scrollTo(0,0);return}
   if(t.dataset.f){S.flt=t.dataset.f;render();return}
-  if(t.hasAttribute('data-close')){closeSheet();return}
+  if(t.hasAttribute('data-close')){closeSheet();return}if(t.hasAttribute('data-totop')){var pn=$('pane');try{pn.scrollTo({top:0,behavior:'smooth'})}catch(x){pn.scrollTop=0}return}
   if(t.dataset.val!=null){t.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});return}
   if(t.id==='bSave'){save();return}
   if(t.id==='bCopy'){openCopy();return}

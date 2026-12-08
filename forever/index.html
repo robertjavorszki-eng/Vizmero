@@ -260,19 +260,51 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 .toast[hidden]{display:none}
 .tact{white-space:nowrap;margin-left:10px;background:transparent;border:0;color:var(--bg);font:inherit;font-weight:800;text-decoration:underline;padding:4px 2px}
 .foot{text-align:center;font-size:12px;color:var(--mut);margin-top:24px}
-#art{display:none}
-[data-vivid="on"] .hdr{top:calc(-1 * var(--ah));padding-top:0;--ah:62px}
-.cmpmode[data-vivid="on"] .hdr,[data-vivid="on"] .cmpmode .hdr{--ah:44px}
-[data-vivid="on"] #art{display:block;position:relative;flex:none;height:calc(var(--ah) + env(safe-area-inset-top));margin:0 calc(-1 * max(16px,env(safe-area-inset-left))) 0 calc(-1 * max(16px,env(safe-area-inset-right)));background:var(--vhdr);border-radius:0 0 20px 20px;overflow:hidden;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.10)}
+#art,#artm{display:none}
+[data-vivid="on"]:not([data-theme="sivatag"]) .hdr{padding-top:0}
+[data-vivid="on"]:not([data-theme="sivatag"]) .top{margin:0 calc(-1 * max(16px,env(safe-area-inset-right))) 0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(12px + var(--gh,14px)) max(16px,env(safe-area-inset-left));background:var(--vhdr);border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(0,0,0,.12);position:relative;overflow:hidden}
+[data-vivid="on"]:not([data-theme="sivatag"]) .cmpmode .top{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(5px + var(--gh,14px))}
+[data-vivid="on"] #art{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+[data-vivid="on"] .top{position:relative}[data-vivid="on"] .top>*:not(#art):not(#artm){position:relative;z-index:1}
 #art .gr{position:absolute;left:0;right:0;bottom:0;height:var(--gh,14px);background:var(--vgr)}
-#art .mo{position:absolute;left:50%;bottom:calc(var(--gh,14px) - 4px);transform:translateX(-50%);height:calc(var(--ah) - 10px)}
-#art .mo svg{height:100%;width:auto;display:block;overflow:visible}
-#art .mo.car{left:0;right:0;transform:none;bottom:calc(var(--gh,14px) - 3px);height:calc(var(--ah) * .36);overflow:hidden}#art .mo.car svg{animation:a-drive 5.5s linear infinite}
-#art .fly{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 2px);height:22px;overflow:hidden}#art .fly svg{animation:a-sleigh 11s linear infinite}
-[data-theme="sivatag"][data-vivid="on"] #art{background:none;box-shadow:none}
-#art .night{display:none}[data-mode="dark"] #art .night{display:inline}[data-mode="dark"] #art .day{display:none}
-[data-anim="off"] #art *{animation:none!important}
-@media (prefers-reduced-motion:reduce){#art *{animation:none!important}}
+#art .fly{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 1px);height:22px;overflow:hidden}#art .fly svg{animation:a-sleigh 11s linear infinite}
+[data-vivid="on"] #artm{display:block;position:absolute;z-index:0;right:calc(max(16px,env(safe-area-inset-right)) + 102px);bottom:calc(var(--gh,14px) - 5px);width:112px;height:56px;pointer-events:none}
+.cmpmode #artm{height:42px}
+#artm svg{height:100%;width:100%;display:block;overflow:visible}
+#artm.car{overflow:hidden;height:26px}#artm.car svg{position:absolute;bottom:2px;width:46px;height:20px;animation:a-drive3 4s linear infinite}
+@keyframes a-drive3{from{left:-50px}to{left:100%}}
+[data-vivid="on"]:not([data-theme="sivatag"]) .top h1{color:var(--vink);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+[data-vivid="on"]:not([data-theme="sivatag"]) .top small{color:var(--vsub)}
+[data-vivid="on"]:not([data-theme="sivatag"]) .top .ib:not([aria-pressed="true"]){background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.42);backdrop-filter:blur(4px)}
+[data-vivid="on"]:not([data-theme="sivatag"]) .top .ib:not([aria-pressed="true"]) svg{stroke:var(--vink)}
+[data-vivid="on"]:not([data-theme="sivatag"]) .logo{box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.25)}
+[data-vivid="on"][data-theme="sarga"] h1::after,[data-vivid="on"][data-theme="piros"] h1::after{background:repeating-conic-gradient(var(--vink) 0 25%,transparent 0 50%) 0 0/8px 8px}
+[data-theme="aloe"][data-vivid="on"]{--vhdr:linear-gradient(170deg,#0E7A3E,#3DBE5C 65%,#9BE36E);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%232F7D32%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#DFF7D2}
+[data-theme="mez"][data-vivid="on"]{--vhdr:linear-gradient(170deg,#FF9F00,#FFC83D 60%,#FFE28A);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2214%22%3E%3Cpath%20d%3D%22M6%201%20L12%204%20V10%20L6%2013%20L0%2010%20V4Z%20M18%201%20L24%204%20V10%20L18%2013%20L12%2010%20V4Z%22%20fill%3D%22%23E08A00%22%20stroke%3D%22%23FFD866%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E");--gh:14px;--vink:#3A2300;--vsub:#6B4300}
+[data-theme="lev"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#5B2FD6,#9B6BFF 60%,#C9A2FF);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%237E57D9%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#EADFFF}
+[data-theme="tenger"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#0066CC,#14B8E6);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2214%22%3E%3Cpath%20d%3D%22M0%206%20q10%20-6%2020%200%20t20%200%20V14%20H0Z%22%20fill%3D%22%230A4FA8%22%2F%3E%3C%2Fsvg%3E");--gh:12px;--vink:#fff;--vsub:#CFF4FF}
+[data-theme="neon"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#2B0A5E,#B0168F 55%,#FF7A3D);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2014%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22100%22%20height%3D%2214%22%20fill%3D%22%231A0533%22%2F%3E%3Cpath%20d%3D%22M0%203H100M0%208H100M20%200L0%2014M50%200V14M80%200L100%2014%22%20stroke%3D%22%23FF2E88%22%20stroke-width%3D%22.8%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");--gh:12px;--vink:#fff;--vsub:#FFD1F0}
+[data-theme="gyemant"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#2E86DE,#5FC3F5 60%,#C9EEFF);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%23BFE6FA%22%2F%3E%3C%2Fsvg%3E");--gh:10px;--vink:#fff;--vsub:#E3F6FF}
+[data-theme="zafir"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#142C8E,#2F5BFF 60%,#7FA2FF);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%230F2273%22%2F%3E%3C%2Fsvg%3E");--gh:10px;--vink:#fff;--vsub:#DCE5FF}
+[data-theme="smaragd"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#08734A,#14B87A 60%,#6FE8B5);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%2306603E%22%2F%3E%3C%2Fsvg%3E");--gh:10px;--vink:#fff;--vsub:#D6FBEA}
+[data-theme="rubin"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#8E0B2E,#E0234E 60%,#FF7A96);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%236E0822%22%2F%3E%3C%2Fsvg%3E");--gh:10px;--vink:#fff;--vsub:#FFE0E8}
+[data-theme="ametiszt"][data-vivid="on"]{--vhdr:linear-gradient(160deg,#4E1590,#8E3BDB 60%,#D3A4FF);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%233E1075%22%2F%3E%3C%2Fsvg%3E");--gh:10px;--vink:#fff;--vsub:#F0E2FF}
+[data-theme="sarga"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#FFC400,#FFE14D);--vgr:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;--gh:10px;--vink:#1A1300;--vsub:#5A4300}
+[data-theme="piros"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#B80000,#FF3B1F);--vgr:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px;--gh:10px;--vink:#fff;--vsub:#FFE0D9}
+[data-theme="sivatag"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#1E63D6,#5FA8F5);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q50%200%20100%209%20V20%20H0Z%22%20fill%3D%22%23E8742C%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#FFD86B}
+[data-theme="tel"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#2B3A67,#5B6FA8 55%,#F2A65A);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q25%202%2050%208%20T100%206%20V20%20H0Z%22%20fill%3D%22%23F4F8FF%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#FFE0B8}
+[data-theme="tel"][data-mode="dark"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#0B1430,#1E2A55 62%,#6A3018);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q25%202%2050%208%20T100%206%20V20%20H0Z%22%20fill%3D%22%23C9D6EE%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#FFF3E6;--vsub:#FFB070}
+[data-theme="gorog"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#1E88E5,#6EC6FF 70%,#CFEFFF);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2214%22%3E%3Cpath%20d%3D%22M0%205%20q10%20-5%2020%200%20t20%200%20V14%20H0Z%22%20fill%3D%22%232E9BEA%22%2F%3E%3Cpath%20d%3D%22M0%209%20q10%20-4%2020%200%20t20%200%20V14%20H0Z%22%20fill%3D%22%230D5FB8%22%2F%3E%3C%2Fsvg%3E");--gh:14px;--vink:#fff;--vsub:#FFF6D6}
+[data-theme="gorog"][data-mode="dark"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#060E22,#12285A 65%,#24508F);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2240%22%20height%3D%2214%22%3E%3Cpath%20d%3D%22M0%205%20q10%20-5%2020%200%20t20%200%20V14%20H0Z%22%20fill%3D%22%231B4F95%22%2F%3E%3Cpath%20d%3D%22M0%209%20q10%20-4%2020%200%20t20%200%20V14%20H0Z%22%20fill%3D%22%230A2A55%22%2F%3E%3C%2Fsvg%3E");--gh:14px;--vink:#fff;--vsub:#FFE6A0}
+[data-theme="karacsony"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#1B2A5C,#3A4F9A 60%,#9FB4E8);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q25%202%2050%208%20T100%206%20V20%20H0Z%22%20fill%3D%22%23F4F8FF%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#FFE08A}
+[data-theme="karacsony"][data-mode="dark"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#050A1C,#13214A 65%,#24386E);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%209%20Q25%202%2050%208%20T100%206%20V20%20H0Z%22%20fill%3D%22%23C9D6EE%22%2F%3E%3C%2Fsvg%3E");--gh:16px;--vink:#fff;--vsub:#FFD43B}
+[data-theme="szilveszter"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#120C3A,#3B1F7A 60%,#B0478F);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2216%22%3E%3Cpath%20d%3D%22M0%2016V8h6V4h6v5h5V2h7v7h4V6h6v4h7V1h3l2-1%202%201h3v7h6V5h5v6h8V7h5v9Z%22%20fill%3D%22%230D0A26%22%2F%3E%3Cg%20fill%3D%22%23FFD43B%22%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%225%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%229%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%224%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%228%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%227%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%2210%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--gh:14px;--vink:#fff;--vsub:#FFD43B}
+[data-theme="szilveszter"][data-mode="dark"][data-vivid="on"]{--vhdr:linear-gradient(180deg,#03020C,#120C3A 60%,#2A1A5E);--vgr:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2216%22%3E%3Cpath%20d%3D%22M0%2016V8h6V4h6v5h5V2h7v7h4V6h6v4h7V1h3l2-1%202%201h3v7h6V5h5v6h8V7h5v9Z%22%20fill%3D%22%2303020C%22%2F%3E%3Cg%20fill%3D%22%23FFD43B%22%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%225%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%229%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%224%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2245%22%20y%3D%228%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2258%22%20y%3D%227%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3Crect%20x%3D%2270%22%20y%3D%2210%22%20width%3D%221.4%22%20height%3D%221.4%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");--gh:14px;--vink:#fff;--vsub:#FFD43B}
+[data-theme="sivatag"][data-vivid="on"]{--vgr:none}
+#artm .a-drive{animation:none}
+#art .night{display:none}[data-mode="dark"] #artm .night{display:inline}[data-mode="dark"] #artm .day{display:none}#artm .night{display:none}[data-mode="dark"] #art .night{display:inline}[data-mode="dark"] #art .day{display:none}
+[data-anim="off"] #art *,[data-anim="off"] #artm *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#art *,#artm *{animation:none!important}}
 @keyframes a-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes a-glow{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
@@ -336,9 +368,8 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <body>
 <div class="wrap">
   <div class="hdr">
-    <div id="art" aria-hidden="true"></div>
-    <div class="top">
-      <div class="row" style="gap:10px;align-items:center;min-width:0"><img src="icon.svg?v=2" alt="" class="logo" width="44" height="44"><div style="min-width:0"><small>Forever</small><h1>Vásárlástervező</h1></div></div>
+    <div class="top"><div id="art" aria-hidden="true"></div>
+      <div class="row" style="gap:10px;align-items:center;min-width:0"><img src="icon.svg?v=2" alt="" class="logo" width="44" height="44"><div style="min-width:0"><small>Forever</small><h1>Vásárlástervező</h1></div></div><div id="artm" aria-hidden="true"></div>
       <button class="ib" id="bCmp" data-cmp aria-pressed="false" aria-label="Kompakt nézet" title="Kompakt nézet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="cmp-a" d="M4 6h16M4 12h16M4 18h16"/><path class="cmp-b" d="M4 5h16M4 9.5h16M4 14h16M4 18.5h16"/></svg></button><button class="ib" id="bSet" aria-label="Beállítások"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="tabs" role="group" aria-label="Nézet">
@@ -354,8 +385,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='5.6';
+var APP_V='5.7';
 var APP_CHG=[
+ ['5.7','Az animáció a fejléc üres részére került, mint a Családi tervben (színes fejléc, talaj, mozgó rajz a gombok mellett); a Beállítások alján Tetejére és Rendben gomb.'],
  ['5.6','Animált fejléc minden témához (Beállítások → Animált fejléc: mozgó / álló / ki), és 4 új téma: 🔥 Téli kandalló, 🏛️ Görög tengerpart, 🎅 Karácsony, 🎆 Szilveszter – ezek éjjel is animálnak.'],
  ['5.5','Opcionális szállítási költség a tervben (🚚): mi fizetjük, arányosan vagy egyenlően osztva – megjelenik az összesítőben, az elszámolásban és az Előzményekben is.'],
  ['5.4','Árak a Forever hivatalos árlistája szerint (2026.11.23-tól); a webshophoz jobban illeszkedő kerekítés; visszaváltási díj a csomagoknál és a FAB italoknál is.'],
@@ -437,8 +469,10 @@ var NIGHTV={tel:1,gorog:1,karacsony:1,szilveszter:1};
 var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(){var m=S.set.mode==='auto'?(mq&&mq.matches?'dark':'light'):S.set.mode;
   document.documentElement.setAttribute('data-theme',S.set.theme);document.documentElement.setAttribute('data-mode',m);document.documentElement.setAttribute('data-pat',S.set.pattern===false?'off':'on');var bn=S.set.banner||'anim',de=document.documentElement;de.setAttribute('data-vivid',bn!=='off'&&(m==='light'||NIGHTV[S.set.theme])&&ART[S.set.theme]?'on':'off');de.setAttribute('data-anim',bn==='still'?'off':'on');
-  var ar=document.getElementById('art'),a=ART[S.set.theme];if(ar&&a&&ar.getAttribute('data-k')!==S.set.theme){ar.setAttribute('data-k',S.set.theme);ar.innerHTML='<div class="gr"></div><div class="mo'+(a[3]?' car':'')+'"><svg viewBox="0 0 '+a[1]+' '+a[2]+'">'+a[0]+'</svg></div>'+(a[4]?'<div class="fly"><svg width="72" height="20" viewBox="0 0 60 18" style="overflow:visible;display:block">'+a[4]+'</svg></div>':'')}
-  var bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();var tc=document.querySelector('meta[name=theme-color]');if(tc&&bg)tc.setAttribute('content',bg)}
+  var ar=document.getElementById('art'),a=ART[S.set.theme];if(ar&&a&&ar.getAttribute('data-k')!==S.set.theme){ar.setAttribute('data-k',S.set.theme);var am=document.getElementById('artm');if(am){am.className=a[3]?'car':'';am.innerHTML='<svg viewBox="0 0 '+a[1]+' '+a[2]+'"'+(a[3]?'':' preserveAspectRatio="xMaxYMax meet"')+'>'+a[0]+'</svg>'}ar.innerHTML='<div class="gr"></div>'+(a[4]?'<div class="fly"><svg width="72" height="20" viewBox="0 0 60 18" style="overflow:visible;display:block">'+a[4]+'</svg></div>':'')}
+  setTimeout(fitArt,0);var bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();var tc=document.querySelector('meta[name=theme-color]');if(tc&&bg)tc.setAttribute('content',bg)}
+function fitArt(){var am=$('artm'),tp=document.querySelector('.top');if(!am||!tp||getComputedStyle(am).display==='none')return;var h=tp.querySelector('h1'),b=$('bCmp');if(!h||!b)return;var r=document.createRange();r.selectNodeContents(h);var tr=r.getBoundingClientRect().right,bl=b.getBoundingClientRect().left,R=tp.getBoundingClientRect().right;var w=Math.max(70,Math.min(140,bl-tr-6));am.style.width=w+'px';am.style.right=(R-bl+4)+'px'}
+window.addEventListener('resize',function(){setTimeout(fitArt,50)});
 if(mq){try{mq.addEventListener('change',applyTheme)}catch(e){mq.addListener(applyTheme)}}
 applyTheme();
 
@@ -448,7 +482,7 @@ function render(){
   document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===S.set.view)});
   var n=S.cart.items.reduce(function(a,b){return a+(b.na?0:b.qty)},0);var tb=document.querySelector('.tabs [data-v="terv"]');tb.innerHTML='Terv'+(n?'<span class="badge">'+n+'</span>':'');
   var f={terv:vPlan,termek:vProducts,elozm:vHistory,stat:vStats}[S.set.view]||vPlan;
-  NEWI=newIds();document.body.classList.toggle('cmpmode',!!S.set.compact);var bc=$('bCmp');if(bc)bc.setAttribute('aria-pressed',!!S.set.compact);$('main').innerHTML=chgBanner()+f();
+  NEWI=newIds();document.body.classList.toggle('cmpmode',!!S.set.compact);setTimeout(fitArt,0);var bc=$('bCmp');if(bc)bc.setAttribute('aria-pressed',!!S.set.compact);$('main').innerHTML=chgBanner()+f();
   $('foot').textContent='Forever tervező v'+APP_V+' · terméklista: '+(CAT.updated||'')+(CAT.ccSource?' · pontértékek: '+CAT.ccSource:'');
   backupNag();
 }
@@ -654,7 +688,7 @@ function openSettings(){var s=S.set;
   var h='<div class="ph"><b>Beállítások</b>'+XI+'</div>';
   h+='<div class="lab">Szinted (ebből számolja az árakat)<div class="seg" style="flex-wrap:wrap">'+LEVELS.map(function(l){return '<button data-lvl="'+l[0]+'" aria-pressed="'+(lvl()[0]===l[0])+'">'+esc(l[1])+'</button>'}).join('')+'</div><span class="sm" style="font-weight:500">A kedvezmény a kiskerár megadott %-a, ennyivel kevesebb a nagyker árnál (5 Ft-ra kerekítve), ahogy a hivatalos webshop is számolja. Árak: '+esc(CAT.priceSource||'')+'.</span></div>';
   h+='<div class="lab">Téma<div class="seg">'+th.map(function(t){return '<button data-th="'+t[0]+'" aria-pressed="'+(s.theme===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
-  h+='<div class="lab">Animált fejléc<div class="seg">'+[['anim','🎬 Mozgó'],['still','Álló kép'],['off','Ki']].map(function(t){return '<button data-bnr="'+t[0]+'" aria-pressed="'+((s.banner||'anim')===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><span class="sm" style="font-weight:500">Nappali módban minden témánál látszik, a Téli kandalló, Görög tengerpart, Karácsony és Szilveszter témánál éjjel is. Görgetéskor felcsúszik, nem foglal helyet.</span></div>';
+  h+='<div class="lab">Animált fejléc<div class="seg">'+[['anim','🎬 Mozgó'],['still','Álló kép'],['off','Ki']].map(function(t){return '<button data-bnr="'+t[0]+'" aria-pressed="'+((s.banner||'anim')===t[0])+'">'+t[1]+'</button>'}).join('')+'</div><span class="sm" style="font-weight:500">Nappali módban minden témánál látszik, a Téli kandalló, Görög tengerpart, Karácsony és Szilveszter témánál éjjel is. A rajz a fejléc üres részén mozog.</span></div>';
   h+='<div class="lab">Háttér<div class="seg"><button data-pat="1" aria-pressed="'+(s.pattern!==false)+'">✨ Mintás</button><button data-pat="0" aria-pressed="'+(s.pattern===false)+'">Sima</button></div></div>';
   h+='<div class="lab">Nappali / éjszakai<div class="seg">'+[['auto','Automatikus (rendszer)'],['light','Nappali'],['dark','Éjszakai']].map(function(t){return '<button data-md="'+t[0]+'" aria-pressed="'+(s.mode===t[0])+'">'+t[1]+'</button>'}).join('')+'</div></div>';
   h+='<div class="lab">Kinek rendelünk<div class="col" style="gap:6px">'+S.people.map(function(p){return '<div class="col" style="gap:4px"><div class="row"><input class="tx" data-pn="'+p.id+'" value="'+esc(p.name)+'" aria-label="Név"><button class="x" data-pdel="'+p.id+'" aria-label="Törlés">✕</button></div>'+(p.id==='p_mi'?'':'<label class="row sm" style="gap:8px;font-weight:600;color:var(--mut)">Neki ezen az áron adjuk:<select class="tx" data-plvl="'+p.id+'" style="flex:1;min-width:0;height:40px;padding:0 8px"><option value=""'+(p.level?'':' selected')+'>Ugyanazon, mint nekünk</option>'+LEVELS.concat(XLEVELS).map(function(l){return '<option value="'+l[0]+'"'+(p.level===l[0]?' selected':'')+'>'+esc(l[1])+'</option>'}).join('')+'</select></label>')+'</div>'}).join('')+'<button class="sec" id="bAddPerson2">👤 Új név</button></div></div>';
@@ -672,6 +706,7 @@ function openSettings(){var s=S.set;
   setTimeout(aiSizeShow,0);
   h+='<button class="sec" id="bAppChg">🆕 Mi újság az appban? (v'+APP_V+')</button>';
   h+='<span class="sm mut">A terméklistát rendszeresen frissítem; amit te veszel fel vagy jelölsz meg, a telefonodon marad. v'+APP_V+'</span>';
+  h+='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" data-totop style="flex:1">⬆️ Tetejére</button><button class="go" data-close style="flex:1">👍 Rendben</button></div>';
   openSheet(h)}
 
 function chgKey(c){return c.id||c.date}
@@ -878,7 +913,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('button,summary');if(e.target.id==='sheet'){closeSheet();return}
   if(!t||t.tagName==='SUMMARY')return;var d=t.dataset;
   if(d.v){S.set.view=d.v;save();closeSheet();render();window.scrollTo(0,0);return}
-  if(t.hasAttribute('data-close')){closeSheet();return}
+  if(t.hasAttribute('data-close')){closeSheet();return}if(t.hasAttribute('data-totop')){var pn=$('pane');try{pn.scrollTo({top:0,behavior:'smooth'})}catch(x){pn.scrollTop=0}return}
   if(t.id==='bAskOk'){var cb=S.ui&&S.ui.ask;closeSheet();if(cb)cb();return}
   if(t.id==='bSet'){openSettings();return}
   if(d.cat){S.set.cat=d.cat;S.q='';save();render();return}
