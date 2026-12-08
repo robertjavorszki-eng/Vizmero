@@ -152,7 +152,11 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .plist{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .pi{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-top:1px solid var(--line);min-height:56px}
 .pi:first-child{border-top:0}
-.logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.cmpmode #main{gap:8px;padding-top:8px}.cmpmode .plist.byw .item .who{display:none}.cmpmode .settle{margin-top:0}
+.logo{width:44px;height:44px;border-radius:12px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.cmpmode .hdr{gap:7px;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:7px}
+.cmpmode .top .ib{width:36px;height:36px;border-radius:10px}.cmpmode .top .ib svg{width:18px;height:18px}
+.cmpmode .top h1{font-size:20px}.cmpmode .top small{font-size:11px}
+.cmpmode .tabs{padding:3px;border-radius:12px}.cmpmode .tabs button{height:34px;font-size:13.5px;border-radius:9px}
+.cmpmode #main{gap:8px;padding-top:8px}.cmpmode .plist.byw .item .who{display:none}.cmpmode .settle{margin-top:0}
 #main{padding-top:8px}
 .lshort{display:none}.cmpmode .lshort{display:inline}.cmpmode .lfull{display:none}
 .cmpmode .pdc{padding:6px 8px 6px 12px;gap:4px!important}
@@ -270,8 +274,9 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 (function(){
 'use strict';
-var APP_V='5.0';
+var APP_V='5.1';
 var APP_CHG=[
+ ['5.1','Kompakt módban a fejléc és a lapfülek (Terv, Termékek…) is kisebbek.'],
  ['5.0','Kompakt módban egyenletes, kisebb távolságok a Terv lap elemei között; „Kinek” rendezésnél a tételek alól eltűnik a név (a csoportfejléc mutatja).'],
  ['4.9','Kompakt módban a Terv tetején a vásárlás dátuma egy keskeny sorba került, a rendezés gombjai kisebbek lettek.'],
  ['4.8','🌵 Új téma: Aloé sivatag – nappal kék ég és terrakotta, éjjel csillagos ég holddal. „Automatikus” módban a telefon világos/sötét beállítását követi.'],
