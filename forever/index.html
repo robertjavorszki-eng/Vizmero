@@ -595,7 +595,7 @@ function chgNew(){var sk=S.set.seenKeys||{},old=S.set.seenChg||'';return chgList
 function newIds(){var m={},lim=new Date(Date.now()-30*864e5).toISOString().slice(0,10);chgList().forEach(function(c){if(c.date>=lim)(c.items||[]).forEach(function(i){if(i.kind==='new'&&i.id)m[i.id]=1})});CAT.products.forEach(function(p){if(p.added&&p.added>=lim)m[p.id]=1});return m}
 function openChanges(all){var l=all?chgList():chgNew();if(!l.length)l=chgList();S.ui={chg:1};
   var h='<div class="ph"><b>🆕 Mi frissült a terméklistában?</b>'+XI+'</div>';
-  h+=l.map(function(c){return '<div class="card" style="padding:12px 14px"><b>'+dfmt(c.date)+(c.title?' · '+esc(c.title):'')+'</b><ul class="cont">'+(c.items||[]).map(function(i){return '<li>'+(i.id&&pmap()[i.id]?'<a href="#" data-chginfo="'+i.id+'">'+esc(i.text)+'</a>':esc(i.text))+'</li>'}).join('')+'</ul></div>'}).join('');
+  h+=l.map(function(c){return '<div class="card" style="padding:12px 14px"><b>'+dfmt(c.date)+(c.title?' · '+esc(c.title):'')+'</b><ul class="cont">'+(c.items||[]).map(function(i){if(typeof i==='string')i={text:i};return '<li>'+(i.id&&pmap()[i.id]?'<a href="#" data-chginfo="'+i.id+'">'+esc(i.text)+'</a>':esc(i.text))+'</li>'}).join('')+'</ul></div>'}).join('');
   h+='<button class="go" id="bChgOk">👍 Rendben</button>'+(all?'':'<button class="sec" id="bChgAll">Összes korábbi frissítés</button>');openSheet(h)}
 function safeUrl(u){u=String(u||'').trim();if(!u)return '';if(!/^https?:\/\//i.test(u))u='https://'+u;return u}
 function openInfo(id){var p=pmap()[id];if(!p)return;S.ui={info:id};var cnt=counts();

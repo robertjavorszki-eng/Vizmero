@@ -2470,11 +2470,26 @@ window.FV_CATALOG={
    "date": "2026-12-08",
    "title": "Hivatalos árlista (2026.11.23-tól)",
    "items": [
-    "92 terméknél pontosítottam az árakat a Forever hivatalos árlistája szerint (korábban 1–4 Ft-os eltérések voltak)",
-    "Forever Supergreens újra elérhető (621), Pro B Ultra és FAB kódja javítva",
-    "C9 csomag: Gel / Berry / Peach változatok; Vital⁵: Gel / Berry / Peaches",
-    "Visszaváltási díj a csomagoknál is (C9, F15, Vital⁵, Start Your Journey, Touch of Forever) és a FAB italoknál",
-    "Forever ESM Complex, Multi-Maca, Aloe Sunscreen nincs a mostani hivatalos listán"
+    {
+     "kind": "upd",
+     "text": "92 terméknél pontosítottam az árakat a Forever hivatalos árlistája szerint (korábban 1–4 Ft-os eltérések voltak)"
+    },
+    {
+     "kind": "upd",
+     "text": "Forever Supergreens újra elérhető (621), Pro B Ultra és FAB kódja javítva"
+    },
+    {
+     "kind": "upd",
+     "text": "C9 csomag: Gel / Berry / Peach változatok; Vital⁵: Gel / Berry / Peaches"
+    },
+    {
+     "kind": "upd",
+     "text": "Visszaváltási díj a csomagoknál is (C9, F15, Vital⁵, Start Your Journey, Touch of Forever) és a FAB italoknál"
+    },
+    {
+     "kind": "upd",
+     "text": "Forever ESM Complex, Multi-Maca, Aloe Sunscreen nincs a mostani hivatalos listán"
+    }
    ]
   },
   {
@@ -2482,8 +2497,14 @@ window.FV_CATALOG={
    "date": "2026-12-08",
    "title": "Webshop-árak és visszaváltási díj",
    "items": [
-    "10 terméknél a supervisor ár a webshop szerinti (Nature-Min, Arctic Sea, Aloe Vera Gel, Bright Toothgel, Liquid Soap, Avocado Soap, Berry Nectar, Jojoba Shampoo és Conditioner, Activator)",
-    "PET-palackos aloés italoknál +50 Ft visszaváltási díj palackonként (4-es csomagnál 4 palack)"
+    {
+     "kind": "upd",
+     "text": "10 terméknél a supervisor ár a webshop szerinti (Nature-Min, Arctic Sea, Aloe Vera Gel, Bright Toothgel, Liquid Soap, Avocado Soap, Berry Nectar, Jojoba Shampoo és Conditioner, Activator)"
+    },
+    {
+     "kind": "upd",
+     "text": "PET-palackos aloés italoknál +50 Ft visszaváltási díj palackonként (4-es csomagnál 4 palack)"
+    }
    ]
   },
   {
