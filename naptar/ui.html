@@ -268,7 +268,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v15 · 2026.12.08.</p>
+  <p class="small">Felület v16 · 2026.12.08.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -340,8 +340,26 @@ function setTheme(t){ls('nt_theme',t);applyTheme()}
 applyTheme();if(MQ){var f=function(){if((ls('nt_mode')||'auto')==='auto')applyTheme()};if(MQ.addEventListener)MQ.addEventListener('change',f);else if(MQ.addListener)MQ.addListener(f)}
 var sv=ls('nt_view');if(sv)S.view=sv;
 
-function load(){
-  google.script.run.withSuccessHandler(function(d){
+var LTRY=0,LTIMER=null,OFFL=false;
+function load(manual){clearTimeout(LTIMER);if(manual)LTRY=0;
+  google.script.run.withSuccessHandler(function(d){LTRY=0;OFFL=false;try{localStorage.setItem('nt_cache',JSON.stringify({t:Date.now(),d:d}))}catch(e){}
+    var ob=document.getElementById('offb');if(ob)ob.remove();
+    gotData(d);
+  }).withFailureHandler(loadFail).getData();
+}
+function loadFail(e){var msg=esc(e&&e.message||e);LTRY++;
+  if(LTRY<=3){var w=[0,2000,5000,10000][LTRY];
+    if(!S.data)$('main').innerHTML='<div class="msg">Kapcsolódás… ('+LTRY+'. újrapróbálás)<br><small>'+msg+'</small></div>';
+    LTIMER=setTimeout(function(){load()},w);return}
+  var c=null;try{c=JSON.parse(localStorage.getItem('nt_cache')||'null')}catch(x){}
+  if(!S.data&&c&&c.d){OFFL=true;gotData(c.d)}
+  if(S.data){offBanner(c&&c.t);return}
+  $('main').innerHTML='<div class="msg">Nem sikerült betölteni a táblázatot.<br><small>'+msg+'</small><br><br><button class="go" id="bRetry" style="padding:0 22px">🔄 Újrapróbálom</button></div>'}
+function offBanner(t){var ob=document.getElementById('offb');if(!ob){ob=document.createElement('div');ob.id='offb';ob.className='warn';ob.style.cssText='display:flex;align-items:center;gap:10px;justify-content:space-between';$('main').parentNode.insertBefore(ob,$('main'))}
+  var d=t?new Date(t):null;ob.innerHTML='<span>📴 Nincs kapcsolat – '+(d?'a '+d.toLocaleDateString('hu-HU',{month:'short',day:'numeric'})+' '+d.toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'})+'-i állapotot látod.':'az utoljára betöltött állapotot látod.')+'</span><button class="ib" id="bRetry" aria-label="Újrapróbálom" style="flex:none">🔄</button>'}
+window.addEventListener('online',function(){if(OFFL||!S.data)load(true)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&(OFFL||!S.data))load(true)});
+function gotData(d){
     S.data=d;S.map={};d.days.forEach(function(x){S.map[x.d]=x});
     loadCfg();
     var first=d.days.length?d.days[0].d:kd(new Date()),last=d.days.length?d.days[d.days.length-1].d:first;
@@ -352,7 +370,6 @@ function load(){
     S.mainY=+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];
     $('yr').textContent=y1===y2?y1:(y1+' / '+String(y2).slice(2));
     render();
-  }).withFailureHandler(function(e){$('main').innerHTML='<div class="msg">Nem sikerült betölteni a táblázatot.<br><small>'+esc(e&&e.message||e)+'</small></div>'}).getData();
 }
 
 S.cfg={};S.cfgOk=false;
@@ -739,7 +756,8 @@ document.addEventListener('click',function(e){
   if(t.dataset.tanim){ls('nt_anim',t.dataset.tanim);applyTheme();openTheme();return}
   if(t.dataset.tpat){ls('nt_pat',t.dataset.tpat);applyTheme();openTheme();return}
   if(t.id==='bTheme'){openTheme();return}
-  if(t.id==='bRef'){toast('Frissítés…');load();return}
+  if(t.id==='bRef'){toast('Frissítés…');load(true);return}
+  if(t.id==='bRetry'){toast('Újrapróbálom…');load(true);return}
 });
 document.addEventListener('change',function(e){if(S.mv&&e.target&&e.target.id==='md')mvCheck()});
 document.addEventListener('input',function(e){if(S.mv&&e.target&&e.target.id==='md')mvCheck()});
