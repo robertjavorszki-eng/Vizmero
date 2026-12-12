@@ -479,7 +479,11 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 .tw{overflow-x:auto;border-radius:16px;border:1.5px solid var(--line);background:var(--card);-webkit-overflow-scrolling:touch}
 table.nt{border-collapse:separate;border-spacing:0;min-width:100%;font-size:16px}
 .nt th{background:var(--soft);text-align:left;padding:0;border-bottom:1.5px solid var(--line);border-left:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
-.nt th button{all:unset;display:flex;gap:2px;align-items:center;padding:10px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;width:100%;box-sizing:border-box;letter-spacing:.01em}
+.thw{display:flex;align-items:stretch}
+.nt th .ths{all:unset;flex:1;display:flex;gap:4px;align-items:center;padding:10px 4px 10px 10px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;box-sizing:border-box;letter-spacing:.01em;min-width:0}
+.nt th .thm{all:unset;display:grid;place-items:center;width:30px;flex:none;cursor:pointer;fill:var(--mut);opacity:.8}.nt th .thm:active{background:var(--line)}
+.nt th .ar0{color:var(--mut);opacity:.45;font-weight:600}
+.cmpmode .nt th .ths{padding:7px 2px 7px 8px;font-size:12px}.cmpmode .nt th .thm{width:26px}
 .nt th button .ar{color:var(--acc);font-weight:900}
 .nt td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:0;vertical-align:top}
 .nt tbody tr:last-child td{border-bottom:0}
@@ -497,7 +501,10 @@ input[type=date].ci{min-width:136px;min-height:42px}
 .rbtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:34px;min-height:42px;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
 .nt tfoot td{background:var(--soft);font-weight:800;padding:9px 10px;text-align:right;font-size:15px;border-top:1.5px solid var(--line);border-bottom:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nt tfoot td.rh{color:var(--acc);text-align:center;padding:9px 0}
-.cmpmode table.nt{font-size:15px}.cmpmode .ci{padding:6px 8px;min-height:34px}.cmpmode .nt th button{padding:7px 8px;font-size:12px}.cmpmode .lk{padding:7px 8px;font-size:14px}.cmpmode .ck{width:22px;height:22px;margin:5px auto;font-size:13px;border-radius:7px}.cmpmode .rbtn{min-height:34px}.cmpmode input[type=date].ci{min-height:34px}.cmpmode .nt tfoot td{padding:6px 8px}
+.cmpmode table.nt{font-size:15px}.cmpmode .ci{padding:6px 8px;min-height:34px}.cmpmode .lk{padding:7px 8px;font-size:14px}.cmpmode .ck{width:22px;height:22px;margin:5px auto;font-size:13px;border-radius:7px}.cmpmode .rbtn{min-height:34px}.cmpmode input[type=date].ci{min-height:34px}.cmpmode .nt tfoot td{padding:6px 8px}
+
+.wrap{max-width:1100px}
+@media (orientation:landscape) and (max-height:520px){.hdr{position:static}.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}.ntext{min-height:0}#main{padding-top:6px}}
 </style>
 </head>
 <body>
@@ -514,8 +521,8 @@ input[type=date].ci{min-width:136px;min-height:42px}
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='1.0';
-var APP_CHG=[['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
+var APP_V='1.1';
+var APP_CHG=[['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
 var KEY='of_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -605,14 +612,14 @@ function cellHtml(n,row,c){var v=row.c[c.id],a=' data-r="'+row.id+'" data-c="'+c
   return '<td class="c-text"><textarea class="ci ct" rows="1"'+a+'>'+esc(v||'')+'</textarea></td>'}
 function vTable(n){var rows=sortedRows(n),h=ebar(n);
   if(n.sort){var sc=n.cols.filter(function(c){return c.id===n.sort.col})[0];h+='<div class="sortbar sm">Rendezve: <b>'+esc(sc?sc.name||'?':'?')+'</b> '+(n.sort.dir==='desc'?'↓ csökkenő':'↑ növekvő')+'<button class="chip" data-unsort>Eredeti sorrend</button></div>'}
-  h+='<div class="tw"><table class="nt"><thead><tr><th class="rh"></th>'+n.cols.map(function(c){var ar=n.sort&&n.sort.col===c.id?(n.sort.dir==='desc'?' ↓':' ↑'):'';return '<th class="c-'+c.type+'"><button data-col="'+c.id+'">'+esc(c.name||'–')+'<span class="ar">'+ar+'</span></button></th>'}).join('')+'</tr></thead><tbody>';
+  h+='<div class="tw"><table class="nt"><thead><tr><th class="rh"></th>'+n.cols.map(function(c){var ar=n.sort&&n.sort.col===c.id?(n.sort.dir==='desc'?' ↓':' ↑'):'';return '<th class="c-'+c.type+'"><div class="thw"><button class="ths" data-sortcol="'+c.id+'" aria-label="Rendezés: '+esc(c.name||'')+'"><span class="thn">'+esc(c.name||'–')+'</span><span class="ar">'+(ar||'<span class="ar0">⇅</span>')+'</span></button><button class="thm" data-col="'+c.id+'" aria-label="Oszlop beállítása"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div></th>'}).join('')+'</tr></thead><tbody>';
   h+=rows.map(function(r,i){return '<tr><td class="rh"><button class="rbtn" data-row="'+r.id+'" aria-label="Sor műveletei">⋮</button></td>'+n.cols.map(function(c){return cellHtml(n,r,c)}).join('')+'</tr>'}).join('');
   h+='</tbody>';var hasNum=n.cols.some(function(c){return c.type==='num'});
   if(hasNum&&n.rows.length)h+='<tfoot><tr><td class="rh">Σ</td>'+n.cols.map(function(c){return '<td class="c-'+c.type+'" id="sum_'+c.id+'">'+(c.type==='num'?fmtNum(colSum(n,c)):'')+'</td>'}).join('')+'</tr></tfoot>';
   h+='</table></div>';
   if(!n.rows.length)h+='<span class="sm mut" style="text-align:center">Még nincs sor – add hozzá az elsőt.</span>';
   h+='<div class="row" style="gap:8px"><button class="go grow" data-addrow style="margin:0">＋ Új sor</button><button class="sec grow" data-addcol style="margin:0">＋ Új oszlop</button></div>';
-  h+='<span class="sm mut" style="text-align:center">Oszlopnévre koppintva: átnevezés, típus, rendezés · ⋮ → sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
+  h+='<span class="sm mut" style="text-align:center">Oszlopnévre koppintva rendez (↑/↓) · a fejléc ⋮ gombja: átnevezés, típus, törlés · a sor eleji ⋮: sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
   return h}
 function colSum(n,c){return n.rows.reduce(function(a,r){var x=toNum(r.c[c.id]);return a+(x||0)},0)}
 function autoT(t){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
@@ -717,6 +724,7 @@ document.addEventListener('click',function(e){
     if(t.hasAttribute('data-addrow')){var r=addRow(n);render();fitCells();var inp=document.querySelector('tbody tr:last-child .ci:not([type=date])');if(n.sort)toast('Új sor hozzáadva (a rendezés szerinti helyére került)');else if(inp)inp.focus();return}
     if(t.hasAttribute('data-addcol')){var c={id:uid(),name:'Új oszlop',type:'text'};n.cols.push(c);touch(n);render();fitCells();openCol(c.id);setTimeout(function(){var i=$('cname');if(i){i.focus();i.select()}},80);return}
     if(d.col){openCol(d.col);return}
+    if(d.sortcol){var cur=n.sort&&n.sort.col===d.sortcol?n.sort.dir:'';n.sort={col:d.sortcol,dir:cur==='asc'?'desc':'asc'};touch(n);render();fitCells();var sx=document.querySelector('.tw');return}
     if(t.hasAttribute('data-unsort')){n.sort=null;touch(n);render();fitCells();return}
     if(d.row){openRow(d.row);return}
     if(t.hasAttribute('data-ck')){var rr=findRow(n,d.r);rr.c[d.c]=!rr.c[d.c];t.setAttribute('aria-pressed',!!rr.c[d.c]);touch(n);return}
@@ -755,7 +763,7 @@ document.addEventListener('input',function(e){var t=e.target,n=OPEN&&note(OPEN);
   if(!n)return;
   if(t.id==='ttl'){n.title=t.value;touch(n);return}
   if(t.id==='ntext'){n.text=t.value;touch(n);grow(t);noteLinks(n);return}
-  if(t.id==='cname'&&UI&&UI.col){var c=n.cols.filter(function(x){return x.id===UI.col})[0];c.name=t.value;touch(n);var hb=document.querySelector('th button[data-col="'+c.id+'"]');if(hb)hb.firstChild.textContent=t.value||'–';return}
+  if(t.id==='cname'&&UI&&UI.col){var c=n.cols.filter(function(x){return x.id===UI.col})[0];c.name=t.value;touch(n);var hb=document.querySelector('.ths[data-sortcol="'+c.id+'"] .thn');if(hb)hb.textContent=t.value||'–';return}
   if(t.dataset.r&&t.dataset.c){var r=findRow(n,t.dataset.r);if(!r)return;r.c[t.dataset.c]=t.value;touch(n);if(t.tagName==='TEXTAREA')autoT(t);
     var c2=n.cols.filter(function(x){return x.id===t.dataset.c})[0];if(c2&&c2.type==='num'){var s=$('sum_'+c2.id);if(s)s.textContent=fmtNum(colSum(n,c2))}}});
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.classList&&t.classList.contains('ci')&&t.tagName==='INPUT'){e.preventDefault();t.blur()}});
