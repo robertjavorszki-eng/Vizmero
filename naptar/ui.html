@@ -2,6 +2,7 @@
 <html lang="hu" data-theme="lila" data-mode="light" data-pat="on">
 <head>
 <meta charset="utf-8">
+<script>(function(){var o={};try{o=JSON.parse(window.__NT_SET||'{}')||{}}catch(e){}function g(k){if(o[k]!=null)return o[k];try{return localStorage.getItem(k)}catch(e){return null}}var t=g('nt_theme')||'lila',m=g('nt_mode')||'auto';if(t==='havi'){var d=new Date(),M=d.getMonth()+1,D=d.getDate();t=((M===12&&D>=27)||(M===1&&D===1))?'szilveszter':['hoember','farsang','tavasz','husvet','kert','balaton','napraforgo','aug20','szuret','tura','marton','karacsony'][M-1]}if(m==='auto')m=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';var de=document.documentElement;de.setAttribute('data-theme',t);de.setAttribute('data-mode',m);var p=g('nt_pat');if(p)de.setAttribute('data-pat',p)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Családi terv 2027</title>
 <style>
@@ -390,7 +391,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v23 · 2026.12.08.</p>
+  <p class="small">Felület v24 · 2026.12.13.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -407,6 +408,7 @@ var THEMES=[["lila", "Levendula (alap)", "Lila, az eredeti"], ["erdo", "Erdő", 
 
 var S={data:null,map:{},view:'het',cur:null,flt:'all',today:null};
 var MEM={},SKEYS=['nt_theme','nt_mode','nt_pat','nt_vivid','nt_anim','nt_view','nt_rand','nt_pmov'],SVT=null;
+(function(){try{if(!window.__NT_SET)return;var o=JSON.parse(window.__NT_SET);SKEYS.forEach(function(k){if(o[k]!=null){MEM[k]=o[k];try{localStorage.setItem(k,o[k])}catch(e){}}})}catch(e){}})();
 function ls(k,v){if(v===undefined){try{var x=localStorage.getItem(k);if(x!==null)return x}catch(e){}return MEM.hasOwnProperty(k)?MEM[k]:null}
   MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}if(SKEYS.indexOf(k)>=0)saveSet()}
 function saveSet(){clearTimeout(SVT);SVT=setTimeout(function(){var o={};SKEYS.forEach(function(k){var x=ls(k);if(x!==null)o[k]=x});try{google.script.run.withFailureHandler(function(){}).saveSettings(JSON.stringify(o))}catch(e){}},800)}

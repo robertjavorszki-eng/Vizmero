@@ -23,6 +23,11 @@ function doGet() {
     }
   } catch (e) {}
   if (!html) html = cache.get('felulet') || '<p style="font-family:sans-serif;padding:24px">A felület most nem érhető el. Próbáld újra pár perc múlva.</p>';
+  // a mentett téma már az első megjelenéskor érvényes legyen (ne villanjon fel az alap téma)
+  try {
+    const bs = PropertiesService.getScriptProperties().getProperty(beallKulcs_()) || '';
+    if (bs) html = html.replace('<head>', '<head><script>window.__NT_SET=' + JSON.stringify(bs).replace(/</g, '\\u003c') + ';</script>');
+  } catch (e) {}
   return HtmlService.createHtmlOutput(html)
     .setTitle('Családi terv')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no');
