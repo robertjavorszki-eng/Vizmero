@@ -488,7 +488,7 @@ table.nt{border-collapse:separate;border-spacing:0;font-size:16px;min-width:100%
 .cmpmode .nt th .ths{padding:7px 2px 7px 8px;font-size:12px}.cmpmode .nt th .thm{width:26px}
 .nt th button .ar{color:var(--acc);font-weight:900}
 .nt td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:0;vertical-align:top}
-.nt tbody tr:last-child td{border-bottom:0}
+.tsp{height:28px}.cmpmode .tsp{height:20px}
 .nt .rh{width:34px;min-width:34px;position:sticky;left:0;z-index:1;background:var(--card);border-left:0;text-align:center}
 .nt th.rh{background:var(--soft);z-index:2}
 .ci{box-sizing:border-box;width:100%;padding:10px;min-height:42px;color:var(--ink);font:inherit;font-size:16px;border:0;border-radius:0;background:transparent;-webkit-appearance:none;appearance:none;outline:none;margin:0;display:block}
@@ -541,8 +541,8 @@ table.nt{table-layout:fixed}
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='1.6';
-var APP_CHG=[['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
+var APP_V='1.7';
+var APP_CHG=[['1.7','Az utolsó sor alatt egy kis szabad hely van a táblázatban.'],['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
 var KEY='of_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -639,7 +639,7 @@ function vTable(n){var rows=sortedRows(n),h=ebar(n);
   h+=rows.map(function(r,i){return '<tr'+(rowDone(n,r)?' class="done"':'')+' data-tr="'+r.id+'"><td class="rh"><button class="rbtn" data-row="'+r.id+'" aria-label="Sor műveletei">⋮</button></td>'+n.cols.map(function(c){return cellHtml(n,r,c)}).join('')+'</tr>'}).join('');
   h+='</tbody>';var hasNum=n.cols.some(function(c){return c.type==='num'});
   if(hasNum&&n.rows.length)h+='<tfoot><tr><td class="rh">Σ</td>'+n.cols.map(function(c){return '<td class="c-'+c.type+'" id="sum_'+c.id+'">'+(c.type==='num'?fmtNum(colSum(n,c)):'')+'</td>'}).join('')+'</tr></tfoot>';
-  h+='</table></div>';
+  h+='</table><div class="tsp"></div></div>';
   if(!n.rows.length)h+='<span class="sm mut" style="text-align:center">Még nincs sor – add hozzá az elsőt.</span>';
   h+='<div class="row" style="gap:8px"><button class="go grow" data-addrow style="margin:0">＋ Új sor</button><button class="sec grow" data-addcol style="margin:0">＋ Új oszlop</button></div>';
   h+='<span class="sm mut hint" style="text-align:center">Oszlopnévre koppintva rendez (↑/↓) · a fejléc ⋮ gombja: átnevezés, típus, áthelyezés balra/jobbra, törlés · a sor eleji ⋮: sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
