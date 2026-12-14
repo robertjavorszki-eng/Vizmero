@@ -479,7 +479,7 @@ a.lnk{display:flex;align-items:center;justify-content:center;text-decoration:non
 .nlinks{display:flex;flex-wrap:wrap;gap:6px}.nlinks:empty{display:none}.nlinks a{text-decoration:none}
 .sortbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-weight:600}
 .tw{overflow:auto;max-height:max(280px,calc(100vh - 250px));max-height:max(280px,calc(100dvh - 250px));overscroll-behavior:contain;border-radius:16px;border:1.5px solid var(--line);background:var(--card);-webkit-overflow-scrolling:touch}
-table.nt{border-collapse:separate;border-spacing:0;font-size:16px}
+table.nt{border-collapse:separate;border-spacing:0;font-size:16px;min-width:100%}
 .nt th{background:var(--soft);text-align:left;padding:0;border-bottom:1.5px solid var(--line);border-left:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
 .thw{display:flex;align-items:stretch;padding-right:10px}
 .nt th .ths{all:unset;flex:1;display:flex;gap:4px;align-items:center;padding:10px 4px 10px 10px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;box-sizing:border-box;letter-spacing:.01em;min-width:0}
@@ -518,6 +518,11 @@ table.nt{table-layout:fixed}
 .cmpmode table.nt{font-size:15px}.cmpmode .ci{padding:6px 8px;min-height:34px}.cmpmode .lk{padding:7px 8px;font-size:14px}.cmpmode .ck{width:22px;height:22px;margin:5px auto;font-size:13px;border-radius:7px}.cmpmode .rbtn{min-height:34px}.cmpmode input[type=date].ci{min-height:34px}.cmpmode .nt tfoot td{padding:6px 8px}
 
 .wrap{max-width:1100px}
+.tview .wrap{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.tview #main{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tview .tw{flex:0 1 auto;min-height:120px;max-height:none}
+.tview #foot{display:none}.tview .hdr{flex:none}.tview .hint{flex:none}
+@media (orientation:landscape) and (max-height:520px){.tview .hint{display:none}}
 .cmpmode .tw{max-height:max(260px,calc(100dvh - 205px))}
 @media (orientation:landscape) and (max-height:520px){.tw{max-height:calc(100dvh - 110px)}.hdr{position:static}.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}.ntext{min-height:0}#main{padding-top:6px}}
 </style>
@@ -536,8 +541,8 @@ table.nt{table-layout:fixed}
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='1.4';
-var APP_CHG=[['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
+var APP_V='1.5';
+var APP_CHG=[['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
 var KEY='of_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -595,7 +600,7 @@ applyTheme();
 
 // ---------- nézetek ----------
 function render(){document.body.classList.toggle('cmpmode',!!S.set.compact);$('bCmp').setAttribute('aria-pressed',!!S.set.compact);
-  var n=OPEN&&note(OPEN);if(!n)OPEN=null;
+  var n=OPEN&&note(OPEN);if(!n)OPEN=null;document.body.classList.toggle('tview',!!(n&&n.type==='table'));
   $('main').innerHTML=n?(n.type==='table'?vTable(n):vNote(n)):vList();
   $('foot').textContent='Ötletfüzet v'+APP_V+' · minden a telefonodon marad, csak te látod';
   if(n&&n.type==='note'){grow($('ntext'));noteLinks(n)}setTimeout(fitArt,0)}
@@ -637,11 +642,11 @@ function vTable(n){var rows=sortedRows(n),h=ebar(n);
   h+='</table></div>';
   if(!n.rows.length)h+='<span class="sm mut" style="text-align:center">Még nincs sor – add hozzá az elsőt.</span>';
   h+='<div class="row" style="gap:8px"><button class="go grow" data-addrow style="margin:0">＋ Új sor</button><button class="sec grow" data-addcol style="margin:0">＋ Új oszlop</button></div>';
-  h+='<span class="sm mut" style="text-align:center">Oszlopnévre koppintva rendez (↑/↓) · a fejléc ⋮ gombja: átnevezés, típus, áthelyezés balra/jobbra, törlés · a sor eleji ⋮: sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
+  h+='<span class="sm mut hint" style="text-align:center">Oszlopnévre koppintva rendez (↑/↓) · a fejléc ⋮ gombja: átnevezés, típus, áthelyezés balra/jobbra, törlés · a sor eleji ⋮: sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
   return h}
 function rowDone(n,r){return n.cols.some(function(c){return c.type==='check'&&r.c[c.id]})}
 var MCV=null;function tw(t,f){MCV=MCV||document.createElement('canvas').getContext('2d');MCV.font=f;return MCV.measureText(t).width}
-var WLIM={text:[90,280],num:[80,170],seq:[54,90],date:[140,170],link:[100,230],check:[60,110]};
+var WLIM={text:[90,280],num:[80,170],seq:[54,90],date:[140,170],link:[100,230],check:[60,140]};
 function autoW(n,c){var cm=!!S.set.compact,ff=getComputedStyle(document.body).fontFamily||'sans-serif',fz=cm?15:16,pad=cm?16:20;
   var hw=tw(c.name||'–','800 '+(cm?12:13)+'px '+ff)+(cm?64:74),mx=0;
   n.rows.forEach(function(r){var v=r.c[c.id],t;if(c.type==='check')return;if(c.type==='date'){mx=Math.max(mx,cm?122:132);return}
