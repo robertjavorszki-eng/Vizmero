@@ -73,7 +73,7 @@ body{{display:flex;align-items:center;justify-content:center;font-family:-apple-
 .hd .art{{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*9);height:calc(var(--u)*64);width:auto;overflow:visible}}
 .hd .art *{{animation:none!important}}.hd .art .day{{display:none}}.hd .art .a-snow,.hd .art .a-leaf,.hd .art .a-throw,.hd .art .a-puff,.hd .art .a-spark,.hd .art .a-shoot,.hd .art .a-rain{{display:none}}
 .lg{{display:flex;flex-wrap:wrap;gap:calc(var(--u)*4);margin:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*2)}}.lg span{{display:flex;align-items:center;gap:calc(var(--u)*4);font-size:calc(var(--u)*10.5);font-weight:700;background:#17291F;border:1px solid #27412F;border-radius:999px;padding:calc(var(--u)*2.5) calc(var(--u)*8)}}.lg i{{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%}}
-.days{{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*5);padding:calc(var(--u)*5) calc(var(--u)*12) 0}}
+.days{{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*5);padding:calc(var(--u)*10) calc(var(--u)*12) 0}}
 .card{{display:flex;gap:calc(var(--u)*8);background:#16261D;border:1px solid #25402F;border-radius:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*9) calc(var(--u)*6) calc(var(--u)*4)}}.card.we{{background:#1C2C23}}
 .dc{{width:calc(var(--u)*40);flex:none;display:flex;flex-direction:column;align-items:center}}.dc span{{font-size:calc(var(--u)*8.5);font-weight:650;color:#A9BDAF;letter-spacing:.01em}}.dc.short span{{font-size:calc(var(--u)*9.5)}}
 .sep{{margin:calc(var(--u)*2) calc(var(--u)*4);border-top:1.5px dashed #3E5A48}}.dc b{{font-size:calc(var(--u)*18);line-height:1.05}}
@@ -83,7 +83,7 @@ body{{display:flex;align-items:center;justify-content:center;font-family:-apple-
 .ft{{flex:none;text-align:center;color:#7F9587;font-size:calc(var(--u)*9);padding:calc(var(--u)*6) 0 calc(var(--u)*8)}}
 </style></head><body><div class="pg"><div class="in" id="in">
 <div class="hd"><div class="gr"></div><small>Családi terv · a hét programjai</small><h1>{wk}. hét</h1><p>{rng}</p>{artsvg}</div>
-<div class="lg">{leg}</div><div class="days" id="days">{cards}</div>
+<div class="days" id="days">{cards}</div>
 <div class="ft">Készült: {datetime.date.today().strftime('%Y.%m.%d.')} · a Családi terv táblázatából</div>
 </div></div>
 <script>(function(){{var i=document.getElementById('in'),d=document.getElementById('days'),k=1;function f(){{k=1;i.style.setProperty('--k',k);for(var n=0;n<40&&d.scrollHeight>d.clientHeight+1;n++){{k-=.02;i.style.setProperty('--k',k)}}}}f();addEventListener('resize',f)}})()</script>
