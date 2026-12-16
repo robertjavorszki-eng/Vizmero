@@ -244,8 +244,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
 .card{display:flex;gap:10px;border-radius:18px;padding:12px 14px 12px 8px;border:1px solid var(--line);background:var(--card);text-align:left;width:100%}
 .card.we{background:var(--we)}.card.today{box-shadow:0 0 0 2px var(--acc) inset;border-color:transparent}
-.dcol{display:flex;flex-direction:column;align-items:center;width:46px;flex:none;padding-top:2px}
-.dcol span{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase}.dcol b{font-size:24px;font-weight:800;line-height:1.1}
+.dcol{display:flex;flex-direction:column;align-items:center;width:64px;flex:none;padding-top:2px}
+.dcol span{font-size:11.5px;font-weight:700;color:var(--mut);white-space:nowrap}.dcol .sn{display:none}[data-cmp="on"] .dcol .fn{display:none}[data-cmp="on"] .dcol .sn{display:inline}
+.wsep{border-top:1.5px dashed var(--line);margin:2px 8px;grid-column:1/-1;opacity:.9}.dcol b{font-size:24px;font-weight:800;line-height:1.1}
 .dcol b.red{color:var(--holI)}
 .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
@@ -411,7 +412,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v26 · 2026.12.13.</p>
+  <p class="small">Felület v27 · 2026.12.16.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -581,7 +582,7 @@ function dayBody(x){
 function card(k){
   var x=S.map[k],d=pd(k),w=wd(k);
   var cls='card'+(w>=5?' we':'')+(k===S.today?' today':'');
-  return '<div role="button" tabindex="0" class="'+cls+'" data-day="'+k+'"><div class="dcol"><span>'+NR[d.getDay()]+'</span><b class="'+(isHol(x)||d.getDay()===0?'red':'')+'">'+d.getDate()+'</b></div><div class="body">'+dayBody(x)+'</div></div>';
+  return '<div role="button" tabindex="0" class="'+cls+'" data-day="'+k+'"><div class="dcol"><span class="fn">'+NN[d.getDay()]+'</span><span class="sn">'+NR[d.getDay()].toLowerCase()+'</span><b class="'+(isHol(x)||d.getDay()===0?'red':'')+'">'+d.getDate()+'</b></div><div class="body">'+dayBody(x)+'</div></div>';
 }
 var chev=function(l){return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(l?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
 function legend(){return '<div class="legend">'+WHO.map(function(w){return '<span class="chip"><i class="dot" style="background:var(--c'+w[2]+')"></i>'+w[1]+'</span>'}).join('')+'</div>'}
@@ -589,8 +590,8 @@ function legend(){return '<div class="legend">'+WHO.map(function(w){return '<spa
 function vWeek(){
   var mon=add(S.cur,-wd(S.cur)),sun=add(mon,6),a=pd(mon),b=pd(sun);
   var rng=HN[a.getMonth()]+' '+a.getDate()+'. – '+(a.getMonth()!==b.getMonth()?HN[b.getMonth()]+' ':'')+b.getDate()+'.';
-  var h='<div class="nav"><button class="ib" data-mv="-7" aria-label="Előző hét">'+chev(1)+'</button><div class="c"><b>'+isoW(mon)+'. hét</b><span>'+rng+'</span>'+(S.map[S.today]?'<button class="ma" data-goto="today">Ma</button>':'')+'</div><button class="ib" data-mv="7" aria-label="Következő hét">'+chev(0)+'</button></div>'+legend()+'<!--SPLIT-->';
-  h+='<div class="wk">';for(var i=0;i<7;i++)h+=card(add(mon,i));h+='</div>';
+  var h='<div class="nav"><button class="ib" data-mv="-7" aria-label="Előző hét">'+chev(1)+'</button><div class="c"><b>'+isoW(mon)+'. hét</b><span>'+rng+'</span>'+(S.map[S.today]?'<button class="ma" data-goto="today">Ma</button>':'')+'</div><button class="ib" data-mv="7" aria-label="Következő hét">'+chev(0)+'</button></div><!--SPLIT-->';
+  h+='<div class="wk">';for(var i=0;i<7;i++){if(i===5)h+='<div class="wsep" aria-hidden="true"></div>';h+=card(add(mon,i));}h+='</div>';
   return '<div style="display:flex;flex-direction:column;gap:10px">'+h+'</div>';
 }
 function vMonth(){
