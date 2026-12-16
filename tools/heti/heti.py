@@ -31,7 +31,7 @@ def clean(t):
 def num(v):
     try:return float(str(v).replace(',','.').strip().rstrip('.'))
     except:return 0
-def build(rows):
+def build(rows,daystyle='full'):
     rows=[r+['']*(14-len(r)) for r in rows]
     d0=datetime.datetime.strptime(rows[0][0],'%Y.%m.%d').date();d1=datetime.datetime.strptime(rows[-1][0],'%Y.%m.%d').date()
     wk=rows[0][2];tid=month_theme(d0+datetime.timedelta(days=3));v,a=theme_bits(tid)
@@ -53,7 +53,9 @@ def build(rows):
         for ln in clean(r[13]):items+=f'<div class="it nt"><span>📝 {E(ln)}</span></div>'
         if not items and not tags:items='<div class="it mut"><span>Nincs program</span></div>'
         tg=''.join(f'<span class="tag {c}">{E(x)}</span>' for c,x in tags)
-        cards+=f'<div class="card{" we" if we else ""}"><div class="dc"><span>{dn}</span><b>{d.day}</b></div><div class="bd">{("<div class=tags>"+tg+"</div>") if tg else ""}{items}</div></div>'
+        if r[3]=='szombat':cards+='<div class="sep"><span>hétvége</span></div>'
+        lab=r[3] if daystyle=='full' else dn.lower()
+        cards+=f'<div class="card{" we" if we else ""}"><div class="dc {daystyle}"><span>{E(lab)}</span><b>{d.day}</b></div><div class="bd">{("<div class=tags>"+tg+"</div>") if tg else ""}{items}</div></div>'
     hdr=v.get('--vhdr','linear-gradient(180deg,#0B1430,#1E2A5C 65%,#2E4180)');gr=v.get('--vgr','none');gh=v.get('--gh','16px')
     artsvg=''
     if a and not a[3]:
@@ -73,7 +75,8 @@ body{{display:flex;align-items:center;justify-content:center;font-family:-apple-
 .lg{{display:flex;flex-wrap:wrap;gap:calc(var(--u)*4);margin:calc(var(--u)*9) calc(var(--u)*12) calc(var(--u)*2)}}.lg span{{display:flex;align-items:center;gap:calc(var(--u)*4);font-size:calc(var(--u)*10.5);font-weight:700;background:#17291F;border:1px solid #27412F;border-radius:999px;padding:calc(var(--u)*2.5) calc(var(--u)*8)}}.lg i{{width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50%}}
 .days{{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*5);padding:calc(var(--u)*5) calc(var(--u)*12) 0}}
 .card{{display:flex;gap:calc(var(--u)*8);background:#16261D;border:1px solid #25402F;border-radius:calc(var(--u)*12);padding:calc(var(--u)*6) calc(var(--u)*9) calc(var(--u)*6) calc(var(--u)*4)}}.card.we{{background:#1C2C23}}
-.dc{{width:calc(var(--u)*34);flex:none;display:flex;flex-direction:column;align-items:center}}.dc span{{font-size:calc(var(--u)*9.5);font-weight:800;color:#B4C7B9;text-transform:uppercase}}.dc b{{font-size:calc(var(--u)*18);line-height:1.05}}
+.dc{{width:calc(var(--u)*40);flex:none;display:flex;flex-direction:column;align-items:center}}.dc span{{font-size:calc(var(--u)*8.5);font-weight:650;color:#A9BDAF;letter-spacing:.01em}}.dc.short span{{font-size:calc(var(--u)*9.5)}}
+.sep{{display:flex;align-items:center;gap:calc(var(--u)*6);margin:calc(var(--u)*1) calc(var(--u)*4);color:#7F9587;font-size:calc(var(--u)*8.5);font-weight:700}}.sep:before,.sep:after{{content:"";flex:1;border-top:1.5px dashed #3E5A48}}.dc b{{font-size:calc(var(--u)*18);line-height:1.05}}
 .bd{{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*3);padding-top:calc(var(--u)*1)}}
 .it{{display:flex;gap:calc(var(--u)*6);font-size:calc(var(--u)*11.5);line-height:1.3}}.it i{{width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;margin-top:calc(var(--u)*4.5);flex:none}}.it.mut{{color:#8FA597}}.it.nt{{color:#EAD9B5}}
 .tags{{display:flex;flex-wrap:wrap;gap:calc(var(--u)*4)}}.tag{{font-size:calc(var(--u)*9.5);font-weight:750;padding:calc(var(--u)*1.5) calc(var(--u)*7);border-radius:999px;background:#24382C;color:#CFE3D4}}.tag.sch{{background:#3A2A10;color:#FFD08A}}.tag.hol{{background:#3A1420;color:#FFB0C0}}.tag.hot{{background:#2A1F44;color:#D6C4FF}}
@@ -87,7 +90,7 @@ body{{display:flex;align-items:center;justify-content:center;font-family:-apple-
 </body></html>'''
 if __name__=='__main__':
     rows=json.load(open(sys.argv[1],encoding='utf-8'))
-    out=build(rows);open(sys.argv[2],'w',encoding='utf-8').write(out)
+    out=build(rows,os.environ.get('DAYSTYLE','full'));open(sys.argv[2],'w',encoding='utf-8').write(out)
     if len(sys.argv)>3:
         try:
             from playwright.sync_api import sync_playwright
