@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mindjárt vége idénre</title>
+<meta name="claude:search" content="Ünnepi visszaszámláló a mai munkanap végéig, délután 16:00-ig, másodpercenként frissülő nagy órával. Havas éjszakai tájon cuki figurák (hóember, pingvin, rénszarvas, mézeskalács-figura) várakoznak és beszólnak, a munkanap haladását mézeskalács csík mutatja. Amikor letelik az idő, a figurák ugrálnak, konfetti hull és kellemes ünnepeket kívánnak. Karácsonyi munkaévzáró countdown, amit el lehet küldeni a kollégáknak.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2720%27 r=%2711%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2716%27 cy=%278%27 r=%277%27 fill=%27%23fff%27/%3E%3Cpath d=%27M16 8l6 1.5-6 1.5z%27 fill=%27%23f77f00%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0e1b3d;--sky2:#1d3570;--snow:#f4f8ff;--ink:#f4f8ff;--red:#e63946;--gold:#ffd166;--ginger:#c8813f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overscroll-behavior:none}
+body{margin:0;background:linear-gradient(var(--sky) 0%,var(--sky2) 70%,#2c4c8f 100%);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.lights{display:flex;justify-content:space-around;padding:0 4px;height:34px;position:relative}
+.lights::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;border-bottom:2px solid #0a1230;border-radius:0 0 50% 50%/0 0 100% 100%}
+.lights i{width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:12px;animation:tw 1.6s infinite alternate;box-shadow:0 0 12px currentColor;background:currentColor}
+.lights i:nth-child(4n+1){color:var(--red)}.lights i:nth-child(4n+2){color:var(--gold);animation-delay:.4s}.lights i:nth-child(4n+3){color:#4cc9f0;animation-delay:.8s}.lights i:nth-child(4n){color:#80ed99;animation-delay:1.2s}
+@keyframes tw{to{opacity:.35;box-shadow:none}}
+</style>
+<div class="lights" id="lights"></div>
+
+<style>
+main{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 16px 0;position:relative;z-index:2}
+h1{font-size:clamp(28px,6vw,50px);line-height:1.05;margin:10px 0 6px;font-weight:800;text-shadow:0 3px 0 #0a1230}
+.sub{margin:0 0 18px;opacity:.85;max-width:34em}
+.clock{display:flex;gap:clamp(6px,2vw,14px);align-items:flex-start;justify-content:center}
+.unit{background:var(--snow);color:#16244d;border-radius:18px;padding:6px clamp(10px,3vw,22px) 2px;box-shadow:0 6px 0 #b9c8e6,0 12px 30px #0007;position:relative}
+.unit::before{content:"";position:absolute;left:8px;right:8px;top:-9px;height:16px;background:#fff;border-radius:12px 12px 4px 4px;box-shadow:inset 0 -3px 0 #dde7f7}
+.num{display:block;font-size:clamp(46px,13vw,110px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.lab{display:block;font-size:14px;font-weight:700;color:#5a6b94;margin-bottom:4px}
+.colon{font-size:clamp(40px,10vw,90px);font-weight:800;line-height:1.1;color:var(--gold)}
+.clock.hurry .unit{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.prog{width:min(560px,100%);margin:26px 0 4px}
+.track{height:22px;border-radius:11px;background:#0a1230;padding:3px;box-shadow:inset 0 2px 4px #0008}
+.bar{height:100%;width:0;border-radius:8px;background:repeating-linear-gradient(90deg,var(--ginger) 0 18px,#b36f30 18px 20px);position:relative;transition:width 1s linear}
+.bar::after{content:"";position:absolute;inset:3px 6px auto;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 12px);opacity:.8}
+.ptxt{display:flex;justify-content:space-between;font-size:14px;opacity:.85;margin-top:4px}
+.done h1{color:var(--gold)}
+</style>
+<main id="app">
+  <h1 id="title">Ma már csak ennyit kell kibírni!</h1>
+  <p class="sub" id="sub">16:00-kor vége idénre a munkának. Utána jöhet a megérdemelt pihenés, a karácsony és az ünnepek.</p>
+  <div class="clock" id="clock">
+    <div class="unit"><span class="num" id="h">--</span><span class="lab">óra</span></div>
+    <span class="colon">:</span>
+    <div class="unit"><span class="num" id="m">--</span><span class="lab">perc</span></div>
+    <span class="colon">:</span>
+    <div class="unit"><span class="num" id="s">--</span><span class="lab">mp</span></div>
+  </div>
+  <div class="prog">
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="ptxt"><span>8:00</span><span id="pct"></span><span>16:00</span></div>
+  </div>
+</main>
+
+<style>
+.scene{position:relative;z-index:3;margin-top:auto}
+.crew{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,3vw,34px);padding:60px 8px 0;max-width:900px;margin:0 auto}
+.fig{position:relative;width:clamp(72px,20vw,150px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fig svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite}
+.fig:nth-child(2) svg{animation-delay:-.6s;animation-duration:2.1s}.fig:nth-child(3) svg{animation-delay:-1.2s;animation-duration:2.7s}.fig:nth-child(4) svg{animation-delay:-1.8s}
+@keyframes bob{0%,100%{transform:rotate(-2deg) scaleY(1)}50%{transform:rotate(2deg) scaleY(.97)}}
+.eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+.fig:nth-child(2) .eye{animation-delay:1.3s}.fig:nth-child(3) .eye{animation-delay:2.2s}.fig:nth-child(4) .eye{animation-delay:.7s}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.hurry .fig svg{animation-duration:.8s}
+.party .fig svg{animation:jump .7s cubic-bezier(.3,.7,.4,1) infinite}
+.party .fig:nth-child(2) svg{animation-delay:.15s}.party .fig:nth-child(3) svg{animation-delay:.3s}.party .fig:nth-child(4) svg{animation-delay:.45s}
+@keyframes jump{0%,100%{transform:translateY(0) scale(1.05,.92)}15%{transform:translateY(0) scale(.95,1.06)}50%{transform:translateY(-38%) rotate(6deg)}80%{transform:translateY(0) rotate(-3deg)}}
+.fig.hop svg{animation:jump .7s 2}
+.bub{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.6);background:#fff;color:#16244d;font-weight:700;font-size:clamp(13px,3.4vw,16px);line-height:1.2;padding:7px 12px;border-radius:14px;width:max-content;max-width:min(200px,44vw);opacity:0;transition:.3s;pointer-events:none;box-shadow:0 4px 12px #0005}
+.bub::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.bub.on{opacity:1;transform:translate(-50%,-6px) scale(1)}
+.fig:first-child .bub{left:0;transform:translate(0,6px) scale(.6);transform-origin:20% 100%}.fig:first-child .bub.on{transform:translate(0,-6px) scale(1)}.fig:first-child .bub::after{left:28px}
+.fig:last-child .bub{left:auto;right:0;transform:translate(0,6px) scale(.6);transform-origin:80% 100%}.fig:last-child .bub.on{transform:translate(0,-6px) scale(1)}.fig:last-child .bub::after{left:auto;right:21px}
+.ground{height:clamp(50px,9vh,90px);background:var(--snow);border-radius:50% 50% 0 0/36px 36px 0 0;margin-top:-14px;box-shadow:inset 0 10px 0 #fff}
+.foot{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:14px;color:#5a6b94}
+.foot button{font:inherit;font-weight:700;color:#fff;background:var(--red);border:0;border-radius:22px;padding:10px 20px;min-height:44px;margin-bottom:6px;box-shadow:0 4px 0 #a51d2a;cursor:pointer;display:none}
+.done .foot button{display:inline-block}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+<section class="scene" id="scene">
+  <div class="crew" id="crew">
+
+    <div class="fig" data-n="0"><div class="bub"></div>
+      <svg viewBox="0 0 120 150" aria-label="Hóember">
+        <ellipse cx="60" cy="146" rx="40" ry="5" fill="#0003"/>
+        <circle cx="60" cy="112" r="34" fill="#fff"/><circle cx="60" cy="112" r="34" fill="none" stroke="#d6e2f5" stroke-width="3"/>
+        <path d="M28 98 L6 80 M14 87 L8 92 M92 98 L114 80 M106 87 L112 92" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="102" r="3.5" fill="#16244d"/><circle cx="60" cy="116" r="3.5" fill="#16244d"/>
+        <circle cx="60" cy="58" r="26" fill="#fff"/>
+        <path d="M36 74 q24 12 48 0 v9 q-24 10 -48 0z" fill="#e63946"/><rect x="66" y="78" width="10" height="22" rx="3" fill="#e63946"/>
+        <ellipse class="eye" cx="51" cy="54" rx="3.2" ry="4" fill="#16244d"/><ellipse class="eye" cx="69" cy="54" rx="3.2" ry="4" fill="#16244d"/>
+        <path d="M59 61 l18 4 -18 3z" fill="#f77f00"/>
+        <path d="M51 68 q9 6 18 0" stroke="#16244d" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="45" cy="64" r="4" fill="#ffadad" opacity=".7"/><circle cx="75" cy="64" r="4" fill="#ffadad" opacity=".7"/>
+        <rect x="38" y="34" width="44" height="6" rx="3" fill="#16244d"/><rect x="45" y="10" width="30" height="27" rx="3" fill="#16244d"/><rect x="45" y="28" width="30" height="5" fill="#e63946"/>
+      </svg>
+    </div>
+
+    <div class="fig" data-n="1"><div class="bub"></div>
+      <svg viewBox="0 0 120 150" aria-label="Pingvin">
+        <ellipse cx="60" cy="146" rx="34" ry="5" fill="#0003"/>
+        <ellipse cx="60" cy="96" rx="36" ry="48" fill="#1b2340"/>
+        <ellipse cx="60" cy="106" rx="25" ry="36" fill="#fff"/>
+        <path d="M25 86 q-14 20 -6 36 q8 -6 12 -20z M95 86 q14 20 6 36 q-8 -6 -12 -20z" fill="#1b2340"/>
+        <ellipse class="eye" cx="50" cy="74" rx="4" ry="5" fill="#16244d"/><ellipse class="eye" cx="70" cy="74" rx="4" ry="5" fill="#16244d"/>
+        <circle cx="51.5" cy="72.5" r="1.4" fill="#fff"/><circle cx="71.5" cy="72.5" r="1.4" fill="#fff"/>
+        <path d="M53 82 h14 l-7 9z" fill="#f9a03f"/>
+        <circle cx="42" cy="86" r="4.5" fill="#ffadad" opacity=".75"/><circle cx="78" cy="86" r="4.5" fill="#ffadad" opacity=".75"/>
+        <ellipse cx="46" cy="143" rx="11" ry="5" fill="#f9a03f"/><ellipse cx="74" cy="143" rx="11" ry="5" fill="#f9a03f"/>
+        <path d="M30 56 q30 -52 62 -8 q10 4 16 16" fill="none" stroke="none"/>
+        <path d="M28 58 q32 -60 66 -4z" fill="#e63946"/><path d="M84 40 q16 4 18 22" stroke="#e63946" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="24" y="52" width="72" height="10" rx="5" fill="#fff"/><circle cx="102" cy="64" r="7" fill="#fff"/>
+      </svg>
+    </div>
+
+    <div class="fig" data-n="2"><div class="bub"></div>
+      <svg viewBox="0 0 120 150" aria-label="Rénszarvas">
+        <ellipse cx="60" cy="146" rx="38" ry="5" fill="#0003"/>
+        <path d="M42 40 q-14 -16 -10 -34 M38 26 q-12 -4 -18 -14 M78 40 q14 -16 10 -34 M82 26 q12 -4 18 -14" stroke="#7a4b24" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="32" y="94" width="56" height="50" rx="24" fill="#a0673a"/>
+        <ellipse cx="60" cy="120" rx="18" ry="20" fill="#e8c49a"/>
+        <rect x="36" y="134" width="14" height="12" rx="5" fill="#5a3518"/><rect x="70" y="134" width="14" height="12" rx="5" fill="#5a3518"/>
+        <ellipse cx="34" cy="56" rx="12" ry="7" fill="#a0673a" transform="rotate(-25 34 56)"/><ellipse cx="86" cy="56" rx="12" ry="7" fill="#a0673a" transform="rotate(25 86 56)"/>
+        <ellipse cx="60" cy="70" rx="28" ry="30" fill="#a0673a"/>
+        <ellipse cx="60" cy="84" rx="16" ry="13" fill="#e8c49a"/>
+        <ellipse class="eye" cx="50" cy="66" rx="3.6" ry="4.6" fill="#16244d"/><ellipse class="eye" cx="70" cy="66" rx="3.6" ry="4.6" fill="#16244d"/>
+        <circle cx="60" cy="80" r="7" fill="#e63946"><animate attributeName="opacity" values="1;.6;1" dur="1.4s" repeatCount="indefinite"/></circle>
+        <circle cx="58" cy="78" r="2" fill="#fff" opacity=".8"/>
+        <path d="M54 90 q6 5 12 0" stroke="#5a3518" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M40 96 h40" stroke="#2a9d8f" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="102" r="5" fill="#ffd166"/>
+      </svg>
+    </div>
+
+    <div class="fig" data-n="3"><div class="bub"></div>
+      <svg viewBox="0 0 120 150" aria-label="Mézeskalács-figura">
+        <ellipse cx="60" cy="146" rx="34" ry="5" fill="#0003"/>
+        <path d="M60 18 a24 24 0 0 1 16 42 l22 12 a9 9 0 0 1 -8 16 l-14 -7 v20 l14 30 a9 9 0 0 1 -16 8 l-14 -26 l-14 26 a9 9 0 0 1 -16 -8 l14 -30 v-20 l-14 7 a9 9 0 0 1 -8 -16 l22 -12 a24 24 0 0 1 16 -42z" fill="#c8813f" stroke="#9c5f28" stroke-width="2"/>
+        <path d="M90 77 q4 2 6 0 M30 77 q-4 2 -6 0 M42 133 q-4 3 -8 0 M78 133 q4 3 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse class="eye" cx="52" cy="38" rx="3.5" ry="4.5" fill="#3b2412"/><ellipse class="eye" cx="68" cy="38" rx="3.5" ry="4.5" fill="#3b2412"/>
+        <path d="M50 48 q10 8 20 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="45" cy="46" r="4" fill="#ff8fa3" opacity=".7"/><circle cx="75" cy="46" r="4" fill="#ff8fa3" opacity=".7"/>
+        <path d="M50 66 l10 6 10 -6 v10 l-10 -6 -10 6z" fill="#e63946"/>
+        <circle cx="60" cy="86" r="4" fill="#80ed99"/><circle cx="60" cy="100" r="4" fill="#ffd166"/>
+      </svg>
+    </div>
+
+  </div>
+  <div class="ground"></div>
+  <div class="foot"><button id="again">Még egy kis konfetti!</button></div>
+</section>
+
+<canvas id="fx"></canvas>
+
+<script>
+{
+const DEMO = location.hash === '#proba';
+const start = new Date(2026, 11, 18, 8, 0, 0);
+const end = DEMO ? new Date(Date.now() + 12000) : new Date(2026, 11, 18, 16, 0, 0);
+
+const $ = id => document.getElementById(id);
+$('lights').innerHTML = '<i></i>'.repeat(18);
+
+const waitMsgs = ['Kitartás, mindjárt!', 'Már csak egy kávényi idő!', 'Ne nézd az órát… jó, nézd.', 'Valahol már sül a bejgli.', 'Én is nagyon várom!', 'Hajrá, ez az utolsó nap!', 'Hó van, hó van!', 'Már pakolom a bőröndöt.', 'Szia munka, jövőre jövünk!', 'Még egy kicsit kibírjuk!'];
+const lastMin = ['Mindjárt! Mindjárt!', 'Készülj, jön!', 'Utolsó perc!', 'Már érzem a pihenést!'];
+const partyMsgs = ['HURRÁ!', 'Vége idénre!', 'Boldog karácsonyt!', 'Pihi!', 'Kellemes ünnepeket!', 'Jár a szünet!', 'Jöhet a bejgli!'];
+
+const figs = [...document.querySelectorAll('.fig')];
+const pad = n => String(n).padStart(2, '0');
+let done = false;
+
+function say(list) {
+  const f = figs[Math.floor(Math.random() * figs.length)];
+  const b = f.querySelector('.bub');
+  b.textContent = list[Math.floor(Math.random() * list.length)];
+  b.classList.add('on');
+  setTimeout(() => b.classList.remove('on'), 2800);
+}
+
+function tick() {
+  const now = Date.now();
+  let left = Math.max(0, Math.round((end - now) / 1000));
+  $('h').textContent = pad(Math.floor(left / 3600));
+  $('m').textContent = pad(Math.floor(left % 3600 / 60));
+  $('s').textContent = pad(left % 60);
+  const p = DEMO ? 99 : Math.min(100, Math.max(0, (now - start) / (end - start) * 100));
+  $('bar').style.width = (left ? p : 100) + '%';
+  $('pct').textContent = left ? 'A nap ' + Math.floor(p) + '%-a már megvan' : 'Kész a nap!';
+  const hurry = left > 0 && left <= 60;
+  $('clock').classList.toggle('hurry', hurry);
+  $('crew').classList.toggle('hurry', hurry);
+  if (!left && !done) celebrate();
+}
+
+function celebrate() {
+  done = true;
+  document.body.classList.add('done');
+  $('app').classList.add('done');
+  $('crew').classList.add('party');
+  $('title').textContent = 'Vége! Kibírtuk!';
+  $('sub').textContent = 'Lejárt a munka idénre. Jöhet a megérdemelt pihenés, a karácsony és az ünnepek. Kellemes ünnepeket!';
+  burst(220);
+}
+
+figs.forEach(f => f.addEventListener('click', () => {
+  f.classList.remove('hop'); void f.offsetWidth; f.classList.add('hop');
+  const b = f.querySelector('.bub');
+  b.textContent = (done ? partyMsgs : waitMsgs)[Math.floor(Math.random() * 7)];
+  b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 2400);
+}));
+$('again').addEventListener('click', () => burst(180));
+
+/* hó + konfetti */
+const cv = $('fx'), cx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, flakes = [], conf = [];
+function size() { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; }
+const ro = new ResizeObserver(size); ro.observe(document.body); size();
+for (let i = 0; i < 90; i++) flakes.push({ x: Math.random(), y: Math.random(), r: Math.random() * 2.5 + 1, v: Math.random() * .0012 + .0006, w: Math.random() * 6 });
+const cols = ['#e63946', '#ffd166', '#4cc9f0', '#80ed99', '#ffffff', '#f77f00'];
+function burst(n) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) conf.push({ x: W / 2 + (Math.random() - .5) * W * .5, y: H * .45, vx: (Math.random() - .5) * 22, vy: -Math.random() * 22 - 6, r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[i % cols.length], life: 1 });
+}
+function loop(t) {
+  cx.clearRect(0, 0, W, H);
+  const d = devicePixelRatio;
+  cx.fillStyle = '#fff';
+  for (const f of flakes) {
+    f.y += f.v; if (f.y > 1) { f.y = -.02; f.x = Math.random(); }
+    cx.globalAlpha = .8;
+    cx.beginPath(); cx.arc((f.x + Math.sin(t / 1500 + f.w) * .01) * W, f.y * H, f.r * d, 0, 7); cx.fill();
+  }
+  for (const c of conf) {
+    c.vy += .45; c.vx *= .99; c.x += c.vx; c.y += c.vy; c.a += c.va;
+    if (c.y > H) c.life = 0;
+    cx.globalAlpha = 1; cx.fillStyle = c.c;
+    cx.save(); cx.translate(c.x, c.y); cx.rotate(c.a); cx.fillRect(-c.r, -c.r / 2, c.r * 2, c.r); cx.restore();
+  }
+  conf = conf.filter(c => c.life);
+  if (done && Math.random() < .04) burst(25);
+  requestAnimationFrame(loop);
+}
+if (!reduce) requestAnimationFrame(loop);
+
+tick();
+setInterval(tick, 250);
+setInterval(() => {
+  const left = (end - Date.now()) / 1000;
+  say(done ? partyMsgs : left <= 60 ? lastMin : waitMsgs);
+}, 3500);
+setTimeout(() => say(done ? partyMsgs : waitMsgs), 800);
+}
+</script>
+</body>
+</html>
