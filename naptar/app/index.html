@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Családi terv</title>
+<meta name="apple-mobile-web-app-title" content="Családi terv">
+<meta name="theme-color" content="#173229">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<script>
+var APP='https://script.google.com/macros/s/AKfycbzXHed3yhWjZDEyIYyeUU7WV04BnGKDEYNukEzSvEzPl59pOT3K0mzods9yQl4ayJci/exec';
+if(/[?&]go=1/.test(location.search)){location.replace(APP);}
+</script>
+<style>
+html,body{margin:0;min-height:100%;background:linear-gradient(#2F5D50,#173229);color:#FFFDF6;font-family:-apple-system,system-ui,Segoe UI,Roboto,Arial,sans-serif}
+.w{max-width:420px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 22px 40px;text-align:center}
+img{width:120px;height:120px;border-radius:27px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:26px;margin:18px 0 6px}
+p{color:#CFE1D8;line-height:1.5;margin:6px 0}
+ol{text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:16px 16px 16px 36px;line-height:1.6;margin:22px 0}
+a.b{display:inline-block;margin-top:6px;padding:13px 26px;border-radius:14px;background:#E5484D;color:#fff;font-weight:700;text-decoration:none}
+.go{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="go"><p>Megnyitás…</p></div>
+  <div class="inst">
+    <img src="icon-512.png" alt="">
+    <h1>Családi terv</h1>
+    <p>Tedd ki a kezdőképernyőre az új ikonnal:</p>
+    <ol>
+      <li>Nyomj a <b>Megosztás</b> gombra (négyzet felfelé nyíllal).</li>
+      <li>Válaszd: <b>Főképernyőhöz adás</b>.</li>
+      <li>A név maradhat „Családi terv” → <b>Hozzáadás</b>.</li>
+      <li>A régi, szürke „C” ikont utána nyugodtan törölheted.</li>
+    </ol>
+    <a class="b" id="open" href="#">Megnyitás most</a>
+  </div>
+</div>
+<script>
+document.getElementById('open').href=APP;
+// a kezdőképernyőre mentett link már ?go=1-gyel kerül ki, így indításkor rögtön az appot nyitja
+if(!/[?&]go=1/.test(location.search)){try{history.replaceState(null,'',location.pathname+'?go=1')}catch(e){}}
+else{document.querySelector('.inst').style.display='none';document.querySelector('.go').style.display='block'}
+</script>
+</body>
+</html>
