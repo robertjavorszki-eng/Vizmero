@@ -485,9 +485,16 @@ table.nt{border-collapse:separate;border-spacing:0;font-size:16px;min-width:100%
 .nt th .ths{all:unset;flex:1;display:flex;gap:4px;align-items:center;padding:10px 4px 10px 10px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;box-sizing:border-box;letter-spacing:.01em;min-width:0}
 .nt th .thm{all:unset;display:grid;place-items:center;width:30px;flex:none;cursor:pointer;fill:var(--mut);opacity:.8}.nt th .thm:active{background:var(--line)}
 .nt th .ar0{color:var(--mut);opacity:.45;font-weight:600}
-.cmpmode .nt th .ths{padding:7px 2px 7px 8px;font-size:12px}.cmpmode .nt th .thm{width:26px}
+.cmpmode .nt th .ths{padding:5px 2px 5px 7px;font-size:12px}.cmpmode .nt th .thm{width:26px}
 .nt th button .ar{color:var(--acc);font-weight:900}
 .nt td{border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:0;vertical-align:top}
+.nt tr.flash td{animation:rflash 1.3s ease-out}@keyframes rflash{0%,40%{background:color-mix(in srgb,var(--acc,#F7B731) 28%,var(--card))}}
+.acl{position:fixed;z-index:60;background:var(--card);color:var(--ink);border:1.5px solid var(--acc);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);overflow:hidden;font-size:15px}
+.ach{display:flex;align-items:center;justify-content:space-between;padding:4px 4px 4px 12px;font-size:12px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line)}
+.acx{all:unset;width:34px;height:30px;display:grid;place-items:center;font-size:17px;cursor:pointer;color:var(--ink)}
+.acb{max-height:200px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.aci{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;line-height:1.25}.aci:active{background:color-mix(in srgb,var(--acc) 15%,var(--card))}.aci u{font-weight:800}
+.acf{padding:7px 12px;color:var(--mut);font-size:12.5px}
 .tsp{height:28px}.cmpmode .tsp{height:20px}
 .nt .rh{width:34px;min-width:34px;position:sticky;left:0;z-index:1;background:var(--card);border-left:0;text-align:center}
 .nt th.rh{background:var(--soft);z-index:2}
@@ -515,7 +522,7 @@ table.nt{table-layout:fixed}
 .rbtn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:34px;min-height:42px;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer}
 .nt tfoot td{background:var(--soft);font-weight:800;padding:9px 10px;text-align:right;font-size:15px;border-top:1.5px solid var(--line);border-bottom:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nt tfoot td.rh{color:var(--acc);text-align:center;padding:9px 0}
-.cmpmode table.nt{font-size:15px}.cmpmode .ci{padding:6px 8px;min-height:34px}.cmpmode .lk{padding:7px 8px;font-size:14px}.cmpmode .ck{width:22px;height:22px;margin:5px auto;font-size:13px;border-radius:7px}.cmpmode .rbtn{min-height:34px}.cmpmode input[type=date].ci{min-height:34px}.cmpmode .nt tfoot td{padding:6px 8px}
+.cmpmode table.nt{font-size:15px}.cmpmode .ci{padding:3px 7px;min-height:28px;line-height:1.2}.cmpmode .lk{padding:4px 7px;font-size:14px}.cmpmode .ck{width:20px;height:20px;margin:3px auto;font-size:12px;border-radius:6px}.cmpmode .rbtn{min-height:28px;width:28px}.cmpmode input[type=date].ci{min-height:28px}.cmpmode .nt tfoot td{padding:4px 7px}.cmpmode .clk{width:20px;height:20px;font-size:11px}
 
 .wrap{max-width:1100px}
 .tview .wrap{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;padding-bottom:max(10px,env(safe-area-inset-bottom))}
@@ -541,8 +548,8 @@ table.nt{table-layout:fixed}
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='1.7';
-var APP_CHG=[['1.7','Az utolsó sor alatt egy kis szabad hely van a táblázatban.'],['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
+var APP_V='1.8';
+var APP_CHG=[['1.8','Kompaktabb kompakt nézet. Új sornál a táblázat rögtön leugrik az új sorhoz. Szöveges cellánál felugrik az oszlop eddigi értékeinek listája ABC sorrendben (gépelésre szűkül); koppintással beírja, vagy írd tovább új értékként, a ✕ bezárja.'],['1.7','Az utolsó sor alatt egy kis szabad hely van a táblázatban.'],['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
 var KEY='of_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -758,7 +765,9 @@ document.addEventListener('click',function(e){
   if(t.id==='bExportQ'){exportData(true);return}
   // táblázat
   if(n&&n.type==='table'){
-    if(t.hasAttribute('data-addrow')){var r=addRow(n);render();fitCells();var inp=document.querySelector('tbody tr:last-child .ci:not([type=date])');if(n.sort)toast('Új sor hozzáadva (a rendezés szerinti helyére került)');else if(inp)inp.focus();return}
+    if(t.hasAttribute('data-addrow')){var r=addRow(n);render();fitCells();var tr=document.querySelector('tr[data-tr="'+r.id+'"]'),tw=document.querySelector('.tw');
+      if(tr&&tw){var tb=tr.offsetTop+tr.offsetHeight,vis=tw.clientHeight;tw.scrollTop=n.sort?Math.max(0,tr.offsetTop-vis/2):tw.scrollHeight;tr.classList.add('flash');setTimeout(function(){tr.classList.remove('flash')},1300)}
+      var inp=tr&&(tr.querySelector('.ct')||tr.querySelector('.ci:not([type=date])'));if(n.sort)toast('Új sor hozzáadva (a rendezés szerinti helyére került)');if(inp)inp.focus({preventScroll:true});return}
     if(t.hasAttribute('data-addcol')){var c={id:uid(),name:'Új oszlop',type:'text'};n.cols.push(c);touch(n);render();fitCells();openCol(c.id);setTimeout(function(){var i=$('cname');if(i){i.focus();i.select()}},80);return}
     if(d.col){openCol(d.col);return}
     if(d.sortcol){var cur=n.sort&&n.sort.col===d.sortcol?n.sort.dir:'';n.sort={col:d.sortcol,dir:cur==='asc'?'desc':'asc'};touch(n);render();fitCells();var sx=document.querySelector('.tw');return}
@@ -818,6 +827,32 @@ document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter
 render();
 if(S.set.appV!==APP_V){if(S.set.appV)toast('🆕 Frissült az app (v'+APP_V+')');S.set.appV=APP_V;save()}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+/* Javaslatlista szöveges cellákhoz */
+var AC={el:null,t:null,closed:null};
+function acNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function acHide(){if(AC.el){AC.el.remove();AC.el=null}AC.t=null}
+function acShow(t){var n=OPEN&&note(OPEN);if(!n||n.type!=='table'){acHide();return}
+  var key=t.dataset.r+'|'+t.dataset.c;if(AC.closed===key){acHide();return}
+  var cur=t.value.trim(),q=acNorm(cur),seen={},vals=[];
+  n.rows.forEach(function(r){if(r.id===t.dataset.r)return;var v=String(r.c[t.dataset.c]||'').trim();if(!v)return;var k=v.toLowerCase();if(seen[k])return;seen[k]=1;vals.push(v)});
+  vals=vals.filter(function(v){var nv=acNorm(v);return nv!==q&&(!q||nv.indexOf(q)>=0)}).sort(function(a,b){return a.localeCompare(b,'hu',{sensitivity:'base'})});
+  if(!vals.length){acHide();return}
+  if(!AC.el){AC.el=document.createElement('div');AC.el.className='acl';document.body.appendChild(AC.el)}
+  AC.t=t;
+  AC.el.innerHTML='<div class="ach"><span>Korábbiak · ABC</span><button class="acx" data-acx aria-label="Javaslatok bezárása">✕</button></div><div class="acb">'+vals.map(function(v){var i=q?acNorm(v).indexOf(q):-1,h=i<0?esc(v):esc(v.slice(0,i))+'<u>'+esc(v.slice(i,i+cur.length))+'</u>'+esc(v.slice(i+cur.length));return '<button class="aci" data-acv="'+esc(v)+'">'+h+'</button>'}).join('')+'</div><div class="acf">vagy írd tovább: új érték</div>';
+  acPos()}
+function acPos(){if(!AC.el||!AC.t)return;var r=AC.t.getBoundingClientRect(),vv=window.visualViewport,vh=vv?vv.height+vv.offsetTop:innerHeight,vw=innerWidth,w=Math.min(290,vw-16),h=AC.el.offsetHeight;
+  if(r.bottom<0||r.top>vh){AC.el.style.visibility='hidden';return}AC.el.style.visibility='';
+  var left=Math.max(8,Math.min(r.left,vw-w-8)),top=(vh-r.bottom>=h+8||r.top<h+8)?r.bottom+4:r.top-h-4;
+  AC.el.style.width=w+'px';AC.el.style.left=left+'px';AC.el.style.top=Math.max(8,top)+'px'}
+document.addEventListener('focusin',function(e){var t=e.target;if(t.classList&&t.classList.contains('ct')&&t.dataset.r){if(AC.closed&&AC.closed!==t.dataset.r+'|'+t.dataset.c)AC.closed=null;acShow(t)}else if(!(AC.el&&AC.el.contains(t)))acHide()});
+document.addEventListener('focusout',function(e){var t=e.target;if(!(t.classList&&t.classList.contains('ct')&&t.dataset.r))return;var key=t.dataset.r+'|'+t.dataset.c;setTimeout(function(){if(document.activeElement===t)return;if(AC.t===t)acHide();if(AC.closed===key)AC.closed=null},180)});
+document.addEventListener('input',function(e){var t=e.target;if(t.classList&&t.classList.contains('ct')&&t.dataset.r)acShow(t)});
+document.addEventListener('pointerdown',function(e){if(AC.el&&AC.el.contains(e.target))e.preventDefault()},true);
+document.addEventListener('click',function(e){if(!AC.el||!AC.el.contains(e.target))return;e.stopPropagation();var b=e.target.closest('button');if(!b)return;var t=AC.t;
+  if(b.hasAttribute('data-acx')){AC.closed=t?t.dataset.r+'|'+t.dataset.c:null;acHide();if(t)t.focus({preventScroll:true});return}
+  if(b.hasAttribute('data-acv')&&t){t.value=b.getAttribute('data-acv');t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));AC.closed=t.dataset.r+'|'+t.dataset.c;acHide();t.blur()}},true);
+window.addEventListener('scroll',acPos,true);window.addEventListener('resize',acPos);if(window.visualViewport){visualViewport.addEventListener('resize',acPos);visualViewport.addEventListener('scroll',acPos)}
 
 </script>
 </body>
