@@ -502,6 +502,12 @@ table.nt{border-collapse:separate;border-spacing:0;font-size:16px;min-width:100%
 [data-vivid="on"]:not([data-theme="sivatag"]) .cmpmode .top{padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:calc(2px + var(--gh,14px))}
 .cmpmode .hdr{padding-top:calc(2px + env(safe-area-inset-top));padding-bottom:4px}
 .cmpmode [data-addrow],.cmpmode [data-addcol]{min-height:0;height:40px;padding:0 10px;font-size:15.5px;border-radius:12px}.cmpmode .hint{display:none}
+.fsmode .hdr,.fsmode .ebar,.fsmode .sortbar,.fsmode #main>.row,.fsmode .hint{display:none!important}
+.fsmode .wrap{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important}
+.fsmode #main{padding-top:0!important;gap:0}.fsmode .tw{flex:1 1 auto;max-height:none!important;border-radius:12px}.fsmode .tsp,.fitmode .tsp{height:70px}
+.fsbar{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:6px;padding:5px;border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.fsb{all:unset;box-sizing:border-box;min-width:40px;height:40px;padding:0 8px;border-radius:12px;display:grid;grid-auto-flow:column;gap:3px;place-items:center;font-size:19px;cursor:pointer;color:var(--ink);background:var(--soft)}.fsb.on{background:var(--acc);color:#fff}.fsb small{font-size:12px;font-weight:800}
+.fitmode .nt .ci,.fitmode .nt button{pointer-events:none}.fitmode .rsz{display:none}
 .tsp{height:28px}.cmpmode .tsp{height:20px}
 .nt .rh{width:34px;min-width:34px;position:sticky;left:0;z-index:1;background:var(--card);border-left:0;text-align:center}
 .nt th.rh{background:var(--soft);z-index:2}
@@ -556,8 +562,8 @@ table.nt{table-layout:fixed}
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='2.1';
-var APP_CHG=[['2.1','A cellákban a szöveg függőlegesen középre igazodik; a cella üres részére koppintva is a cellába írhatsz.'],['2.0','Pipált soroknál a betű is halványzöld lett (olvasható marad). A táblázat tetején a „Pipáltak elrejtése” gombbal egyszerre elrejtheted az összes pipált sort, ugyanott vissza is hozhatod őket.'],['1.9','Kompakt nézetben a fejléc, a cím sora, a rendezés sora és az Új sor / Új oszlop gomb is kisebb, a súgószöveg elrejtve.'],['1.8','Kompaktabb kompakt nézet. Új sornál a táblázat rögtön leugrik az új sorhoz. Szöveges cellánál felugrik az oszlop eddigi értékeinek listája ABC sorrendben (gépelésre szűkül); koppintással beírja, vagy írd tovább új értékként, a ✕ bezárja.'],['1.7','Az utolsó sor alatt egy kis szabad hely van a táblázatban.'],['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
+var APP_V='2.2';
+var APP_CHG=[['2.2','Táblázat ⋯ menü: ⛶ Teljes képernyő (állítva és fektetve), ⤢ Szélességhez igazítás képernyőképhez, ⬇ Exportálás képként (PNG) vagy PDF-be – pipáltakkal vagy nélkülük.'],['2.1','A cellákban a szöveg függőlegesen középre igazodik; a cella üres részére koppintva is a cellába írhatsz.'],['2.0','Pipált soroknál a betű is halványzöld lett (olvasható marad). A táblázat tetején a „Pipáltak elrejtése” gombbal egyszerre elrejtheted az összes pipált sort, ugyanott vissza is hozhatod őket.'],['1.9','Kompakt nézetben a fejléc, a cím sora, a rendezés sora és az Új sor / Új oszlop gomb is kisebb, a súgószöveg elrejtve.'],['1.8','Kompaktabb kompakt nézet. Új sornál a táblázat rögtön leugrik az új sorhoz. Szöveges cellánál felugrik az oszlop eddigi értékeinek listája ABC sorrendben (gépelésre szűkül); koppintással beírja, vagy írd tovább új értékként, a ✕ bezárja.'],['1.7','Az utolsó sor alatt egy kis szabad hely van a táblázatban.'],['1.6','A táblázat már nem húzható le rugósan, a fejléc a helyén marad. Az oszlopnevek iPhone-on is kiférnek.'],['1.5','Táblázatnál most csak a táblázat görget, így az oszlopnevek mindig fent maradnak, és az Új sor / Új oszlop gomb is mindig látszik.'],['1.4','Az oszlopok szélessége magától a tartalomhoz igazodik (egy határig). Kézzel is méretezheted: húzd a fejléc jobb szélét, vagy az oszlop ⋮ beállításaiban. Ott az „Automatikus” gomb visszaállítja. Hosszú táblázatnál a fejléc (oszlopnevek) és a sorok eleje rögzítve marad görgetéskor.'],['1.3','Ha egy sorban be van pipálva a Pipa oszlop, az egész sor halványzöld lesz.'],['1.2','Bármelyik cellához tehetsz linket: a sor eleji ⋮ → „Link egy cellához”. A linkes cellában megjelenik egy 🔗 gomb, arra koppintva megnyílik. Ha egy szöveges cellába webcímet írsz, az is magától megnyitható.'],['1.1','Rendezés az oszlop fejlécére koppintva (újabb koppintásra megfordul), az oszlop beállításai a fejléc ⋮ gombjával. Fekvő nézetben szélesebb táblázat, a fejléc nem foglal helyet.'],['1.0','Az Ötletfüzet első változata: jegyzetek és táblázatok, oszloptípusok (szöveg, szám, sorszám, dátum, link, pipa), rendezés, összesítő, mentés fájlba, témák nappal és éjjel, kompakt nézet.']];
 var KEY='of_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -615,10 +621,10 @@ applyTheme();
 
 // ---------- nézetek ----------
 function render(){document.body.classList.toggle('cmpmode',!!S.set.compact);$('bCmp').setAttribute('aria-pressed',!!S.set.compact);
-  var n=OPEN&&note(OPEN);if(!n)OPEN=null;document.body.classList.toggle('tview',!!(n&&n.type==='table'));
+  var n=OPEN&&note(OPEN);if(!n)OPEN=null;var tv=!!(n&&n.type==='table');if(!tv){FS=false;FIT=false;EXPALL=null}document.body.classList.toggle('tview',tv);document.body.classList.toggle('fsmode',tv&&FS);document.body.classList.toggle('fitmode',tv&&FIT);
   $('main').innerHTML=n?(n.type==='table'?vTable(n):vNote(n)):vList();
   $('foot').textContent='Ötletfüzet v'+APP_V+' · minden a telefonodon marad, csak te látod';
-  if(n&&n.type==='note'){grow($('ntext'));noteLinks(n)}setTimeout(fitArt,0)}
+  if(n&&n.type==='note'){grow($('ntext'));noteLinks(n)}if(tv)setTimeout(applyFit,0);setTimeout(fitArt,0)}
 function backupDue(){return S.notes.length&&(Date.now()-(S.set.lastBackup||0))>14*864e5}
 function vList(){var h='<div class="row" style="gap:8px"><button class="go grow" data-new="table" style="margin:0">▦ Új táblázat</button><button class="sec grow" data-new="note" style="margin:0">📝 Új jegyzet</button></div>';
   if(backupDue())h+='<div class="card nag"><span>💾 '+(S.set.lastBackup?'Régen mentettél ('+ago(S.set.lastBackup)+').':'Még nem mentetted a jegyzeteidet.')+' Ha a telefon törli a böngésző adatait, csak a mentésből tudod visszahozni őket.</span><button class="chip" id="bExportQ">Mentés most</button></div>';
@@ -657,7 +663,7 @@ function vTable(n){var rows=sortedRows(n),h=ebar(n),hasCk=n.cols.some(function(c
   h+=rows.map(function(r,i){return '<tr'+(rowDone(n,r)?' class="done"':'')+' data-tr="'+r.id+'"><td class="rh"><button class="rbtn" data-row="'+r.id+'" aria-label="Sor műveletei">⋮</button></td>'+n.cols.map(function(c){return cellHtml(n,r,c)}).join('')+'</tr>'}).join('');
   h+='</tbody>';var hasNum=n.cols.some(function(c){return c.type==='num'});
   if(hasNum&&n.rows.length)h+='<tfoot><tr><td class="rh">Σ</td>'+n.cols.map(function(c){return '<td class="c-'+c.type+'" id="sum_'+c.id+'">'+(c.type==='num'?fmtNum(colSum(n,c)):'')+'</td>'}).join('')+'</tr></tfoot>';
-  h+='</table><div class="tsp"></div></div>';
+  h+='</table><div class="tsp"></div></div>';if(FS||FIT)h+=fsBar(n,hasCk,nDone);
   if(!n.rows.length)h+='<span class="sm mut" style="text-align:center">Még nincs sor – add hozzá az elsőt.</span>';
   h+='<div class="row" style="gap:8px"><button class="go grow" data-addrow style="margin:0">＋ Új sor</button><button class="sec grow" data-addcol style="margin:0">＋ Új oszlop</button></div>';
   h+='<span class="sm mut hint" style="text-align:center">Oszlopnévre koppintva rendez (↑/↓) · a fejléc ⋮ gombja: átnevezés, típus, áthelyezés balra/jobbra, törlés · a sor eleji ⋮: sor műveletei'+(n.cols.length>2?' · Oldalra görgethető':'')+'</span>';
@@ -709,6 +715,7 @@ function openLink(rid,cid,cellMode){var n=note(OPEN),r=n.rows.filter(function(x)
   h+='<button class="sec" data-close>✖️ Mégse</button>';openSheet(h)}
 function openNMenu(){var n=note(OPEN);if(!n)return;var h='<div class="ph"><b>'+esc(nTitle(n))+'</b>'+XI+'</div>';
   h+='<button class="sec" data-pin>'+(n.pin?'📌 Kitűzés levétele':'📌 Kitűzés a lista tetejére')+'</button>';
+  if(n.type==='table')h+='<button class="sec" data-fs>⛶ Teljes képernyő</button><button class="sec" data-fit>'+(FIT?'⤡ Normál méret':'⤢ Szélességhez igazítás (képernyőképhez)')+'</button><button class="sec" data-expm>⬇ Exportálás képként vagy PDF-be</button>';
   h+='<button class="sec" data-share>📤 Megosztás / másolás szövegként</button>';
   h+='<button class="sec" data-dupn>📄 Másolat készítése</button>';
   h+='<button class="sec del" data-ndel>🗑️ '+(n.type==='table'?'Táblázat':'Jegyzet')+' törlése</button>';
@@ -867,6 +874,80 @@ document.addEventListener('click',function(e){if(!AC.el||!AC.el.contains(e.targe
   if(b.hasAttribute('data-acx')){AC.closed=t?t.dataset.r+'|'+t.dataset.c:null;acHide();if(t)t.focus({preventScroll:true});return}
   if(b.hasAttribute('data-acv')&&t){t.value=b.getAttribute('data-acv');t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));AC.closed=t.dataset.r+'|'+t.dataset.c;acHide();t.blur()}},true);
 window.addEventListener('scroll',acPos,true);window.addEventListener('resize',acPos);if(window.visualViewport){visualViewport.addEventListener('resize',acPos);visualViewport.addEventListener('scroll',acPos)}
+/* ---------- Teljes képernyő, szélességhez igazítás, export ---------- */
+var FS=false,FIT=false,EXPALL=null;
+function fsBar(n,hasCk,nDone){return '<div class="fsbar">'+(FS?'<button class="fsb" data-fsx aria-label="Kilépés a teljes képernyőből">✕</button>':'')+'<button class="fsb'+(FIT?' on':'')+'" data-fit aria-label="Szélességhez igazítás">'+(FIT?'⤡':'⤢')+'</button>'+(hasCk?'<button class="fsb'+(n.hideDone?' on':'')+'" data-hidedone aria-label="Pipáltak elrejtése">'+(n.hideDone?'👁'+(nDone?'<small>'+nDone+'</small>':''):'🙈')+'</button>':'')+'<button class="fsb" data-expm aria-label="Exportálás">⬇</button></div>'}
+function applyFit(){var tb=document.querySelector('.nt'),tw=document.querySelector('.tw');if(!tb||!tw)return;tb.style.zoom='';if(!FIT)return;var w=tb.offsetWidth,avail=tw.clientWidth-2;if(w>avail)tb.style.zoom=(avail/w).toFixed(4)}
+var RZT;window.addEventListener('resize',function(){clearTimeout(RZT);RZT=setTimeout(function(){if(OPEN&&document.body.classList.contains('tview')){fitCells();applyFit()}},150)});
+function openExport(){var n=note(OPEN);if(!n)return;var hasCk=n.cols.some(function(c){return c.type==='check'});if(EXPALL==null)EXPALL=!n.hideDone;
+  var h='<div class="ph"><b>⬇ Exportálás</b>'+XI+'</div>';
+  if(hasCk)h+='<div class="lab">Pipált sorok<div class="seg"><button data-expall="1" aria-pressed="'+(!!EXPALL)+'">Benne vannak</button><button data-expall="0" aria-pressed="'+(!EXPALL)+'">Nélkülük</button></div></div>';
+  h+='<button class="go" data-exp="png">🖼️ Kép (PNG) – a teljes táblázat egyben</button><button class="sec" data-exp="pdf">📄 PDF (A4, fehér háttér, nyomtatható)</button>';
+  h+='<span class="sm mut">A megosztás menüből elmentheted (Fotók / Fájlok) vagy rögtön elküldheted.</span>';openSheet(h)}
+function resolveCol(v,fb){var e=document.createElement('span');e.style.color=fb;e.style.color=v;document.body.appendChild(e);var c=getComputedStyle(e).color;e.remove();return c}
+function expPalette(kind){if(kind==='pdf')return {bg:'#FFFFFF',card:'#FFFFFF',ink:'#1F1F1F',mut:'#6B6B6B',line:'#CFCFCF',soft:'#F1F1F1',acc:'#B0182E',dbg:'#DCFCE7',dink:'#166534'};
+  var dark=document.documentElement.getAttribute('data-mode')==='dark'||document.body.getAttribute('data-mode')==='dark';
+  return {bg:resolveCol('var(--bg)','#fff'),card:resolveCol('var(--card)','#fff'),ink:resolveCol('var(--ink)','#222'),mut:resolveCol('var(--mut)','#666'),line:resolveCol('var(--line)','#ccc'),soft:resolveCol('var(--soft)','#eee'),acc:resolveCol('var(--acc)','#c00'),dbg:dark?'rgba(34,197,94,.22)':'rgba(34,197,94,.18)',dink:dark?'#86EFAC':'#15803D'}}
+var XF='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+function wrapLines(ctx,txt,w){var out=[];String(txt).split('\n').forEach(function(par){var words=par.split(/(\s+)/),line='';words.forEach(function(wd){if(!wd)return;var t=line+wd;if(ctx.measureText(t).width<=w||!line.trim()){if(ctx.measureText(t).width>w&&!line){var cur='';for(var i=0;i<wd.length;i++){if(ctx.measureText(cur+wd[i]).width>w&&cur){out.push(cur);cur=''}cur+=wd[i]}line=cur}else line=t}else{out.push(line.replace(/\s+$/,''));line=wd.replace(/^\s+/,'')}});out.push(line.replace(/\s+$/,''))});return out.length?out:['']}
+function expLayout(n,all){var rows=sortedRows(n);if(!all)rows=rows.filter(function(r){return !rowDone(n,r)});
+  var c=document.createElement('canvas').getContext('2d'),P=8,LH=20,cols=n.cols.map(function(col){return {c:col,w:Math.max(44,colW(n,col))}});
+  c.font='15px '+XF;
+  var R=rows.map(function(r){var cells=cols.map(function(k){var v=r.c[k.c.id],t=k.c.type==='check'?'':cellText(k.c,v);return {t:t,lines:k.c.type==='check'?['']:wrapLines(c,t,k.w-2*P),ck:k.c.type==='check'?!!v:null}});var h=Math.max.apply(null,cells.map(function(x){return x.lines.length}))*LH+2*P;return {r:r,cells:cells,h:Math.max(36,h),done:rowDone(n,r)}});
+  c.font='bold 14px '+XF;var hl=cols.map(function(k){return wrapLines(c,k.c.name||'',k.w-2*P)}),HH=Math.max.apply(null,hl.map(function(x){return x.length}))*18+2*P;
+  var hasNum=n.cols.some(function(x){return x.type==='num'});
+  return {cols:cols,rows:R,hl:hl,HH:HH,W:cols.reduce(function(a,k){return a+k.w},0),title:nTitle(n),sum:hasNum?cols.map(function(k){return k.c.type==='num'?fmtNum(rows.reduce(function(a,r){return a+(toNum(r.c[k.c.id])||0)},0)):''}):null,SH:hasNum?36:0,TH:62}}
+function expDraw(L,rows,pal,sc,opt){var M=16,W=L.W+2*M,H=(opt.title?L.TH:M)+L.HH+rows.reduce(function(a,r){return a+r.h},0)+(opt.sum&&L.sum?L.SH:0)+M;
+  var cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);var x=cv.getContext('2d');x.scale(sc,sc);x.textBaseline='middle';
+  x.fillStyle=pal.bg;x.fillRect(0,0,W,H);var y=M;
+  if(opt.title){x.fillStyle=pal.ink;x.font='800 22px '+XF;x.fillText(L.title,M,M+14);x.fillStyle=pal.mut;x.font='12px '+XF;var d=new Date();x.fillText('Ötletfüzet · '+d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+'.'+(opt.page?' · '+opt.page:''),M,M+38);y=L.TH}
+  else if(opt.page){x.fillStyle=pal.mut;x.font='11px '+XF;x.textAlign='right';x.fillText(opt.page,W-M,M/2+1);x.textAlign='left'}
+  var top=y;x.fillStyle=pal.card;x.fillRect(M,y,L.W,H-y-M);
+  x.fillStyle=pal.soft;x.fillRect(M,y,L.W,L.HH);x.fillStyle=pal.ink;x.font='bold 14px '+XF;var cx=M;
+  L.cols.forEach(function(k,i){L.hl[i].forEach(function(t,j){x.fillText(t,cx+8,y+8+9+j*18)});cx+=k.w});y+=L.HH;
+  rows.forEach(function(R){if(R.done){x.fillStyle=pal.dbg;x.fillRect(M,y,L.W,R.h)}cx=M;
+    R.cells.forEach(function(cl,i){var k=L.cols[i],ty=k.c.type;
+      if(cl.ck!==null){var s=18,bx=cx+(k.w-s)/2,by=y+(R.h-s)/2;x.beginPath();if(x.roundRect)x.roundRect(bx,by,s,s,5);else x.rect(bx,by,s,s);if(cl.ck){x.fillStyle=pal.acc;x.fill();x.strokeStyle='#fff';x.lineWidth=2.4;x.beginPath();x.moveTo(bx+4.5,by+9.5);x.lineTo(bx+8,by+13);x.lineTo(bx+14,by+5.5);x.stroke()}else{x.strokeStyle=pal.line;x.lineWidth=1.5;x.stroke()}}
+      else{x.fillStyle=R.done?pal.dink:pal.ink;x.font='15px '+XF;var oy=y+(R.h-cl.lines.length*20)/2+10;var right=(ty==='num'||ty==='seq');x.textAlign=right?'right':'left';cl.lines.forEach(function(t,j){x.fillText(t,right?cx+k.w-8:cx+8,oy+j*20)});x.textAlign='left'}
+      cx+=k.w});
+    y+=R.h;x.strokeStyle=pal.line;x.lineWidth=1;x.beginPath();x.moveTo(M,y);x.lineTo(M+L.W,y);x.stroke()});
+  if(opt.sum&&L.sum){x.fillStyle=pal.soft;x.fillRect(M,y,L.W,L.SH);x.fillStyle=pal.ink;x.font='bold 15px '+XF;cx=M;L.cols.forEach(function(k,i){if(L.sum[i]){x.textAlign='right';x.fillText(L.sum[i],cx+k.w-8,y+L.SH/2)}else if(i===0){x.textAlign='left';x.fillText('Σ',cx+8,y+L.SH/2)}cx+=k.w});x.textAlign='left';y+=L.SH}
+  x.strokeStyle=pal.line;x.lineWidth=1;cx=M;L.cols.forEach(function(k,i){if(i){x.beginPath();x.moveTo(cx,top);x.lineTo(cx,y);x.stroke()}cx+=k.w});
+  x.beginPath();x.moveTo(M,top+L.HH);x.lineTo(M+L.W,top+L.HH);x.lineWidth=1.5;x.stroke();
+  x.lineWidth=1.5;x.beginPath();if(x.roundRect)x.roundRect(M,top,L.W,y-top,10);else x.rect(M,top,L.W,y-top);x.stroke();
+  return cv}
+function expName(n,ext){var d=new Date();return (nTitle(n)||'tablazat').replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,60)+' '+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.'+ext}
+function expShare(blob,name,type){var f;try{f=new File([blob],name,{type:type})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return}
+  var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('Letöltve: '+name)}
+function expPNG(n,all){var L=expLayout(n,all),pal=expPalette('png'),W=L.W+32,H=L.TH+L.HH+L.rows.reduce(function(a,r){return a+r.h},0)+L.SH+16,sc=Math.min(3,Math.sqrt(15e6/(W*H)));
+  var cv=expDraw(L,L.rows,pal,Math.max(1,sc),{title:1,sum:1});cv.toBlob(function(b){expShare(b,expName(n,'png'),'image/png')},'image/png')}
+function expPDF(n,all){var L=expLayout(n,all),pal=expPalette('pdf'),PW=595.28,PH=841.89,MG=24,cw=PW-2*MG,W=L.W+32,k=Math.min(1.1,cw/W),maxH=(PH-2*MG)/k;
+  var pages=[],cur=[],h=L.TH+L.HH+16;L.rows.forEach(function(R){if(h+R.h>maxH&&cur.length){pages.push(cur);cur=[];h=16+L.HH+16}cur.push(R);h+=R.h});pages.push(cur);
+  if(pages.length&&h+L.SH>maxH&&L.sum)pages.push([]);
+  var imgs=pages.map(function(rs,i){var cv=expDraw(L,rs,pal,Math.min(3,2.4/k),{title:i===0,sum:i===pages.length-1,page:pages.length>1?(i+1)+'/'+pages.length+' oldal':''});var u=cv.toDataURL('image/jpeg',.9),b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return {d:a,w:cv.width,h:cv.height,pw:cv.width/cv.height}});
+  var parts=[],off=0,xref=[];function add(s){var b=typeof s==='string'?new TextEncoder().encode(s):s;parts.push(b);off+=b.length}
+  // latin1 kompatibilis: csak ASCII-t írunk szövegként
+  add('%PDF-1.4\n%\xE2\xE3\n'.replace(/[^\x00-\x7F]/g,''));var N=2+imgs.length*3;
+  function obj(i,body){xref[i]=off;add(i+' 0 obj\n');if(typeof body==='function')body();else add(body);add('\nendobj\n')}
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Count '+imgs.length+' /Kids ['+imgs.map(function(_,i){return (3+i*3)+' 0 R'}).join(' ')+'] >>');
+  imgs.forEach(function(im,i){var p=3+i*3,ww=(im.w/im.h)>0?Math.min(cw,im.w/(im.h)*(PH-2*MG)):cw,iw=Math.min(cw,(L.W+32)*k),ih=iw/im.pw;
+    var cs='q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+MG+' '+(PH-MG-ih).toFixed(2)+' cm /Im0 Do Q';
+    obj(p,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p+2)+' 0 R >> >> /Contents '+(p+1)+' 0 R >>');
+    obj(p+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+    obj(p+2,function(){add('<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.d.length+' >>\nstream\n');add(im.d);add('\nendstream')})});
+  var xo=off,xs='xref\n0 '+(N+1)+'\n0000000000 65535 f \n';for(var i=1;i<=N;i++)xs+=String(xref[i]).padStart(10,'0')+' 00000 n \n';
+  add(xs+'trailer\n<< /Size '+(N+1)+' /Root 1 0 R >>\nstartxref\n'+xo+'\n%%EOF');
+  expShare(new Blob(parts,{type:'application/pdf'}),expName(n,'pdf'),'application/pdf')}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button,.tw');if(!t)return;var n=OPEN&&note(OPEN);if(!n||n.type!=='table')return;
+  if(t.classList.contains('tw')){if(FIT&&!e.target.closest('.fsbar')){FIT=false;render();fitCells();toast('Szerkeszthető nézet')}return}
+  if(t.hasAttribute('data-fs')){closeSheet();FS=true;render();fitCells();applyFit();return}
+  if(t.hasAttribute('data-fsx')){FS=false;render();fitCells();applyFit();return}
+  if(t.hasAttribute('data-fit')){if(!$('sheet').hidden)closeSheet();FIT=!FIT;render();fitCells();applyFit();if(FIT)toast('Szélességhez igazítva · koppints a táblázatra a szerkesztéshez');return}
+  if(t.hasAttribute('data-expm')){EXPALL=!n.hideDone;openExport();return}
+  if(t.hasAttribute('data-expall')){EXPALL=t.getAttribute('data-expall')==='1';openExport();return}
+  if(t.hasAttribute('data-exp')){var k=t.getAttribute('data-exp'),all=EXPALL==null?!n.hideDone:EXPALL;closeSheet();toast('Készül…');setTimeout(function(){try{k==='png'?expPNG(n,all):expPDF(n,all)}catch(er){toast('Hiba az exportnál: '+er.message)}},30);return}},true);
 
 </script>
 </body>
