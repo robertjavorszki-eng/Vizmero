@@ -412,7 +412,7 @@ textarea.tx{min-height:72px;resize:none}
   <div id="sub"></div>
  </div>
   <div id="main"><div class="msg">Betöltés…</div></div>
-  <p class="small">Felület v28 · 2026.12.16.</p>
+  <p class="small">Felület v29 · 2026.12.27.</p>
 </div>
 
 <div class="sheet" id="sheet" hidden><div class="pane" id="pane"></div></div>
@@ -479,13 +479,15 @@ var ART={"lila": ["<g class=\"a-flut\" style=\"transform-origin:22px 14px\"><ell
 var MQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 var NIGHTV={tel:1,gorog:1,karacsony:1,szilveszter:1,hoember:1,farsang:1,tavasz:1,husvet:1,kert:1,balaton:1,napraforgo:1,aug20:1,szuret:1,tura:1,marton:1};
 var MONTHLY=[["hoember", "Január", "Újév és hóember ⛄", "Hóember, hógolyócsata, újévi füzér"], ["farsang", "Február", "Farsang 🎭", "Álarc, farsangi fánk, konfetti, szerpentin"], ["tavasz", "Március", "Tavaszébredés 🌼", "Hóvirág, nárcisz, lepke, kokárda"], ["husvet", "Április", "Húsvét 🐰", "Ugráló nyuszi, hímes tojások, barka, kiscsibe"], ["kert", "Május", "Virágzó kert 🌸", "Cseresznyevirág, tulipánok, katica, méhecske"], ["balaton", "Június", "Balaton, strand 🏖️", "Napernyő, strandlabda, úszógumi, vitorlás"], ["napraforgo", "Július", "Napraforgómező 🌻", "Hajladozó napraforgók, méhek, nyári nap"], ["aug20", "Augusztus", "Augusztus 20. 🎆", "Piros-fehér-zöld tűzijáték, lobogó zászló, hullócsillag"], ["szuret", "Szeptember", "Szüret és iskolakezdés 🍇", "Szőlőfürtök, iskolatáska, ceruza, alma"], ["tura", "Október", "Őszi hegyi túra 🥾", "Színes erdő, hegyek, kilátó, túrázó, hulló levelek"], ["marton", "November", "Márton-nap 🏮", "Totyogó liba, világító lámpások, őszi eső"], ["karacsony", "December 1–26.", "Karácsony 🎅", "Feldíszített fa, ajándékok, hóember, Mikulás szánja"], ["szilveszter", "December 27. – január 1.", "Szilveszter 🎆", "Tűzijáték, pezsgő, konfetti, városi éjszaka"]];
+function viewDate(){try{if(typeof S!=='undefined'&&S&&S.cur){if(S.view==='het'||!S.view){var mon=add(S.cur,-wd(S.cur));if(S.today>=mon&&S.today<=add(mon,6))return pd(S.today);return pd(add(mon,3))}return pd(S.cur)}}catch(e){}return new Date()}
+function syncMonthTheme(){if((ls('nt_theme')||'')!=='havi')return;if(monthTheme(viewDate())!==document.documentElement.getAttribute('data-theme'))applyTheme()}
 function monthTheme(d){d=d||new Date();var m=d.getMonth()+1,day=d.getDate();if((m===12&&day>=27)||(m===1&&day===1))return 'szilveszter';return ['hoember','farsang','tavasz','husvet','kert','balaton','napraforgo','aug20','szuret','tura','marton','karacsony'][m-1]}
 function newYear(){var d=new Date();return d.getMonth()>=10?d.getFullYear()+1:d.getFullYear()}
 function mpv(t,md){var a=ART[t];return '<div class="mp" data-theme="'+t+'" data-mode="'+md+'" data-vivid="on"><i></i>'+(a?'<svg viewBox="0 0 '+a[1]+' '+a[2]+'">'+a[0].replace(/__Y__/g,newYear())+'</svg>':'')+'</div>'}
 
 function fitArtC(){var mo=document.querySelector('#art .mo:not(.car)'),tt=document.querySelector('.top .t'),bc=document.getElementById('bCmp'),tp=document.querySelector('.top');if(!mo||!tt||!bc||!tp)return;var T=tt.getBoundingClientRect(),B=bc.getBoundingClientRect(),P=tp.getBoundingClientRect();if(!P.width)return;var tw=0;var bb=tt.querySelector('b'),sp=tt.querySelector('span');[bb,sp].forEach(function(x){if(!x)return;var r=document.createRange();r.selectNodeContents(x);tw=Math.max(tw,r.getBoundingClientRect().right)});var L=Math.max(T.left,tw)+6,R=B.left-6,gap=R-L,nw=mo.offsetWidth||1;var sc=Math.max(.5,Math.min(document.documentElement.getAttribute('data-cmp')==='on'?.8:1,gap/nw));mo.style.left=((L+R)/2-P.left)+'px';mo.style.transform='translateX(-50%) scale('+sc.toFixed(3)+')'}
 window.addEventListener('resize',function(){setTimeout(fitArtC,60)});
-function applyTheme(){setTimeout(fitArtC,0);setTimeout(fitArtC,400);var de=document.documentElement,t=ls('nt_theme')||'lila',m=ls('nt_mode')||'auto';if(t==='havi')t=monthTheme();
+function applyTheme(){setTimeout(fitArtC,0);setTimeout(fitArtC,400);var de=document.documentElement,t=ls('nt_theme')||'lila',m=ls('nt_mode')||'auto';if(t==='havi')t=monthTheme(viewDate());
   if(t==='auto'){t='lila';m='auto'}else if(t==='ejj'){t='lila';m='dark'}else if(t==='lev'){t='lila'}
   if(!THEMES.some(function(x){return x[0]===t})&&!MONTHLY.some(function(x){return x[0]===t}))t='lila';
   var md=m==='auto'?(MQ&&MQ.matches?'dark':'light'):m;de.setAttribute('data-theme',t);de.setAttribute('data-mode',md);de.setAttribute('data-pat',ls('nt_pat')==='off'?'off':'on');
@@ -672,6 +674,7 @@ function render(){
   if(i>=0){var a=out.indexOf('>')+1;sub=out.slice(a,i);out=out.slice(0,a)+out.slice(i+12)}
   $('sub').innerHTML=sub;$('main').innerHTML=out;
   if(S.view==='sor'){var t=$('tbl'),r=$('r'+S.cur);if(t&&r)t.scrollTop=Math.max(0,r.offsetTop-44)}
+  syncMonthTheme();
 }
 
 function openDay(k,ov){
