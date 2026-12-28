@@ -489,10 +489,17 @@ table.pt{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap
 .seg.mini button{padding:5px 9px;font-size:12px;min-height:0}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mgrid>div{background:var(--soft);border-radius:14px;padding:9px 11px;display:flex;flex-direction:column}.mgrid b{font-size:18px;font-variant-numeric:tabular-nums}
 .itabs{margin:0;display:grid!important;grid-template-columns:repeat(3,1fr);gap:4px}.itabs button{font-size:12.5px;padding-left:4px;padding-right:4px;white-space:nowrap}
-.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}.sugg:empty{display:none}.sugg .chip.used{border-color:var(--acc)}
+.sugg{margin:-6px 0 8px;border:1.5px solid var(--acc);border-radius:14px;overflow:hidden;background:var(--card)}.sugg:empty{display:none}
+.sgh{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 3px 12px;font-size:12px;font-weight:800;color:var(--mut);border-bottom:1px solid var(--line)}
+.sgx{all:unset;width:34px;height:30px;display:grid;place-items:center;font-size:17px;cursor:pointer;color:var(--ink)}
+.sgb{max-height:230px;overflow-y:auto;overscroll-behavior:contain}
+.sgi{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}.sgi:last-child{border-bottom:0}.sgi:active{background:var(--soft)}
+.sgi .e{font-size:18px;width:26px;text-align:center}.sgi .t{flex:1;font-weight:700;font-size:15px}.sgi small{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .card.mo{border-color:var(--acc);gap:6px}
 .wrapseg{flex-wrap:wrap}
+.icg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:4px 0 8px}.icg button{all:unset;aspect-ratio:1;display:grid;place-items:center;font-size:22px;border-radius:10px;cursor:pointer;background:var(--soft)}.icg button[aria-pressed="true"]{background:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.catprev{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:30px;flex:none;margin-bottom:10px}
 .subs{display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}.subr{display:flex;gap:6px;align-items:center}.subr .tx{margin:0}.subr .tx:first-child{flex:1.4;min-width:0}.subr .tx.num{flex:1;min-width:0}.sdel{all:unset;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mut);background:var(--soft);cursor:pointer;flex:none}.kseg button{flex:1 1 30%}
 .mgrid.g3{grid-template-columns:1fr 1fr 1fr;margin-top:8px}.mgrid.g3 b{font-size:16px}
 .it .v.x{color:var(--acc)}.it.off .itb{opacity:.55}
@@ -527,8 +534,8 @@ table.pt{width:100%;border-collapse:collapse;font-size:12.5px;white-space:nowrap
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='1.6';
-var APP_CHG=[['1.6','Minden forintösszeg teljes értékkel, ezres tagolással jelenik meg (beíráskor is).'],['1.5','A mostani hónapban pipálod, mi van már kifizetve / megjött (a kezdőlapon és az egyenleg frissítésekor is) – a következő hónapokkal simán számol. 📜 Egyenleg-napló: minden frissítést elment, és mutatja, mennyit várt akkor a hónap végére, így látod, mennyire reális a terv (kikapcsolható).'],['1.4','Összegváltozás: ha egy fix tétel vagy előfizetés valamelyik hónaptól drágul vagy olcsóbb lesz, a tételnél „＋ Összegváltozás valamelyik hónaptól”, vagy a Terv fülön az adott hónapnál „Ettől a hónaptól kezdve mindig ennyi” – onnantól az új összeggel számol.'],['1.3','Új tétel mentése után a „＋ Még egy ilyen” gombbal ugyanazokkal a beállításokkal vehetsz fel újat, és az „Új …” gomb is az előző beállításait hozza. Pipálni nem kell: a fix kiadások és előfizetések maguktól levonódnak az adott hónapban.'],['1.2','Altételek: egy tételhez (pl. nyaralás) felvehetsz altételeket (szállás, repjegy, költőpénz…), a főtétel összege ezek összege lesz.'],['1.1','🤔 Opcionális kiadások („mi lenne, ha…”): be- és kikapcsolhatod, hogy beleszámoljon-e a tervbe. 🔀 Átvezetés: pl. havonta ennyit teszel a napiból a félretettbe – adott hónapban korrigálható. A havi részleteknél látod, hogyan alakul a széf, a félretett és a napi külön-külön.'],['1.0','Első változat: egyenlegek (széf, félretett, napi), bevételek, fix kiadások és előfizetések, egyedi tételek, havi előrejelzés, statisztika.']];
+var APP_V='1.8';
+var APP_CHG=[['1.8','Új tételnél a javaslatok listában jelennek meg a név alatt (a már felvett tételek összeggel), gépelésre szűkülnek, a ✕ bezárja.'],['1.7','Kategóriák szerkesztése: átnevezés, ikoncsere (bő ikonválaszték vagy bármilyen emoji), új kategória, törlés. A Tételek fülön a „🏷️ Kategóriák” gombbal, vagy tétel szerkesztésekor a „✎ Szerkesztés”-sel.'],['1.6','Minden forintösszeg teljes értékkel, ezres tagolással jelenik meg (beíráskor is).'],['1.5','A mostani hónapban pipálod, mi van már kifizetve / megjött (a kezdőlapon és az egyenleg frissítésekor is) – a következő hónapokkal simán számol. 📜 Egyenleg-napló: minden frissítést elment, és mutatja, mennyit várt akkor a hónap végére, így látod, mennyire reális a terv (kikapcsolható).'],['1.4','Összegváltozás: ha egy fix tétel vagy előfizetés valamelyik hónaptól drágul vagy olcsóbb lesz, a tételnél „＋ Összegváltozás valamelyik hónaptól”, vagy a Terv fülön az adott hónapnál „Ettől a hónaptól kezdve mindig ennyi” – onnantól az új összeggel számol.'],['1.3','Új tétel mentése után a „＋ Még egy ilyen” gombbal ugyanazokkal a beállításokkal vehetsz fel újat, és az „Új …” gomb is az előző beállításait hozza. Pipálni nem kell: a fix kiadások és előfizetések maguktól levonódnak az adott hónapban.'],['1.2','Altételek: egy tételhez (pl. nyaralás) felvehetsz altételeket (szállás, repjegy, költőpénz…), a főtétel összege ezek összege lesz.'],['1.1','🤔 Opcionális kiadások („mi lenne, ha…”): be- és kikapcsolhatod, hogy beleszámoljon-e a tervbe. 🔀 Átvezetés: pl. havonta ennyit teszel a napiból a félretettbe – adott hónapban korrigálható. A havi részleteknél látod, hogyan alakul a széf, a félretett és a napi külön-külön.'],['1.0','Első változat: egyenlegek (széf, félretett, napi), bevételek, fix kiadások és előfizetések, egyedi tételek, havi előrejelzés, statisztika.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -673,7 +680,7 @@ function vItems(){var t=S.set.itab,h='<div class="seg itabs">'+ITABS.map(functio
   var now=mk(new Date()),a=S.items.filter(f);
   if(t==='one'||t==='opt')a=a.filter(function(it){return mdiff(now,it.month)>=0}).sort(function(x,y){return x.month<y.month?-1:x.month>y.month?1:0});else a.sort(function(x,y){return (+x.day||32)-(+y.day||32)||String(x.name).localeCompare(y.name,'hu')});
   var sum=a.reduce(function(s,it){return s+(t==='one'||t==='opt'?(t==='opt'&&!it.on?0:+it.amt||0):monthlyAvg(it))},0);
-  h+='<button class="go" data-newit="'+t+'">＋ Új '+{fix:'fix kiadás',sub:'előfizetés',inc:'bevétel',one:'egyedi tétel',opt:'opcionális kiadás',xfer:'átvezetés'}[t]+'</button>';
+  h+='<div class="row" style="gap:8px"><button class="go" data-newit="'+t+'" style="flex:1;margin:0">＋ Új '+{fix:'fix kiadás',sub:'előfizetés',inc:'bevétel',one:'egyedi tétel',opt:'opcionális kiadás',xfer:'átvezetés'}[t]+'</button><button class="sec" data-catlist style="width:auto;margin:0;padding:0 14px">🏷️ Kategóriák</button></div>';
   h+='<div class="card"><div class="row"><b>'+{fix:'Fix havi kiadások',sub:'Előfizetések',inc:'Bevételek',one:'Tervezett egyedi tételek',opt:'Opcionális kiadások',xfer:'Átvezetések'}[t]+'</b><span class="mut">'+(t==='one'?'összesen ':t==='opt'?'bekapcsolva ':'havi átlag ')+fmtNum(Math.round(sum))+' Ft</span></div>';
   if(!a.length)h+='<p class="mut" style="margin:6px 0">'+{fix:'Pl. hiteltörlesztő, rezsi, bevásárlás, tankolás. A nem pontos összegeknél jelöld be, hogy „kb.”.',sub:'Pl. Netflix, Spotify, tévé, telefon, edzés. Éves díjnál állítsd be, hogy évente.',inc:'Pl. fizetés, családi pótlék. Ha nem mindig ugyanannyi, jelöld „kb.”-nak.',one:'Pl. KGFB áprilisban, nyaralás foglaló, születésnap. Csak abban a hónapban számol vele.',opt:'Amit még csak fontolgattok: nyaralás, új tévé, bútor… A kapcsolóval nézheted meg, mi lenne, ha kifizetnétek.',xfer:'Pl. havonta 50 000 Ft a napiból a félretettbe. A teljes vagyont nem változtatja, de látod, hogyan nő a félretett. Ha egy hónapban mégis más az összeg, a Terv fülön abban a hónapban átírhatod.'}[t]+'</p>';
   var cm='';a.forEach(function(it){if((t==='one'||t==='opt')&&it.month!==cm){cm=it.month;h+='<div class="lab">'+mlabel(cm)+'</div>'}h+=itRow(it,null,null,false)});
@@ -743,7 +750,7 @@ var UI=null;
 var XI='<button class="ib" data-close aria-label="Bezárás"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 var OKB='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" data-totop style="flex:1;margin:0">⬆️ Tetejére</button><button class="go" data-close style="flex:1;margin:0">👍 Rendben</button></div>';
 function ask(title,text,okLabel,cb,danger){UI={ask:cb};openSheet('<div class="ph"><b>'+esc(title)+'</b></div><p style="margin:0">'+text+'</p><button class="go" id="bAskOk"'+(danger?' style="background:#C0392B;color:#fff"':'')+'>'+esc(okLabel)+'</button><button class="sec" data-close>✖️ Mégse</button>')}
-function closeSheet(){$('sheet').hidden=true;UI=null;render()}
+function closeSheet(){$('sheet').hidden=true;UI=null;CE=null;CRET=null;render()}
 
 // ---------- egyenleg ----------
 function openBal(focus){var h='<div class="ph"><b>💰 Egyenlegek frissítése</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Írd be, mennyi van most. A három együtt adja a teljes vagyont.</span>';
@@ -766,6 +773,35 @@ function openLog(){var H=S.hist.slice().reverse(),h='<div class="ph"><b>📜 Egy
       (dx!=null?'<span class="mut">Ehhez képest az előző frissítéskor: '+fmtFt(p.exp)+' → <b class="'+(dx<0?'r':'g')+'">'+(dx>=0?'+':'')+fmtNum(dx)+' Ft</b> '+(Math.abs(dx)<Math.max(5000,Math.abs(p.exp)*0.01)?'✅ a tervnek megfelelően':dx<0?'⚠️ a tervezettnél többe került':'👍 jobb a tervezettnél')+'</span>':'')+
       '<button class="chip" data-logdel="'+e.t+'">🗑️</button></div>'});
   openSheet(h+OKB)}
+
+// ---------- kategóriák ----------
+var ICONS='🏠 🏡 🔑 💡 🔥 💧 📶 📱 🛒 🍞 🥩 🍕 ☕ 🍷 🚗 ⛽ 🅿️ 🔧 🚌 ✈️ 🏖️ 🏨 🧳 🎒 🧒 👶 🎓 📚 ✏️ ⚽ 🏀 🎾 🏊 💪 🧘 🩺 💊 🦷 👓 🐶 🐱 🐾 🌱 🪴 🧹 🧺 👕 👟 💇 💄 🎁 🎂 🎄 🎉 🎬 🎮 🎵 📺 💻 🖥️ 🛋️ 🛏️ 🧰 🛡️ 📄 🏦 💳 💰 💵 🪙 🐷 📈 📉 🧾 📦 ⭐ ❤️ 🏷️'.split(' ');
+var CE=null,CRET=null;
+function catUse(id){return S.items.filter(function(it){return it.cat===id}).length}
+function openCats(){CE=null;var h='<div class="ph"><b>🏷️ Kategóriák</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Koppints egy kategóriára a név vagy az ikon módosításához.</span>';
+  h+=S.cats.map(function(c){var n=catUse(c.id);return '<div class="it"><button class="itb" data-catedit="'+c.id+'"><span class="e">'+c.ic+'</span><span class="t"><b>'+esc(c.name)+'</b><small>'+(n?n+' tétel':'nincs tétel')+'</small></span><span class="v mut">✎</span></button></div>'}).join('');
+  h+='<button class="go" data-catnew>＋ Új kategória</button>'+(CRET?'<button class="sec" data-catback>← Vissza a tételhez</button>':OKB);openSheet(h)}
+function openCat(id){var c=id?S.cats.filter(function(x){return x.id===id})[0]:null;CE={id:id,ic:c?c.ic:'🏷️',name:c?c.name:''};renderCat()}
+function renderCat(){var h='<div class="ph"><b>'+(CE.id?'Kategória szerkesztése':'Új kategória')+'</b>'+XI+'</div>';
+  h+='<div class="row" style="gap:10px;align-items:flex-end"><div class="catprev">'+CE.ic+'</div><label class="lab" style="flex:1">Név<input class="tx" id="c_name" autocomplete="off" value="'+esc(CE.name)+'" placeholder="pl. Kutya"></label></div>';
+  h+='<div class="lab">Ikon</div><div class="icg">'+ICONS.map(function(x){return '<button data-cic="'+x+'" aria-pressed="'+(CE.ic===x)+'">'+x+'</button>'}).join('')+'</div>';
+  h+='<label class="lab">Vagy írj be bármilyen emojit<input class="tx" id="c_ic" autocomplete="off" maxlength="8" placeholder="pl. 🦜"></label>';
+  h+='<button class="go" data-catsave>💾 Mentés</button>';
+  if(CE.id&&CE.id!=='egyeb'){var n=catUse(CE.id);h+='<button class="sec" data-catdel style="color:#C0392B">🗑️ Törlés'+(n?' ('+n+' tétel az „Egyéb” kategóriába kerül)':'')+'</button>'}
+  h+='<button class="sec" data-catlist>← Kategóriák</button>';
+  openSheet(h);if(!CE.id)setTimeout(function(){var i=$('c_name');if(i)i.focus()},80)}
+function catClick(t,d){if((d.catlist!=null||d.catnew!=null)&&ED&&!$('sheet').hidden&&document.getElementById('i_name')){rdItem();CRET=ED}
+  if(d.catlist!=null){if(CE)CE.name=($('c_name')||{}).value||CE.name;openCats();return true}
+  if(d.catnew!=null){openCat(null);return true}
+  if(d.catedit){openCat(d.catedit);return true}
+  if(d.catback!=null){var b=CRET;CRET=null;CE=null;if(b){ED=b;renderItem()}else closeSheet();return true}
+  if(!CE)return false;
+  if(d.cic){CE.name=$('c_name').value;CE.ic=d.cic;renderCat();return true}
+  if(d.catsave!=null){var nm=$('c_name').value.trim(),ci=$('c_ic').value.trim();if(ci)CE.ic=ci;if(!nm){toast('Adj nevet a kategóriának');$('c_name').focus();return true}
+    var c;if(CE.id){c=S.cats.filter(function(x){return x.id===CE.id})[0];c.name=nm;c.ic=CE.ic}else{c={id:uid(),ic:CE.ic,name:nm};var ei=S.cats.findIndex(function(x){return x.id==='egyeb'});S.cats.splice(ei<0?S.cats.length:ei,0,c)}
+    save();toast('Kategória mentve');var wasNew=!CE.id;CE=null;if(CRET){var b2=CRET;CRET=null;ED=b2;if(wasNew)ED.it.cat=c.id;renderItem()}else openCats();return true}
+  if(d.catdel!=null){var id=CE.id;ask('Kategória törlése','Biztosan törlöd: „'+esc(CE.name)+'”?','🗑️ Törlés',function(){S.items.forEach(function(it){if(it.cat===id)it.cat='egyeb'});S.cats=S.cats.filter(function(x){return x.id!==id});if(CRET&&CRET.it.cat===id)CRET.it.cat='egyeb';CE=null;save();openCats()},true);return true}
+  return false}
 
 // ---------- tétel szerkesztés ----------
 var ED=null;
@@ -790,7 +826,7 @@ function renderItem(){var e=ED.it,h='<div class="ph"><b>'+(ED.isNew?'Új tétel'
     h+='<div class="lab">Milyen gyakran?<div class="seg wrapseg">'+FREQ.map(function(f){return '<button data-efq="'+f[0]+'" aria-pressed="'+(+e.freq===f[0])+'">'+f[1]+'</button>'}).join('')+'</div></div>';
     h+='<div class="row" style="gap:10px"><label class="lab" style="flex:1">Hányadikán? <small class="mut">(nem kötelező)</small><input class="tx num" id="i_day" inputmode="numeric" autocomplete="off" value="'+esc(e.day||'')+'" placeholder="pl. 10"></label><label class="lab" style="flex:1.3">'+(+e.freq>1?'Első alkalom':'Mikortól')+'<input class="tx" type="month" id="i_from" value="'+esc(e.from||'')+'"></label></div>';
     h+='<label class="lab">Meddig? <small class="mut">(üresen: nincs vége, pl. hitelnél az utolsó hónap)</small><input class="tx" type="month" id="i_to" value="'+esc(e.to||'')+'"></label>'}
-  if(e.kind!=='xfer')h+='<div class="lab">Kategória<div class="cats">'+S.cats.map(function(c){return '<button class="chip" data-ecat="'+c.id+'" aria-pressed="'+(e.cat===c.id)+'">'+c.ic+' '+esc(c.name)+'</button>'}).join('')+'<button class="chip" id="bCatNew">＋ Új</button></div></div>';
+  if(e.kind!=='xfer')h+='<div class="lab">Kategória<div class="cats">'+S.cats.map(function(c){return '<button class="chip" data-ecat="'+c.id+'" aria-pressed="'+(e.cat===c.id)+'">'+c.ic+' '+esc(c.name)+'</button>'}).join('')+'<button class="chip" data-catnew>＋ Új</button><button class="chip" data-catlist>✎ Szerkesztés</button></div></div>';
   h+='<button class="go" id="bItOk">💾 Mentés</button>';
   if(!ED.isNew)h+='<button class="sec" id="bItDup">📄 Másolat</button><button class="sec" id="bItDel" style="color:#C0392B">🗑️ Törlés</button>';
   var y=$('pane')&&!$('sheet').hidden?$('pane').scrollTop:0;openSheet(h);$('pane').scrollTop=y;sugg()}
@@ -801,8 +837,10 @@ function rdItem(){var e=ED.it,g=function(id){var x=$(id);return x?x.value:null};
   if(e.kind==='one'||e.kind==='opt'||(e.kind==='xfer'&&e.once)){e.month=g('i_month')||e.month}else{var dd=toNum(g('i_day'));e.day=dd&&dd>=1&&dd<=31?Math.round(dd):'';e.from=g('i_from')||e.from;e.to=g('i_to')||''}}
 function sugg(){var i=$('i_name'),b=$('sugg');if(!i||!b)return;var q=fold(i.value.trim()),seen={},a=[];
   S.items.forEach(function(it){var k=fold(it.name);if(it.name&&!seen[k]&&it.id!==ED.it.id){seen[k]=1;a.push({n:it.name,it:it})}});SUGG.forEach(function(n){var k=fold(n);if(!seen[k]){seen[k]=1;a.push({n:n})}});
-  a=a.filter(function(x){var k=fold(x.n);return q?(k.indexOf(q)>=0&&k!==q):!!x.it}).sort(function(x,y){return (y.it?1:0)-(x.it?1:0)||x.n.localeCompare(y.n,'hu')}).slice(0,8);
-  b.innerHTML=a.map(function(x,j){return '<button class="chip'+(x.it?' used':'')+'" data-sg="'+esc(x.n)+'"'+(x.it?' data-sgi="'+x.it.id+'"':'')+'>'+(x.it?cat(x.it.cat).ic+' ':'')+esc(x.n)+(x.it?' · '+fmtNum(x.it.amt):'')+'</button>'}).join('')}
+  a=a.filter(function(x){var k=fold(x.n);return q?(k.indexOf(q)>=0&&k!==q):true}).sort(function(x,y){return (y.it?1:0)-(x.it?1:0)||x.n.localeCompare(y.n,'hu')}).slice(0,12);
+  if(SGX||document.activeElement!==i||!a.length){b.innerHTML='';return}
+  b.innerHTML='<div class="sgh"><span>'+(a.some(function(x){return x.it})?'Korábbi tételek és javaslatok':'Javaslatok')+'</span><button class="sgx" data-sgx aria-label="Lista bezárása">✕</button></div><div class="sgb">'+a.map(function(x){var gc=x.it?cat(x.it.cat):cat(guessCat(x.n)||'egyeb');return '<button class="sgi" data-sg="'+esc(x.n)+'"'+(x.it?' data-sgi="'+x.it.id+'"':'')+'><span class="e">'+gc.ic+'</span><span class="t">'+esc(x.n)+(x.it?'<small>már felvett · '+fmtNum(baseAmt(x.it,now0()))+' Ft</small>':'')+'</span></button>'}).join('')+'</div>'}
+var SGX=false;
 function guessCat(n){var k=fold(n);var R=[[/netflix|spotify|youtube|icloud|disney|hbo|tev|elofiz|digi|telekom|yettel|vodafone|telefon|internet/,'elofiz'],[/tank|benzin|diesel|auto|szerviz|gumi|matrica|parkol/,'auto'],[/kgfb|casco|biztosit/,'biztos'],[/aram|gaz|viz|rezsi|kozos/,'rezsi'],[/hitel|lakber|alberlet|torleszt/,'lakas'],[/bevasar|etel|aldi|lidl|tesco|spar|penny/,'etel'],[/iskol|zsebpenz|ovi|edzes \(gyerek\)|tabor/,'gyerek'],[/fizet|potlek|ber|jutalom|bonusz/,'fizu'],[/ajandek|szuletes|karacsony/,'ajandek'],[/nyaral|mozi|etterem|utaz|szallas/,'szorak']];for(var i=0;i<R.length;i++)if(R[i][0].test(k))return R[i][1];return null}
 
 document.addEventListener('click',function(e){
@@ -820,6 +858,7 @@ document.addEventListener('click',function(e){
   if(d.hor){S.set.hor=+d.hor;save();render();return}
   if(d.bal){openBal(d.bal);return}
   if(t.id==='bBalOk'){balSave();return}
+  if(d.catlist!=null||d.catnew!=null||d.catedit||d.catback!=null||d.cic||d.catsave!=null||d.catdel!=null){if(catClick(t,d))return}
   if(d.month&&!d.newone&&!d.newopt&&!d.newxf){openMonth(d.month);return}
   if(d.newit){openItem(newItem(d.newit),true);return}
   if(d.newone){openItem(newItem('one',d.newone),true);return}
@@ -848,8 +887,8 @@ document.addEventListener('click',function(e){
     if(t.hasAttribute('data-cadd')){rdItem();E.chg=E.chg||[];var lastA=E.chg.length?E.chg[E.chg.length-1].amt:E.amt;E.chg.push({from:madd(now0(),1),amt:lastA});renderItem();setTimeout(function(){var q=document.querySelectorAll('[data-ca]');if(q.length){q[q.length-1].focus();q[q.length-1].select()}},60);return}
     if(d.cdel!=null){rdItem();E.chg.splice(+d.cdel,1);renderItem();return}
     if(d.sdel!=null){rdSubs();E.subs.splice(+d.sdel,1);E.amt=E.subs.length?subSum(E):E.amt;renderItem();return}
-    if(d.sg!=null){var src=d.sgi&&item(d.sgi);rdItem();E.name=d.sg;if(src){if(!E.amt)E.amt=src.amt;E.cat=src.cat;E.approx=src.approx;if(E.kind!=='one'){E.day=src.day;E.freq=src.freq}}else{var gc=guessCat(d.sg);if(gc)E.cat=gc;if(gc==='elofiz'&&E.kind==='fix')E.sub=true;if(gc==='fizu'&&E.kind!=='one')E.kind='inc'}renderItem();setTimeout(function(){var a=$('i_amt');if(a&&!E.amt)a.focus()},60);return}
-    if(t.id==='bCatNew'){rdItem();var nm=prompt('Új kategória neve (elé tehetsz emojit is, pl. „🐶 Kutya”):');if(nm&&nm.trim()){var mm=nm.trim().match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u),c={id:uid(),ic:mm?mm[1]:'🏷️',name:(mm?mm[2]:nm).trim()||nm.trim()};S.cats.splice(S.cats.length-1,0,c);E.cat=c.id;save()}renderItem();return}
+    if(t.hasAttribute('data-sgx')){SGX=true;$('sugg').innerHTML='';return}
+    if(d.sg!=null){SGX=false;var src=d.sgi&&item(d.sgi);rdItem();E.name=d.sg;if(src){if(!E.amt)E.amt=src.amt;E.cat=src.cat;E.approx=src.approx;if(E.kind!=='one'){E.day=src.day;E.freq=src.freq}}else{var gc=guessCat(d.sg);if(gc)E.cat=gc;if(gc==='elofiz'&&E.kind==='fix')E.sub=true;if(gc==='fizu'&&E.kind!=='one')E.kind='inc'}renderItem();setTimeout(function(){var a=$('i_amt');if(a&&!E.amt)a.focus()},60);return}
     if(t.id==='bItOk'){rdItem();if(!E.name){toast('Adj nevet a tételnek');$('i_name').focus();return}if(!E.amt){toast('Írd be az összeget');$('i_amt').focus();return}
       if(E.kind!=='fix')E.sub=false;if(E.chg){E.chg=E.chg.filter(function(c){return c.from});sortChg(E);if(!E.chg.length||E.kind==='one'||E.kind==='opt')delete E.chg}if(E.cat==='egyeb'){var gc2=guessCat(E.name);if(gc2&&!(gc2==='fizu'&&E.kind!=='inc'))E.cat=gc2}if(E.kind==='xfer'){E.approx=E.approx&&false}var ix=S.items.findIndex(function(x){return x.id===E.id});var wasNew=ix<0;if(ix>=0)S.items[ix]=E;else S.items.push(E);save();LAST={tab:tabOf(E),it:JSON.parse(JSON.stringify(E))};ED=null;closeSheet();
       if(wasNew)toast('Mentve','＋ Még egy ilyen',function(){openItem(newItem(LAST.tab,E.kind==='one'||E.kind==='opt'?E.month:null),true)});else toast('Mentve');return}
@@ -877,6 +916,9 @@ document.addEventListener('input',function(e){var t=e.target;
   if(t.id&&t.id.indexOf('b_')===0){var s=0;['szef','felr','napi'].forEach(function(k){s+=toNum($('b_'+k).value)||0});$('bsum').textContent=fmtFt(s);return}
   if(t.id==='i_name'){sugg();return}
   if(t.dataset&&t.dataset.sa!=null&&ED){rdSubs();var a=$('i_amt');if(a)a.value=fmtNum(subSum(ED.it))}});
+document.addEventListener('focusin',function(e){if(e.target.id==='i_name')sugg()});
+document.addEventListener('focusout',function(e){if(e.target.id==='i_name')setTimeout(function(){if(document.activeElement&&document.activeElement.id==='i_name')return;SGX=false;var b=$('sugg');if(b)b.innerHTML=''},200)});
+document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('#sugg'))e.preventDefault()},true);
 document.addEventListener('focusout',function(e){var t=e.target;if(t.classList&&t.classList.contains('num')&&t.value.trim()){var n=toNum(t.value);if(n!=null)t.value=fmtNum(Math.abs(n))}});
 document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.tagName==='INPUT'){e.preventDefault();t.blur()}});
 document.addEventListener('change',function(e){if(e.target.id==='fImport'&&e.target.files[0]){importData(e.target.files[0]);e.target.value=''}});
