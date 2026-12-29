@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='5.8';
-var APP_CHG=[['5.8','Fizetési ciklus: a hónap a számolásokban 9-én indul (ha az hétvége vagy ünnep, az előtte lévő munkanapon). Ami előtte esedékes, még az előző hónapba számít. A nézetek havi bontásban maradnak; a Beállításokban átállítható.']];
+var APP_V='5.8.1';
+var APP_CHG=[['5.8.1','Javítás: a fizetés, ami a hónap kezdete előtt érkezik (pl. az első fizu), már az új hónaphoz számít, nem a régi végére.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -586,7 +586,7 @@ function cycOf(dt){var c=mk(dt);if(cycD()<=1)return c;var day=new Date(dt.getFul
 function cycRange(m){var a=cycStart(m),b=new Date(cycStart(madd(m,1)).getTime()-864e5);var M=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];return M[a.getMonth()]+' '+a.getDate()+'. – '+M[b.getMonth()]+' '+b.getDate()+'.'}
 function dayDate(c,day){var a=c.split('-'),last=new Date(+a[0],+a[1],0).getDate();return new Date(+a[0],+a[1]-1,Math.min(+day,last))}
 // a ciklus-hónaphoz tartozó naptári hónap (napos tételnél)
-function calOf(it,m){if(!it.day||cycD()<=1)return m;return +it.day>=cycD()?m:madd(m,1)}
+function calOf(it,m){if(!it.day||cycD()<=1||it.kind==='inc')return m;return +it.day>=cycD()?m:madd(m,1)}
 function now0(){return cycOf(new Date())}
 function mk(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)}
 function madd(m,k){var a=m.split('-'),d=new Date(+a[0],+a[1]-1+k,1);return mk(d)}
@@ -600,8 +600,9 @@ var CATS0=[['lakas','🏠','Lakás, hitel'],['rezsi','💡','Rezsi'],['etel','�
 var SUGG=['Fizetés','Családi pótlék','Hiteltörlesztő','Albérlet / lakbér','Áram','Gáz','Víz','Internet','Telefon','Bevásárlás','Tankolás','Autópálya-matrica','KGFB (kötelező)','Casco','Lakásbiztosítás','Netflix','Spotify','YouTube Premium','iCloud','Disney+','HBO Max','Tévé előfizetés','Edzés','Iskolai befizetés','Zsebpénz','Edzés / sport (gyerek)','Szerviz','Gumicsere','Ajándék','Nyaralás','Orvos, gyógyszer'];
 function defaults(){return {mnote:{},recSet:{},bal:{szef:0,felr:0,napi:0,rev:0,kp:0,upd:0},hist:[],tx:[],labels:LBL0.map(function(x){return {name:x[1],ic:x[0]}}),items:[],ov:{},paid:{},cats:CATS0.map(function(c){return {id:c[0],ic:c[1],name:c[2]}}),set:{theme:'havi',mode:'auto',banner:'anim',compact:false,lastBackup:0,appV:'',hor:12,tol:10,log:true,cover:'felr-szef',gap:true,cyc:9,tab:'home',itab:'fix'}}}
 var S;try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
-function fixS(){var d=defaults();if(!S||typeof S!=='object'||!Array.isArray(S.items))S=d;['bal','hist','ov','paid','cats','set','tx','labels','recSet','mnote'].forEach(function(k){if(S[k]==null)S[k]=d[k]});var newCyc=S.set.cyc==null&&S.items.length;Object.keys(d.set).forEach(function(k){if(S.set[k]==null)S.set[k]=d.set[k]});if(newCyc){var D=+S.set.cyc,mv=function(o){if(!o)return;Object.keys(o).sort().forEach(function(m){var a=m.split('-'),pm=(+a[1]===1?(+a[0]-1)+'-12':a[0]+'-'+('0'+(+a[1]-1)).slice(-2));Object.keys(o[m]).forEach(function(k){var it=S.items.filter(function(x){return x.id===k.split('#')[0]})[0];if(it&&it.day&&+it.day<D&&it.kind!=='one'&&it.kind!=='opt'&&!(it.kind==='xfer'&&it.once)){o[pm]=o[pm]||{};if(o[pm][k]==null)o[pm][k]=o[m][k];delete o[m][k]}})})};mv(S.paid);mv(S.ov);mv(S.mnote)}Object.keys(d.bal).forEach(function(k){if(S.bal[k]==null)S.bal[k]=d.bal[k]})}
+function fixS(){var d=defaults();if(!S||typeof S!=='object'||!Array.isArray(S.items))S=d;['bal','hist','ov','paid','cats','set','tx','labels','recSet','mnote'].forEach(function(k){if(S[k]==null)S[k]=d[k]});var newCyc=S.set.cyc==null&&S.items.length;Object.keys(d.set).forEach(function(k){if(S.set[k]==null)S.set[k]=d.set[k]});if(newCyc){var D=+S.set.cyc,mv=function(o){if(!o)return;Object.keys(o).sort().forEach(function(m){var a=m.split('-'),pm=(+a[1]===1?(+a[0]-1)+'-12':a[0]+'-'+('0'+(+a[1]-1)).slice(-2));Object.keys(o[m]).forEach(function(k){var it=S.items.filter(function(x){return x.id===k.split('#')[0]})[0];if(it&&it.day&&+it.day<D&&it.kind!=='inc'&&it.kind!=='one'&&it.kind!=='opt'&&!(it.kind==='xfer'&&it.once)){o[pm]=o[pm]||{};if(o[pm][k]==null)o[pm][k]=o[m][k];delete o[m][k]}})})};mv(S.paid);mv(S.ov);mv(S.mnote)}Object.keys(d.bal).forEach(function(k){if(S.bal[k]==null)S.bal[k]=d.bal[k]})}
 fixS();
+if(!S.set.cycFix){S.set.cycFix=1;if(S.set.cyc>1){var D9=+S.set.cyc;[S.paid,S.ov,S.mnote].forEach(function(o){if(!o)return;Object.keys(o).sort().reverse().forEach(function(m){var nm=madd(m,1);Object.keys(o[m]).forEach(function(k){var it=S.items.filter(function(x){return x.id===k.split('#')[0]})[0];if(it&&it.kind==='inc'&&it.day&&+it.day<D9&&!(o[nm]&&o[nm][k]!=null)){o[nm]=o[nm]||{};o[nm][k]=o[m][k];delete o[m][k]}})})});save()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Nem sikerült menteni a telefonra!')}}
 var SVT=null;function saveSoon(){clearTimeout(SVT);SVT=setTimeout(save,400)}
 window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save()});
