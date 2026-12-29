@@ -1090,7 +1090,7 @@ function txClick(t,d){if(!TE&&!(d.txnew||d.tx))return false;
 
 // ---------- egyenleg ----------
 function openBal(focus){var EB=expectedNow(),h='<div class="ph"><b>💰 Egyenlegek frissítése</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Írd be, mennyi van most. Együtt adják a teljes vagyont. A mezőkben a könyvelések szerinti mostani összeg áll – csak azt írd át, ami nem stimmel.</span>';
-  [['napi','💳 Napi (számla, pénztárca)'],['rev','💠 Revolut'],['kp','💵 Egyéb készpénz (pénztárca, szekrény…)'],['hk','🏦 Hitelkártya – tartozás (mínuszban, pl. −86 000)'],['felr','🐷 Félretett'],['szef','🔐 Széf']].forEach(function(x){h+='<label class="lab">'+x[1]+'<input class="tx num" id="b_'+x[0]+'" inputmode="numeric" autocomplete="off" value="'+(EB[x[0]]?fmtNum(Math.round(EB[x[0]])):'')+'" placeholder="0"></label>'});
+  [['napi','💳 Napi (számla, pénztárca)'],['rev','💠 Revolut'],['kp','💵 Egyéb készpénz (pénztárca, szekrény…)'],['hk','🏦 Hitelkártya – tartozás (amennyivel tartozol)'],['felr','🐷 Félretett'],['szef','🔐 Széf']].forEach(function(x){h+='<label class="lab">'+x[1]+'<input class="tx num" id="b_'+x[0]+'" inputmode="numeric" autocomplete="off" value="'+(EB[x[0]]?fmtNum(Math.round(x[0]==='hk'?Math.abs(EB.hk):EB[x[0]])):'')+'" placeholder="0"></label>'});
   h+='<div class="row"><span class="mut">Összesen</span><b id="bsum">'+fmtFt(BKS.reduce(function(a,k){return a+EB[k]},0))+'</b></div>';
   if(S.bal.upd)h+='<div class="card mo" id="bprev"></div>';
   h+='<button class="go" id="bBalOk">💾 Mentés</button>';
@@ -1098,12 +1098,13 @@ function openBal(focus){var EB=expectedNow(),h='<div class="ph"><b>💰 Egyenleg
   if(its.length)h+='<div class="lab" style="margin-top:6px">'+mname(now).replace(/^./,function(c){return c.toUpperCase()})+': mi van már kifizetve / megjött?</div><span class="sm mut" style="font-weight:500">Pipáld ki, ami már benne van a most beírt összegekben – ezeket nem vonja le újra.</span>'+its.sort(function(a,b){return (+a.it.day||32)-(+b.it.day||32)}).map(function(x){return itRow(x.it,x.a,now,true)}).join('');
   h+='<button class="sec" data-close>✖️ Mégse</button>';
   UI={bal:1};openSheet(h);UI={bal:1};balPrev();setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='INPUT')return;var i=$('b_'+(focus||'szef'));if(i){i.focus();i.select()}},80)}
-function balGaps(){var E=expectedNow(),G={};BKS.forEach(function(k){var e=$('b_'+k);G[k]=(e?(toNum(e.value)||0):(+S.bal[k]||0))-E[k]});return {E:E,G:G}}
+function balIn(k){var e=$('b_'+k);if(!e)return null;var v=toNum(e.value)||0;return k==='hk'?-Math.abs(v):v}
+function balGaps(){var E=expectedNow(),G={};BKS.forEach(function(k){var bi=balIn(k);G[k]=(bi!=null?bi:(+S.bal[k]||0))-E[k]});return {E:E,G:G}}
 function balPrev(){var b=$('bprev');if(!b)return;var q=balGaps(),any=false,h='<b>Összevetés a könyvelésekkel</b><span class="sm mut" style="font-weight:500">A legutóbbi frissítés óta könyveltek alapján ennyinek kellene lennie:</span>';
   BKS.forEach(function(k){var g=Math.round(q.G[k]);if(Math.abs(g)>=1)any=true;h+='<div class="row"><span>'+BK[k]+'</span><span class="mut">várt '+fmtNum(Math.round(q.E[k]))+'</span><b class="'+(Math.abs(g)<1?'':g<0?'r':'g')+'">'+(Math.abs(g)<1?'✓ stimmel':(g>0?'+':'')+fmtNum(g))+'</b></div>'});
   if(any)h+='<div class="seg"><button data-gapset="1" aria-pressed="'+(S.set.gap!==false)+'">❓ Eltérést felvesz „könyveletlen”-ként</button><button data-gapset="0" aria-pressed="'+(S.set.gap===false)+'">🚫 Ne vegye fel</button></div><span class="sm mut" style="font-weight:500">A könyveletlen összeget később részletezheted (pl. „ebből 12 000 tankolás volt”).</span>';
   b.innerHTML=h}
-function balSave(){var q0=S.bal.upd?balGaps():null;var prev=bkObj(function(k){return +S.bal[k]||0});BKS.forEach(function(k){S.bal[k]=toNum($('b_'+k).value)||0});S.bal.upd=Date.now();var v=total(),F=forecast(2);
+function balSave(){var q0=S.bal.upd?balGaps():null;var prev=bkObj(function(k){return +S.bal[k]||0});BKS.forEach(function(k){S.bal[k]=balIn(k)||0});S.bal.upd=Date.now();var v=total(),F=forecast(2);
   var e={t:Date.now(),v:v,b:bkObj(function(k){return S.bal[k]}),m:now0(),exp:Math.round(F[0].end),exp2:F[1]?Math.round(F[1].end):null,paid:F[0].items.filter(function(x){return x.paid}).length,left:F[0].items.filter(function(x){return !x.paid&&!x.off}).length};
   if(q0&&S.set.gap!==false){var nG=0;BKS.forEach(function(k){var g=Math.round(q0.G[k]);if(Math.abs(g)>=1){S.tx.push({id:uid(),t:Date.now()-1000,amt:Math.abs(g),dir:g<0?'out':'in',src:k,item:null,label:'',note:'',unb:true});nG++}});if(nG)setTimeout(function(){toast(nG+' könyveletlen eltérés felvéve – a havi részleteknél részletezheted')},1600)}
   var last=S.hist[S.hist.length-1];if(last&&(Date.now()-last.t)<10*60e3&&last.m===e.m)S.hist[S.hist.length-1]=e;else S.hist.push(e);if(S.hist.length>400)S.hist.splice(0,S.hist.length-400);save();closeSheet();toast('Egyenlegek frissítve – mentve a naplóba')}
@@ -1307,7 +1308,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('input',function(e){var t=e.target;
   if(t.classList&&t.classList.contains('num')){var raw=t.value,dg=raw.replace(/[^0-9]/g,''),f=dg?fmtNum(+dg):'';if(f!==raw){var atEnd=t.selectionStart===raw.length;t.value=f;if(atEnd)try{t.setSelectionRange(f.length,f.length)}catch(x){}}}
-  if(t.id&&t.id.indexOf('b_')===0){var s=0;BKS.forEach(function(k){s+=toNum($('b_'+k).value)||0});$('bsum').textContent=fmtFt(s);balPrev();return}
+  if(t.id&&t.id.indexOf('b_')===0){var s=0;BKS.forEach(function(k){s+=balIn(k)||0});$('bsum').textContent=fmtFt(s);balPrev();return}
   if(t.id==='i_name'){sugg();return}
   if(t.id==='t_label'){TLT=true;tlSug();return}
   if(t.dataset&&t.dataset.sa!=null&&ED){rdSubs();var a=$('i_amt');if(a)a.value=fmtNum(subSum(ED.it))}});
