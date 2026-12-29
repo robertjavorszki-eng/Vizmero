@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='7.4.3';
-var APP_CHG=[['7.4.3','Kereső: mindig a képernyő tetejétől a billentyűzetig ér, kevés találatnál is; amíg nyitva van, a háttérben lévő app nem görgethető. Fizetést a ⏳ dátumra koppintva a várható nap előtt is jóváírhatsz.']];
+var APP_V='7.5';
+var APP_CHG=[['7.5','Fix kiadásnál (a „💸 Több hónap egyszerre” résznél) „📝 Elmaradás felvétele”: ha el vagy maradva és később fizeted, felveszi egyedi tételként erre a hónapra (pl. 2 hónap hátralék), és pipálod, amikor kifizetted. A hónapját, összegét utána is átírhatod.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1282,10 +1282,10 @@ function rdSubs(){var e=ED.it;if(!e.subs||!e.subs.length)return;document.querySe
 function subSum(e){return (e.subs||[]).reduce(function(a,x){return a+(+x.amt||0)},0)}
 function rdChg(){var e=ED.it;if(!e.chg||!e.chg.length)return;document.querySelectorAll('[data-cf]').forEach(function(x){var i=+x.dataset.cf;if(e.chg[i])e.chg[i].from=x.value||e.chg[i].from});document.querySelectorAll('[data-ca]').forEach(function(x){var i=+x.dataset.ca;if(e.chg[i])e.chg[i].amt=Math.abs(toNum(x.value)||0)})}
 function multiCard(e){if(e.kind==='one'||e.kind==='opt'||e.kind==='xfer'||sign(e)>0)return '';var subs=e.subs||[];
-  var h='<div class="card mo"><b>💸 Több hónap egyszerre</b><span class="sm mut" style="font-weight:500">Ha elmaradt hónapokat pótoltál most, vagy előre fizettél több hónapra.</span>';
+  var h='<div class="card mo"><b>💸 Több hónap egyszerre</b><span class="sm mut" style="font-weight:500">Ha el vagy maradva (és később fizeted), ha elmaradt hónapokat pótoltál most, vagy ha előre fizettél több hónapra.</span>';
   if(subs.length)h+='<label class="lab">Mire?<select class="tx" id="i_mt"><option value="">Az egész tétel ('+fmtNum(amtIn(e,ED.im))+')</option>'+subs.map(function(x){return '<option value="'+x.id+'">↳ '+esc(x.name||'altétel')+' ('+fmtNum(+x.amt||0)+')</option>'}).join('')+'</select></label>';
   h+='<div class="row" style="gap:8px;align-items:flex-end"><label class="lab" style="flex:1">Hány hónapot?<input class="tx num" id="i_mn" inputmode="numeric" value="2"></label></div>';
-  h+='<button class="sec" id="bArrear">⏪ Elmaradt hónapokat fizettem be most</button><button class="sec" id="bPreN">⏩ Előre fizettem a következő hónapokra</button></div>';return h}
+  h+='<button class="sec" id="bArrPlan">📝 Elmaradás felvétele – később fizetem, majd pipálom</button><button class="sec" id="bArrear">⏪ Elmaradt hónapokat fizettem be most</button><button class="sec" id="bPreN">⏩ Előre fizettem a következő hónapokra</button></div>';return h}
 function rdItem(){var e=ED.it,g=function(id){var x=$(id);return x?x.value:null};rdChg();e.name=(g('i_name')||'').trim();rdSubs();if(e.subs&&e.subs.length){e.subs=e.subs.filter(function(x,i){return x.name||x.amt||document.activeElement===document.querySelector('[data-sn="'+i+'"]')});e.amt=subSum(e)}else e.amt=Math.abs(toNum(g('i_amt'))||0);
   if(e.kind==='one'||e.kind==='opt'||(e.kind==='xfer'&&e.once)){e.month=g('i_month')||e.month}else{var dd=toNum(g('i_day'));e.day=dd&&dd>=1&&dd<=31?Math.round(dd):'';e.from=g('i_from')||e.from;e.to=g('i_to')||''}}
 function sugg(){var i=$('i_name'),b=$('sugg');if(!i||!b)return;var q=fold(i.value.trim()),seen={},a=[];
@@ -1396,6 +1396,7 @@ document.addEventListener('click',function(e){
     if(t.id==='bItDup'){rdItem();var cp=JSON.parse(JSON.stringify(E));cp.id=uid();cp.cre=Date.now();cp.name=E.name+' (másolat)';ED={it:cp,isNew:true};renderItem();return}
     if(t.id==='bItDel'){var del=item(E.id);ask('Törlés','Biztosan törlöd: „'+esc(E.name)+'”?','🗑️ Törlés',function(){var ix=S.items.indexOf(del),bk=JSON.parse(JSON.stringify(del));if(ix>=0)S.items.splice(ix,1);save();ED=null;render();toast('Törölve','Visszavonás',function(){S.items.push(bk);save();render()})},true);return}
     if(t.id==='bOvOk'){var v=toNum($('i_ov').value);S.ov[ED.im]=S.ov[ED.im]||{};if(v==null)delete S.ov[ED.im][E.id];else S.ov[ED.im][E.id]=Math.abs(v);save();var mm2=ED.im;ED=null;openMonth(mm2);toast('Mentve erre a hónapra');return}
+    if(t.id==='bArrPlan'){var rA=item(E.id),nA=Math.max(1,Math.min(24,Math.round(toNum($('i_mn').value)||0))),sidA=$('i_mt')?$('i_mt').value:'',sxA=sidA?(rA.subs||[]).filter(function(z){return z.id===sidA})[0]:null,uA=sxA?(+sxA.amt||0):amtIn(rA,ED.im||now0()),nmA=rA.name+(sxA?' · '+(sxA.name||''):'')+' – elmaradás ('+nA+' hó)',mA=now0(),tdA=new Date();var ni={id:uid(),cre:Date.now(),kind:'one',dir:'out',name:nmA,amt:uA*nA,approx:false,cat:rA.cat,day:'',month:mA,acc:rA.acc,hid:!!rA.hid,arrOf:rA.id,freq:1};if(!rA.acc)delete ni.acc;S.items.push(ni);save();ED=null;UI={month:mA};openMonth(mA);setTimeout(function(){var el=document.querySelector('#pane [data-item="'+ni.id+'"]');if(el){var pp=el.parentNode;while(pp&&pp!==document.body){if(pp.tagName==='DETAILS')pp.open=true;pp=pp.parentNode}var rw=el.closest('.it')||el;rw.scrollIntoView({block:'center'});rw.classList.add('flash')}},150);toast('📝 Elmaradás felvéve: '+fmtNum(uA*nA)+' Ft – pipáld, ha kifizetted');return}
     if(t.id==='bArrear'||t.id==='bPreN'){var real2=item(E.id),n=Math.max(1,Math.min(24,Math.round(toNum($('i_mn').value)||0))),sid=$('i_mt')?$('i_mt').value:'',sx2=sid?(real2.subs||[]).filter(function(z){return z.id===sid})[0]:null,unit=sx2?(+sx2.amt||0):amtIn(real2,ED.im),nm=real2.name+(sx2?' · '+(sx2.name||''):'');
       if(t.id==='bArrear'){S.tx.push({id:uid(),t:Date.now(),amt:unit*n,dir:'out',src:real2.acc||'napi',item:null,label:nm+' (hátralék, '+n+' hó)',note:'',hid:!!real2.hid});save();var mmA=ED.im;ED=null;openMonth(mmA);toast('⏪ '+n+' hónap hátralék könyvelve: '+fmtNum(unit*n)+' Ft');return}
       var mm5=madd(ED.im,1),cnt=0,guard=0;while(cnt<n&&guard<60){if(occurs(real2,mm5)){S.paid[mm5]=S.paid[mm5]||{};S.paid[mm5][sx2?real2.id+'#'+sx2.id:real2.id]=Date.now();cnt++}mm5=madd(mm5,1);guard++}save();var mmB=ED.im;ED=null;openMonth(mmB);toast('⏩ '+cnt+' következő hónap előre kifizetve');return}
