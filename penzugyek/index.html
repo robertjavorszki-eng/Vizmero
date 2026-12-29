@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='6.6';
-var APP_CHG=[['6.6','Vagyon-grafikon teljes képernyőn (⛶): fektesd el a telefont a nagyobb nézetért. Koppints egy napra, és kiírja, mi történik aznap; húzd oldalra egy időszak kijelöléséhez, és rázoomol. 1/3/6 hó gyorsgombok.']];
+var APP_V='6.7';
+var APP_CHG=[['6.7','Napi vagyon-grafikon: a nap nélküli rendszeres kiadásokat (pl. bevásárlás, tankolás) a következő hónapokban oda teszi, ahová az elmúlt 3 hónapban a könyveléseid és pipálásaid estek. Ha még nincs ilyen előzmény, egyenletesen osztja el.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -675,7 +675,7 @@ function forecast(H,noOpt){H=H||S.set.hor||12;var now=now0(),E0=expectedNow(),B=
       if(it.kind==='inc')r.inc+=a;else if(it.kind==='fix')r.fix+=a;else if(it.kind==='one'&&it.dir==='in')r.oneIn+=a;else{r.one+=a;if(it.kind==='opt')r.opt+=a}
       B[it.acc||'napi']+=sign(it)*a;if(it.approx&&!ov)r.tol+=a*T});
     if(k===0){r.unpl=S.tx.filter(function(x){return !x.item&&txMonth(x)===m})}
-    else Object.keys(RA).forEach(function(key){if(key.indexOf('l:')!==0)return;var q=RA[key];if(!q.avg)return;var rs=S.recSet[key];if(rs&&((rs.to&&mdiff(m,rs.to)<0)||(rs.skip&&rs.skip.indexOf(+m.slice(5))>=0)))return;var a=Math.abs(q.avg),sg=q.avg>0?1:-1;r.items.push({virt:1,name:(q.x.label||'Egyéb')+' (átlag)',a:a,sg:sg,n:q.n,partial:q.partial,src:q.x.src||'napi'});if(sg>0)r.inc+=a;else r.fix+=a;B[q.x.src||'napi']+=sg*a;r.tol+=a*T});
+    else Object.keys(RA).forEach(function(key){if(key.indexOf('l:')!==0)return;var q=RA[key];if(!q.avg)return;var rs=S.recSet[key];if(rs&&((rs.to&&mdiff(m,rs.to)<0)||(rs.skip&&rs.skip.indexOf(+m.slice(5))>=0)))return;var a=Math.abs(q.avg),sg=q.avg>0?1:-1;r.items.push({virt:1,key:key,name:(q.x.label||'Egyéb')+' (átlag)',a:a,sg:sg,n:q.n,partial:q.partial,src:q.x.src||'napi'});if(sg>0)r.inc+=a;else r.fix+=a;B[q.x.src||'napi']+=sg*a;r.tol+=a*T});
     r.cov={};var ord=S.set.cover==='none'?[]:S.set.cover==='felr'?['felr']:['felr','szef'];['napi','rev','kp'].forEach(function(w){ord.forEach(function(k){if(B[w]>=0)return;var tk=Math.min(-B[w],Math.max(0,B[k]));if(tk>0){B[k]-=tk;B[w]+=tk;r.cov[k]=(r.cov[k]||0)+tk}})});
     r.net=r.inc+r.oneIn-r.fix-r.one;r.B={szef:B.szef,felr:B.felr,napi:B.napi,rev:B.rev,kp:B.kp};r.end=B.szef+B.felr+B.napi+B.rev+B.kp;tol+=r.tol;r.lo=r.end-tol;r.hi=r.end+tol;r.ctol=tol;out.push(r)}
   return out}
@@ -833,12 +833,17 @@ var SKN={konyv:'🧾 Könyvelt költések',ism:'🔁 Ismétlődő költések át
 function skOrd(){var o=(S.set.statOrd||[]).filter(function(k){return SKN[k]});SKD.forEach(function(k){if(o.indexOf(k)<0){var di=SKD.indexOf(k),pos=o.length;for(var q=di-1;q>=0;q--){var at=o.indexOf(SKD[q]);if(at>=0){pos=at+1;break}}o.splice(pos,0,k)}});return o}
 function statOrder(h){var d=document.createElement('div');d.innerHTML=h;var G=[],head=[],cur=null;[].slice.call(d.children).forEach(function(el){var k=el.getAttribute('data-sk');if(k){cur={k:k,els:[el]};G.push(cur)}else if(cur)cur.els.push(el);else head.push(el)});var o=skOrd();G.sort(function(a,b){return o.indexOf(a.k)-o.indexOf(b.k)});return head.map(function(e){return e.outerHTML}).join('')+G.map(function(g){return g.els.map(function(e){return e.outerHTML}).join('')}).join('')}
 function openStOrd(){var o=skOrd(),h='<div class="ph"><b>⇅ Statisztikák sorrendje</b>'+XI+'</div><span class="sm mut" style="font-weight:500">A nyilakkal mozgathatod. Ami épp nem jelenik meg (pl. nincs hozzá adat), az is itt van a helyén.</span><div class="sord">'+o.map(function(k,i){return '<div class="sor"><span>'+SKN[k]+'</span><button class="chip" data-sordm="'+k+'|-1"'+(i?'':' disabled')+'>▲</button><button class="chip" data-sordm="'+k+'|1"'+(i<o.length-1?'':' disabled')+'>▼</button></div>'}).join('')+'</div><button class="sec" data-sordreset>↺ Alap sorrend</button>'+OKB;var y=$('pane')&&!$('sheet').hidden?$('pane').scrollTop:0;openSheet(h);$('pane').scrollTop=y}
-function dayPath(F){var td=new Date(),t0=new Date(td.getFullYear(),td.getMonth(),td.getDate()),end=cycStart(madd(F[F.length-1].m,1)),N=Math.max(1,Math.round((end-t0)/864e5)),dl=new Array(N).fill(0),en=[],sp=new Array(N).fill(0),mi=new Array(N),ix=function(d){var i=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t0)/864e5);return Math.max(0,Math.min(N-1,i))};
+// a múltbeli fizetések/könyvelések napjaiból: hol szokott esni a hónapon belül (0..1 arány, súllyal)
+function payProfile(key,itId){var now=now0(),L=[],add=function(t,w){var d=new Date(t),m=cycOf(d);if(mdiff(m,now)<=0||mdiff(m,now)>3)return;var a=cycStart(m),b=cycStart(madd(m,1)),len=(b-a)/864e5,day=new Date(d.getFullYear(),d.getMonth(),d.getDate());L.push({f:Math.max(0,Math.min(.999,((day-a)/864e5)/len)),w:Math.max(1,w)})};
+  S.tx.forEach(function(x){if(x.unb||x.dir==='in')return;if(key&&recKey(x)===key)add(x.t,+x.amt||0);else if(itId&&x.item===itId)add(x.t,+x.amt||0)});
+  if(itId){var it=item(itId);Object.keys(S.paid).forEach(function(m){var v=S.paid[m][itId];if(+v>1e12)add(+v,it?+it.amt||1:1)})}
+  return L.length?L:null}
+function dayPath(F){var PRC={},prof=function(k,id){var c=k||('i:'+id);if(!(c in PRC))PRC[c]=payProfile(k,id);return PRC[c]};var td=new Date(),t0=new Date(td.getFullYear(),td.getMonth(),td.getDate()),end=cycStart(madd(F[F.length-1].m,1)),N=Math.max(1,Math.round((end-t0)/864e5)),dl=new Array(N).fill(0),en=[],sp=new Array(N).fill(0),mi=new Array(N),ix=function(d){var i=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-t0)/864e5);return Math.max(0,Math.min(N-1,i))};
   var v0=BKS.reduce(function(x,q){return x+(F[0].S[q]||0)},0);
-  F.forEach(function(r,k){var a=k===0?t0:cycStart(r.m),b=cycStart(madd(r.m,1)),ia=ix(a),ib=Math.max(ia+1,Math.min(N,ix(b)+(b>=end?1:0))),spread=0;for(var q=ia;q<ib;q++)mi[q]=r.m;
-    r.items.forEach(function(x){if(x.virt){spread+=x.sg*x.a;return}var it=x.it;if(x.off||!x.rem||it.kind==='xfer')return;var amt=sign(it)*x.rem,dd=null;
+  F.forEach(function(r,k){var a=k===0?t0:cycStart(r.m),b=cycStart(madd(r.m,1)),ia=ix(a),ib=Math.max(ia+1,Math.min(N,ix(b)+(b>=end?1:0))),spread=0;for(var q=ia;q<ib;q++)mi[q]=r.m;var put=function(amt,pr){if(k===0||!pr){spread+=amt;return}var tw=pr.reduce(function(x,y){return x+y.w},0);pr.forEach(function(y){var q3=Math.min(ib-1,ia+Math.floor(y.f*(ib-ia)));dl[q3]+=amt*y.w/tw;sp[q3]+=amt*y.w/tw})};
+    r.items.forEach(function(x){if(x.virt){put(x.sg*x.a,prof(x.key,null));return}var it=x.it;if(x.off||!x.rem||it.kind==='xfer')return;var amt=sign(it)*x.rem,dd=null;
       if(it.day){if(it.kind==='one'||it.kind==='opt')dd=dayDate(r.m,it.day);else if(it.kind==='inc')dd=workBack(dayDate(r.m,it.day));else dd=dayDate(calOf(it,r.m)||r.m,it.day)}
-      if(!dd){spread+=amt;return}var q0=ix(dd);dl[q0]+=amt;(en[q0]=en[q0]||[]).push({n:it.name||'–',a:amt,ic:it.kind==='xfer'?'🔀':cat(it.cat).ic,hid:isHid(it)})});
+      if(!dd){put(amt,prof(null,it.id));return}var q0=ix(dd);dl[q0]+=amt;(en[q0]=en[q0]||[]).push({n:it.name||'–',a:amt,ic:it.kind==='xfer'?'🔀':cat(it.cat).ic,hid:isHid(it)})});
     for(var q2=ia;q2<ib;q2++){dl[q2]+=spread/(ib-ia);sp[q2]+=spread/(ib-ia)}});
   var P=[],v=v0;for(var i=0;i<N;i++){v+=dl[i];P.push({d:new Date(t0.getTime()+i*864e5+43200000),v:v,m:mi[i],ev:(en[i]||[]).filter(function(e){return !e.hid}),hev:(en[i]||[]).filter(function(e){return e.hid}).reduce(function(a,e){return a+e.a},0),sp:sp[i]})}return P}
 var YCH=null;
