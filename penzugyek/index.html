@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='6.9';
-var APP_CHG=[['6.9','🏦 Új kassza: Hitelkártya. A kártyás vásárlást sima költésként, a vásárlás dátumával könyveld „Hitelkártya” forrással – a tartozás mínuszban látszik, a teljes vagyonból levonva. A visszafizetés ⇄ Átvezetés a Hitelkártyára, bármekkora összeggel; ha régen fizettél vissza, a kezdőlap szól. Költésnél új „➜ Utalás valakinek”: megadod, kinek – az app megjegyzi a neveket, és a Statisztikában látod, kinek mennyit utaltál.']];
+var APP_V='6.9.1';
+var APP_CHG=[['6.9.1','Javítások: a hitelkártya-tartozást pozitív számmal írhatod be; az egyenleg-frissítéskor a hitelkártya beállítása nem lesz könyveletlen költés, csak átvezetéssel rendeződik. A hónap nézetben az ismétlődő átlagok összege a csoport fejlécén is látszik.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
