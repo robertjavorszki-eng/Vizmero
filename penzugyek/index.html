@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='7.3';
-var APP_CHG=[['7.3','🔍 Kereső a kezdőlapon: keress név, címke, megjegyzés, címzett vagy összeg (pl. 15000, >20000) szerint minden könyvelésben és tervezett tételben. Szűrők: típus, kassza, időszak, összeghatár; rendezés dátum vagy összeg szerint, a találatok összegével és havi bontással. A találatra koppintva odavisz. Gyorskeresések és legutóbbi keresések (megerősítéssel törölhetők).']];
+var APP_V='7.4';
+var APP_CHG=[['7.4','⏰ Ha egy lezárt hónap kiadását nem pipáltad ki, az új hónap elején rákérdez, és a kezdőlapon is jelzi. Lezárt hónap tételének pipálásakor megadod, melyik nap fizetted (alapból az esedékesség napja), vagy kihagyhatod, ha nem kellett fizetni.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -710,6 +710,7 @@ function bars(F,n){var arr=F.slice(0,n),mx=Math.max.apply(null,arr.map(function(
   return '<div class="bars">'+arr.map(function(r){var h=Math.max(4,Math.round(Math.abs(r.end)/mx*100));return '<button class="bar'+(r.end<0?' neg':'')+(r.net<0?' down':'')+'" data-month="'+r.m+'"><i>'+(arr.length>7?'':fmtK(r.end))+'</i><span class="bw"><span class="bf" style="height:'+h+'%"></span></span><em>'+mname(r.m,1)+'</em></button>'}).join('')+'</div>'}
 function vHome(){var F=forecast(),E0=expectedNow(),tot=BKS.reduce(function(a,k){return a+E0[k]},0),h='';var IW=incWaiting();if(IW.length)h+='<div class="card incq">'+IW.map(function(x){return '<button class="incb" data-incopen="'+x.it.id+'@'+x.m+'">💰 Megjött a(z) <b>'+esc(x.it.name)+'</b>? <span class="mut">'+HN[x.d.getMonth()]+' '+x.d.getDate()+'. · '+fmtNum(amtIn(x.it,x.m))+'</span> <span class="g">✅ Pipálás ›</span></button>'}).join('')+'</div>';
   if(!S.bal.upd&&!S.items.length)h+='<div class="card hero"><b style="font-size:18px">👋 Kezdjük!</b><span class="sm" style="font-weight:500">1. Koppints a kasszák kártyáira (Napi, Revolut, Készpénz, Félretett, Széf), és írd be, mennyi van most. 2. A <b>Tételek</b> fülön vedd fel a fizetést, a fix kiadásokat és az előfizetéseket. 3. A <b>Terv</b> fülön látod, mennyi marad hónapról hónapra.</span></div>';
+  var LT=lateItems();if(LT.length)h+='<div class="card nag"><span>⏰ <b>'+LT.length+' tétel</b> nincs kipipálva a lezárt '+(LT.some(function(x){return x.m!==LT[0].m})?'hónapokból':mlabel(LT[0].m)+' hónapból')+' – kifizetted már?</span><button class="chip" data-latelist>✅ Átnézem</button></div>';
   var HKD=hkDue();if(HKD)h+='<div class="card nag"><span>🏦 Hitelkártya-tartozás: <b class="r">'+fmtFt(Math.round(-E0.hk))+'</b>'+(HKD.last?' · utoljára '+ago(HKD.last)+' fizettél vissza':'')+'</span><button class="chip" data-hkpay>💸 Rendezem</button></div>';
   if(backupDue())h+='<div class="card nag"><span>💾 '+(S.set.lastBackup?'Régen mentettél ('+ago(S.set.lastBackup)+').':'Még nem mentetted az adataidat.')+' Ha a telefon törli a böngésző adatait, csak a mentésből tudod visszahozni őket.</span><button class="chip" id="bExportQ">💾 Mentés most</button></div>';
   h+='<div class="qadd3"><button class="sec fx-out" data-txnew="out">🧾 Költés</button><button class="sec fx-in" data-txnew="in">💰 Bevétel</button><button class="sec fx-xf" data-qxopen>🔀 Átvezetés</button></div><button class="srbar" data-sropen>🔍 Keresés tételek, címkék, összegek között…</button>';
@@ -736,7 +737,7 @@ function incDue(it,m){var a=m.split('-');if(!it.day)return cycStart(m);return wo
 function dayStr(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
 function incWaiting(){var now=now0(),td=new Date(),t0=new Date(td.getFullYear(),td.getMonth(),td.getDate()),L=[];[-1,0,1].forEach(function(k){var m=madd(now,k);S.items.forEach(function(it){if(it.kind!=='inc'||!occurs(it,m)||isPaid(it,m)||isHid(it))return;var dd=incDue(it,m);if(dd<=t0&&t0-dd<=12*864e5)L.push({it:it,m:m,d:dd})})});return L}
 function incFuture(it,m){var td=new Date(),t0=new Date(td.getFullYear(),td.getMonth(),td.getDate());return incDue(it,m)>t0}
-var INCQ=null,INCQ_RET=null;function incAuto(){if(LOCKED||!$('sheet').hidden)return;var ds=dayStr(new Date());S.set.incAsk=S.set.incAsk||{};var L=incWaiting().filter(function(x){return S.set.incAsk[x.it.id+'@'+x.m]!==ds});if(L.length)openIncAsk(L[0].it,L[0].m,true)}
+var INCQ=null,INCQ_RET=null;function incAuto(){if(LOCKED||!$('sheet').hidden)return;var nm=now0();S.set.lateAsk=S.set.lateAsk||{};if(!S.set.lateAsk[nm]&&lateItems().length){S.set.lateAsk[nm]=1;save();openLateList();return}var ds=dayStr(new Date());S.set.incAsk=S.set.incAsk||{};var L=incWaiting().filter(function(x){return S.set.incAsk[x.it.id+'@'+x.m]!==ds});if(L.length)openIncAsk(L[0].it,L[0].m,true)}
 function openIncAsk(it,m,auto){INCQ={id:it.id,m:m,auto:!!auto};var a=amtIn(it,m),dd=incDue(it,m),k=it.acc||'napi';var h='<div class="ph"><b>💰 Megjött: '+esc(it.name)+'?</b>'+XI+'</div><span class="sm" style="font-weight:500">'+HN[dd.getMonth()]+' '+dd.getDate()+'. volt esedékes · '+mlabel(m)+' hónapja · '+BK[k]+'</span><label class="lab">Mennyi jött meg? (Ft)<input class="tx num" id="ia_amt" inputmode="numeric" autocomplete="off" value="'+fmtNum(a)+'"></label><button class="go" data-incyes>✅ Megjött – hozzáadom</button><button class="sec" data-incno>⏳ Még nem jött meg</button>';openSheet(h)}
 function itRow(it,a,m,canPay){if(isHid(it))return '';var c=it.kind==='xfer'?{ic:'🔀'}:cat(it.cat),sub=[];
   if(it.kind==='xfer')sub.push(BK[it.src||'napi'].slice(3)+' → '+BK[it.dst||'felr'].slice(3)+(it.once?' · '+mlabel(it.month):''));
@@ -913,6 +914,12 @@ function srClick(t,d){
   if(t.hasAttribute('data-srrcall')){ask('Keresések törlése','Törlöd az összes legutóbbi keresést?','🗑️ Mind törlése',function(){S.set.srh=[];save();openSearch(true)},true);return true}
   return false}
 
+// ---------- elmaradt pipák ----------
+function lateItems(){var now=now0(),L=[];[-2,-1].forEach(function(k){var m=madd(now,k);S.items.forEach(function(it){if(it.kind==='inc'||it.kind==='opt'||isHid(it)||!occurs(it,m)||isPaid(it,m))return;if(it.cre&&new Date(it.cre)>cycStart(madd(m,1)))return;if(sign(it)>=0&&it.kind!=='xfer')return;var rem=Math.max(0,amtIn(it,m)-spent(it.id,m)-subsPaidAmt(it,m));if(!rem)return;L.push({it:it,m:m,a:rem,d:payDue(it,m)})})});return L}
+function payDue(it,m){if(it.kind==='one'||it.kind==='opt'||(it.kind==='xfer'&&it.once))return dayDate(m,it.day||1);if(it.day)return dayDate(calOf(it,m)||m,it.day);return cycStart(m)}
+function openLateList(){var L=lateItems(),h='<div class="ph"><b>⏰ Nem pipált tételek a lezárt hónapokból</b>'+XI+'</div><span class="sm" style="font-weight:500">Ezeket nem pipáltad ki. Ha kifizetted, add meg, mikor; ha nem kellett, hagyd ki.</span>'+(L.length?L.map(function(x){var c=x.it.kind==='xfer'?{ic:'🔀'}:cat(x.it.cat);return '<button class="srr" data-latepay="'+x.it.id+'@'+x.m+'"><span class="e">'+c.ic+'</span><span class="t"><b>'+esc(x.it.name)+'</b><small>'+mlabel(x.m)+' · esedékes '+HN[x.d.getMonth()]+' '+x.d.getDate()+'.</small></span><span class="v r">−'+fmtNum(Math.round(x.a))+'</span><span class="mut">›</span></button>'}).join(''):'<p class="mut">Minden rendben, nincs elmaradt pipa. 👍</p>')+OKB;openSheet(h)}
+var PD=null;function openPayDate(it,m,mo){PD={id:it.id,m:m,mo:mo};var d=payDue(it,m),ds=dayStr(d),h='<div class="ph"><b>✓ '+esc(it.name)+'</b>'+XI+'</div><span class="sm" style="font-weight:500">Ez a tétel '+mlabel(m)+' hónapjához tartozik, ami már lezárult. Mikor fizetted ki? Alapból az esedékesség napja ('+HN[d.getMonth()]+' '+d.getDate()+'.).</span><label class="lab">Fizetés napja<input class="tx" type="date" id="pd_date" value="'+ds+'" max="'+dayStr(new Date())+'"></label>'+(it.acc?'':'')+'<span class="sm mut" style="font-weight:500">Ha ez a nap a legutóbbi egyenleg-frissítésed előtti, a kasszából nem vonja le újra (már benne van az egyenlegben).</span><button class="go" data-pdok>✅ Kifizettem ekkor</button><button class="sec" data-pdskip>🚫 Nem kellett kifizetni (kihagyom)</button>';openSheet(h)}
+function pdRedraw(mo){if(mo){UI={month:mo,keep:1};openMonth(mo)}else render()}
 var ACP=null;function openAccPick(it){var h='<div class="ph"><b>✓ '+esc(it.name)+' – kifizetve</b>'+XI+'</div><span class="sm" style="font-weight:500">Miből fizetted? Ebből a kasszából vonja le.</span><div class="seg wrapseg">'+BKS.map(function(k){return '<button data-accpick="'+k+'">'+BK[k]+'</button>'}).join('')+'</div>';openSheet(h)}
 var QX=null;function openQxf(){QX=QX||{f:'napi',t:'rev'};var E=expectedNow(),h='<div class="ph"><b>⇄ Átvezetés</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Pénz átrakása egyik kasszából a másikba (pl. Napiról Revolutra). Az összes vagyon nem változik.</span>';
   var sg=function(w,cur){return '<div class="seg wrapseg">'+BKS.map(function(k){return '<button data-qx'+w+'="'+k+'" aria-pressed="'+(cur===k)+'"'+(w==='t'&&k===QX.f?' disabled':'')+'>'+BK[k]+' <small class="mut">'+fmtK(Math.round(E[k]))+'</small></button>'}).join('')+'</div>'};
@@ -1304,6 +1311,10 @@ document.addEventListener('click',function(e){
   if(d.ych){S.set.ych=d.ych;save();render();return}
   if(t.hasAttribute('data-stord')){openStOrd();return}
   if(srClick(t,d))return;
+  if(t.hasAttribute('data-pdok')&&PD){var it5=item(PD.id),v5=$('pd_date').value,pm5=PD.m,mo5=PD.mo;if(!v5){toast('Add meg a napot');return}var p5=v5.split('-'),ts=new Date(+p5[0],+p5[1]-1,+p5[2],12).getTime();if(new Date(+p5[0],+p5[1]-1,+p5[2]).toDateString()===new Date().toDateString())ts=Date.now();S.paid[pm5]=S.paid[pm5]||{};S.paid[pm5][PD.id]=ts;PD=null;save();closeSheet();pdRedraw(mo5);toast('✓ Kipipálva: '+(it5?it5.name:'')+' ('+HN[+p5[1]-1]+' '+(+p5[2])+'.)');return}
+  if(t.hasAttribute('data-pdskip')&&PD){var pm6=PD.m,id6=PD.id,mo6=PD.mo;S.paid[pm6]=S.paid[pm6]||{};S.paid[pm6][id6]='x';PD=null;save();closeSheet();pdRedraw(mo6);toast('Kihagyva – ebben a hónapban nem számol vele');return}
+  if(d.latepay){var lp=d.latepay.split('@');openPayDate(item(lp[0]),lp[1],null);return}
+  if(t.hasAttribute('data-latelist')){openLateList();return}
   if(d.accpick&&ACP){var ia=item(ACP.id),am=ACP.m,amo=ACP.mo;ACP=null;if(ia){ia.acc=d.accpick;delete ia.needAcc;if(ia.kind==='opt')ia.on=true;S.paid[am]=S.paid[am]||{};S.paid[am][ia.id]=Date.now();save();closeSheet();if(amo){UI={month:amo,keep:1};openMonth(amo)}else render();toast('✓ Kipipálva: '+ia.name+' · '+BK[d.accpick])}return}
   if(t.hasAttribute('data-qxopen')){QX=null;openQxf();return}
   if(t.hasAttribute('data-hkpay')){var Eh=expectedNow();QX={f:'napi',t:'hk',a:Math.round(-Eh.hk),n:'Hitelkártya visszafizetés'};openQxf();return}
@@ -1348,6 +1359,7 @@ document.addEventListener('click',function(e){
     var redraw=function(op){if(mo){UI={month:mo,keep:1,openPaid:op};openMonth(mo)}else render()};
     if(isPaid(it,m)){var dt=t.closest('details'),op=!!(dt&&dt.open);ask('Pipa levétele','Leveszed a pipát erről: „'+esc(it.name)+'”? Akkor újra hátralévőként számol vele ebben a hónapban.','Levétel',function(){S.paid[m][pid]=false;save();redraw(op);toast('Visszaállítva: még hátravan')});return}
     if((it.kind==='opt'||it.needAcc)&&!it.acc){ACP={id:pid,m:m,mo:mo};openAccPick(it);return}
+    if(mdiff(m,now0())>0&&it.kind!=='inc'){openPayDate(it,m,mo);return}
     if(it.kind==='opt')it.on=true;S.paid[m][pid]=Date.now();save();redraw(false);toast('✓ Kipipálva: '+it.name,'Visszavonás',function(){S.paid[m][pid]=false;save();if(mo&&!$('sheet').hidden)redraw(false);else render()});return}
   if(d.item){var it2=item(d.item);if(it2)openItem(it2,false,d.im);return}
   if(d.sugamt){var it3=item(d.sugamt);if(it3){it3.amt=+d.v;save();render();toast('Átírva: '+fmtNum(it3.amt)+' Ft')}return}
