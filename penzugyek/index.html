@@ -553,8 +553,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='5.0';
-var APP_CHG=[['5.0','Több hónap egyszerre: egy fix tételre vagy altételre a havi részleteknél koppintva befizetheted az elmaradt hónapokat (most levonja), vagy előre kifizethetsz több következő hónapot.']];
+var APP_V='5.1';
+var APP_CHG=[['5.1','Opcionális kiadásnál érthetőbb gombok és magyarázat.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1021,7 +1021,7 @@ function renderItem(){var e=ED.it,h='<div class="ph"><b>'+(ED.isNew?'Új tétel'
   if(e.kind==='fix')h+='<div class="seg"><button data-esub="0" aria-pressed="'+(!e.sub)+'">🔁 Fix kiadás</button><button data-esub="1" aria-pressed="'+(!!e.sub)+'">📺 Előfizetés</button></div>';
   if(e.kind==='xfer'){h+='<div class="lab">Honnan<div class="seg">'+BKS.map(function(k){return '<button data-esrc="'+k+'" aria-pressed="'+((e.src||'napi')===k)+'">'+BK[k]+'</button>'}).join('')+'</div></div><div class="lab">Hová<div class="seg">'+['felr','szef','rev','kp','napi'].map(function(k){return '<button data-edst="'+k+'" aria-pressed="'+((e.dst||'felr')===k)+'">'+BK[k]+'</button>'}).join('')+'</div></div><div class="seg"><button data-eonce="0" aria-pressed="'+(!e.once)+'">🔁 Rendszeres</button><button data-eonce="1" aria-pressed="'+(!!e.once)+'">1️⃣ Egyszeri</button></div>'}
   if(e.kind!=='xfer')h+='<div class="lab">'+(sign(e)>0?'Hová érkezik?':'Miből fizeted?')+'<div class="seg acc">'+BKS.map(function(k){return '<button data-eacc="'+k+'" aria-pressed="'+((e.acc||'napi')===k)+'">'+BK[k]+'</button>'}).join('')+'</div></div>';
-  if(e.kind==='opt')h+='<div class="seg"><button data-eon="0" aria-pressed="'+(!e.on)+'">💭 Csak ötlet (nincs beleszámolva)</button><button data-eon="1" aria-pressed="'+(!!e.on)+'">✓ Beleszámolja</button></div>';
+  if(e.kind==='opt')h+='<div class="seg"><button data-eon="0" aria-pressed="'+(!e.on)+'">💭 Még csak ötlet – ne számolja</button><button data-eon="1" aria-pressed="'+(!!e.on)+'">✓ Számoljon vele a tervben</button></div><span class="sm" style="font-weight:500">Így megnézheted, mi lenne, ha megvennéd: a Terv fülön a „🤔 Mi lenne, ha…” kártyán a kapcsolóval ki-be kapcsolhatod, és látod, mennyi maradna nélküle és vele.</span>';
   if(e.kind==='one')h+='<div class="seg"><button data-edir="out" aria-pressed="'+(e.dir!=='in')+'">➖ Kiadás</button><button data-edir="in" aria-pressed="'+(e.dir==='in')+'">➕ Bevétel</button></div>';
   h+='<label class="lab">Megnevezés<input class="tx" id="i_name" autocomplete="off" value="'+esc(e.name)+'" placeholder="pl. '+(e.kind==='inc'?'Fizetés':e.sub?'Netflix':e.kind==='one'?'KGFB (kötelező)':'Tankolás')+'"></label><div id="sugg" class="sugg"></div>';
   var subs=e.subs||[];
