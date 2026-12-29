@@ -837,7 +837,7 @@ function dayPath(F){var td=new Date(),t0=new Date(td.getFullYear(),td.getMonth()
   var v0=BKS.reduce(function(x,q){return x+(F[0].S[q]||0)},0);
   F.forEach(function(r,k){var a=k===0?t0:cycStart(r.m),b=cycStart(madd(r.m,1)),ia=ix(a),ib=Math.max(ia+1,Math.min(N,ix(b)+(b>=end?1:0))),spread=0;for(var q=ia;q<ib;q++)mi[q]=r.m;
     r.items.forEach(function(x){if(x.virt){spread+=x.sg*x.a;return}var it=x.it;if(x.off||!x.rem||it.kind==='xfer')return;var amt=sign(it)*x.rem,dd=null;
-      if(it.day&&r.est.indexOf(it.id)<0){if(it.kind==='one'||it.kind==='opt')dd=dayDate(r.m,it.day);else if(it.kind==='inc')dd=workBack(dayDate(r.m,it.day));else dd=dayDate(calOf(it,r.m)||r.m,it.day)}
+      if(it.day){if(it.kind==='one'||it.kind==='opt')dd=dayDate(r.m,it.day);else if(it.kind==='inc')dd=workBack(dayDate(r.m,it.day));else dd=dayDate(calOf(it,r.m)||r.m,it.day)}
       if(!dd){spread+=amt;return}var q0=ix(dd);dl[q0]+=amt;(en[q0]=en[q0]||[]).push({n:it.name||'–',a:amt,ic:it.kind==='xfer'?'🔀':cat(it.cat).ic,hid:isHid(it)})});
     for(var q2=ia;q2<ib;q2++){dl[q2]+=spread/(ib-ia);sp[q2]+=spread/(ib-ia)}});
   var P=[],v=v0;for(var i=0;i<N;i++){v+=dl[i];P.push({d:new Date(t0.getTime()+i*864e5+43200000),v:v,m:mi[i],ev:(en[i]||[]).filter(function(e){return !e.hid}),hev:(en[i]||[]).filter(function(e){return e.hid}).reduce(function(a,e){return a+e.a},0),sp:sp[i]})}return P}
