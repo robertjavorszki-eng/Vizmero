@@ -552,8 +552,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='4.5';
-var APP_CHG=[['4.5','Frissítéskor az ablak már csak az aktuális verzió újdonságát mutatja.']];
+var APP_V='4.6';
+var APP_CHG=[['4.6','Tételek → 🔁 Ismétlődő: a nevük is átírható. A címke és a korábbi könyvelések is átíródnak, így a következő könyvelésnél már az új név jön fel.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -749,12 +749,16 @@ function vRec(){var h='<div class="seg itabs">'+ITABS.map(function(x){return '<b
 var RG=null;
 function openRecG(k){var g=recGroups().filter(function(x){return x.k===k})[0];if(!g)return;if(g.it){openItem(g.it,false);return}var cf=S.recSet[k]||{to:'',skip:[]};RG={k:k,to:cf.to||'',skip:(cf.skip||[]).slice()};renderRecG(g)}
 function renderRecG(g){g=g||recGroups().filter(function(x){return x.k===RG.k})[0];var h='<div class="ph"><b>'+lblIc(g.x.label)+' '+esc(g.x.label||'Egyéb')+'</b>'+XI+'</div><span class="mut">'+(g.avg!=null?(g.partial?'Eddig ebben a hónapban: ':'Havi átlag: ')+fmtFt(g.avg):'')+' · '+g.n+' könyvelés</span>';
+  h+='<label class="lab">Név <small class="mut">(a címke is átíródik, a korábbi könyveléseknél is)</small><input class="tx" id="g_name" autocomplete="off" value="'+esc(RG.name!=null?RG.name:(g.x.label||''))+'"></label>';
   h+='<label class="lab">Meddig ismétlődik? <small class="mut">(üresen: nincs vége, folyamatosan számol vele)</small><input class="tx" type="month" id="g_to" value="'+esc(RG.to)+'"></label>';
   h+='<div class="lab">Mely hónapokban NEM?<div class="mchips">'+MN.map(function(n,i){return '<button class="chip" data-gskip="'+(i+1)+'" aria-pressed="'+(RG.skip.indexOf(i+1)>=0)+'">'+n.slice(0,3)+'</button>'}).join('')+'</div></div>';
   h+='<button class="go" data-gsave>💾 Mentés</button><button class="sec" data-gstop>⏹️ Leállítás ettől a hónaptól</button><button class="sec" data-gunrec>1️⃣ Mégsem ismétlődő (kiveszi a tervből)</button>'+OKB;openSheet(h)}
 function rgClick(t,d){if(d.recg){openRecG(d.recg);return true}if(!RG)return false;
-  if(d.gskip){RG.to=$('g_to').value||'';var v=+d.gskip,i=RG.skip.indexOf(v);if(i>=0)RG.skip.splice(i,1);else RG.skip.push(v);renderRecG();return true}
-  if(t.hasAttribute('data-gsave')){RG.to=$('g_to').value||'';S.recSet[RG.k]={to:RG.to,skip:RG.skip};save();RG=null;closeSheet();toast('Mentve – a terv ehhez igazodik');return true}
+  if(d.gskip){RG.name=$('g_name').value;RG.to=$('g_to').value||'';var v=+d.gskip,i=RG.skip.indexOf(v);if(i>=0)RG.skip.splice(i,1);else RG.skip.push(v);renderRecG();return true}
+  if(t.hasAttribute('data-gsave')){RG.to=$('g_to').value||'';var nn=($('g_name').value||'').trim(),key=RG.k;
+    if(nn&&key.indexOf('l:')===0&&fold(nn)!==key.slice(2)){var oldL=null;S.tx.forEach(function(x){if(!x.item&&recKey(x)===key){oldL=oldL||x.label;x.label=nn}});var lb=S.labels.filter(function(l){return oldL&&l.name===oldL})[0],ex=S.labels.some(function(l){return fold(l.name)===fold(nn)});if(lb&&!ex)lb.name=nn;else if(!ex)S.labels.push({name:nn,ic:lb?lb.ic:'🏷️'});delete S.recSet[key];key='l:'+fold(nn)}
+    else if(nn&&key.indexOf('l:')===0){S.tx.forEach(function(x){if(!x.item&&recKey(x)===key)x.label=nn})}
+    S.recSet[key]={to:RG.to,skip:RG.skip};save();RG=null;closeSheet();toast('Mentve – a terv ehhez igazodik');return true}
   if(t.hasAttribute('data-gstop')){S.recSet[RG.k]={to:madd(now0(),-1),skip:RG.skip};save();RG=null;closeSheet();toast('Leállítva: a következő hónapoktól nem számol vele');return true}
   if(t.hasAttribute('data-gunrec')){var k=RG.k;ask('Mégsem ismétlődő','Az összes ilyen könyvelést egyszerinek jelöli, így a terv nem számol vele a jövőben. A könyvelések megmaradnak.','1️⃣ Igen',function(){S.tx.forEach(function(x){if(x.rec&&recKey(x)===k)x.rec=false});delete S.recSet[k];RG=null;save();render()},true);return true}
   return false}
