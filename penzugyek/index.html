@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='7.2.1';
-var APP_CHG=[['7.2.1','Kezdőlap: a Költés, Bevétel és Átvezetés gombok egyforma szélesek, ikonnal és felirattal. Opcionális tételeknél a „Honnan fizetnéd?” alapból üres – csak „📌 Már biztos”-nál vagy pipáláskor kell megadni. Elmúlt időpontú, nem pipált opcionális/egyedi tétel „⚠️ elmúlt időpont” jelzést kap.']];
+var APP_V='7.2.2';
+var APP_CHG=[['7.2.2','Javítás: a Statisztika fül újra működik. (Benne: egyforma, színes Költés/Bevétel/Átvezetés gombok, színes ikonok, opcionálisoknál ráérő forrás, elmúlt időpont jelzés.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -950,7 +950,6 @@ function txStatCards(){var now=now0(),m=STM||now,P=lblStats(m),Q=lblStats(madd(m
   var ms3=[madd(now,-1),madd(now,-2),madd(now,-3)].filter(function(mm){return S.tx.some(function(x){return txMonth(x)===mm})});
   if(ms3.length){var A={};ms3.forEach(function(mm){lblStats(mm).L.forEach(function(l){A[l.k]=A[l.k]||{k:l.k,ic:l.ic,v:0};A[l.k].v+=l.v})});var AL=Object.keys(A).map(function(k){return A[k]}).sort(function(a,b){return b.v-a.v});
     h+='<div data-sk="lbl" class="card"><b>📊 Havi átlag címkénként</b><span class="mut">Az utolsó '+ms3.length+' lezárt hónap könyvelései alapján</span>'+AL.map(function(l){return '<div class="row lst"><span>'+l.ic+' '+esc(l.k)+'</span><b>'+fmtNum(Math.round(l.v/ms3.length))+' Ft/hó</b></div>'}).join('')+'</div>'}
-  if(t==='opt'&&a.length)h+='<div class="card"><b>🤔 Mi lenne, ha…</b>'+whatIf6(a,a.filter(function(it){return it.on}))+'</div>';
   return h}
 function openMonthly(){var cur=curTheme(),hv=S.set.theme==='havi',now=monthTheme();
   var h='<div class="ph"><b>🗓️ Havi témák</b>'+XI+'</div><button class="sec" data-tback>‹ Vissza a beállításokhoz</button>';
