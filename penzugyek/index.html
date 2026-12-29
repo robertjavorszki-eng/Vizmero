@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='6.9.1';
-var APP_CHG=[['6.9.1','Javítások: a hitelkártya-tartozást pozitív számmal írhatod be; az egyenleg-frissítéskor a hitelkártya beállítása nem lesz könyveletlen költés, csak átvezetéssel rendeződik. A hónap nézetben az ismétlődő átlagok összege a csoport fejlécén is látszik.']];
+var APP_V='6.9.2';
+var APP_CHG=[['6.9.2','Egy kassza kártyájára koppintva az „Egyenleg pontos beállítása” már csak azt az egy kasszát hozza fel szerkesztésre. Az összes kasszát a „💰 Összes kassza frissítése” gombbal frissítheted egyszerre. (Tartalmazza a v6.9.1 hitelkártya-javításait is.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -692,7 +692,7 @@ function render(){document.body.classList.toggle('cmpmode',!!S.set.compact);$('b
 function backupDue(){return S.items.length&&(Date.now()-(S.set.lastBackup||0))>14*864e5}
 function balCard(k,ic,nm){var E=expectedNow(),v=Math.round(E[k]),b0=Math.round(+S.bal[k]||0);return '<button class="bcard" data-balc="'+k+'"><span class="bic">'+ic+'</span><span class="bnm">'+nm+'</span><b class="'+(v<0?'r':'')+'">'+fmtNum(v)+'</b>'+(v!==b0&&S.bal.upd?'<small class="bset">beállítva: '+fmtNum(b0)+'</small>':'')+'</button>'}
 function openBalAct(k){var E=expectedNow(),h='<div class="ph"><b>'+BK[k]+'</b>'+XI+'</div><div class="big">'+fmtFt(E[k])+'</div>'+(Math.round(E[k])!==Math.round(+S.bal[k]||0)&&S.bal.upd?'<span class="mut">Utoljára beállítva: '+fmtFt(+S.bal[k]||0)+' · azóta a könyvelések szerint változott</span>':'');
-  h+='<button class="go" data-baladd="'+k+'">➕ Hozzáadás (pl. találtam, kaptam)</button><button class="sec" data-balsub="'+k+'">➖ Kivét / elköltöttem</button><button class="sec" data-bal="'+k+'">✏️ Egyenleg pontos beállítása</button>'+OKB;openSheet(h)}
+  h+='<button class="go" data-baladd="'+k+'">➕ Hozzáadás (pl. találtam, kaptam)</button><button class="sec" data-balsub="'+k+'">➖ Kivét / elköltöttem</button><button class="sec" data-bal="'+k+'" data-one="1">✏️ Egyenleg pontos beállítása</button>'+OKB;openSheet(h)}
 function bars(F,n){var arr=F.slice(0,n),mx=Math.max.apply(null,arr.map(function(r){return Math.abs(r.end)}).concat([1]));
   return '<div class="bars">'+arr.map(function(r){var h=Math.max(4,Math.round(Math.abs(r.end)/mx*100));return '<button class="bar'+(r.end<0?' neg':'')+(r.net<0?' down':'')+'" data-month="'+r.m+'"><i>'+(arr.length>7?'':fmtK(r.end))+'</i><span class="bw"><span class="bf" style="height:'+h+'%"></span></span><em>'+mname(r.m,1)+'</em></button>'}).join('')+'</div>'}
 function vHome(){var F=forecast(),E0=expectedNow(),tot=BKS.reduce(function(a,k){return a+E0[k]},0),h='';var IW=incWaiting();if(IW.length)h+='<div class="card incq">'+IW.map(function(x){return '<button class="incb" data-incopen="'+x.it.id+'@'+x.m+'">💰 Megjött a(z) <b>'+esc(x.it.name)+'</b>? <span class="mut">'+HN[x.d.getMonth()]+' '+x.d.getDate()+'. · '+fmtNum(amtIn(x.it,x.m))+'</span> <span class="g">Pipálás ›</span></button>'}).join('')+'</div>';
@@ -995,7 +995,7 @@ var UI=null;
 var XI='<button class="ib" data-close aria-label="Bezárás"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 var OKB='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" data-totop style="flex:1;margin:0">⬆️ Tetejére</button><button class="go" data-close style="flex:1;margin:0">👍 Rendben</button></div>';
 function ask(title,text,okLabel,cb,danger){UI={ask:cb};openSheet('<div class="ph"><b>'+esc(title)+'</b></div><p style="margin:0">'+text+'</p><button class="go" id="bAskOk"'+(danger?' style="background:#C0392B;color:#fff"':'')+'>'+esc(okLabel)+'</button><button class="sec" data-close>✖️ Mégse</button>')}
-function closeSheet(){$('sheet').hidden=true;UI=null;CE=null;CRET=null;TE=null;LE=null;RG=null;render()}
+function closeSheet(){$("sheet").hidden=true;UI=null;BAL1=null;CE=null;CRET=null;TE=null;LE=null;RG=null;render()}
 
 function sinceCard(full){var su=sinceUpd(),E=expectedNow(),u=new Date(S.bal.upd),h='<div class="card since"><div class="row"><b>Utolsó frissítés óta</b><span class="mut">'+u.getFullYear()+'. '+HN[u.getMonth()]+' '+u.getDate()+'. '+p2(u.getHours())+':'+p2(u.getMinutes())+'</span></div><table class="pt st"><tr><th></th><th>Kiindulás</th><th>Plusz</th><th>Mínusz</th><th>Most</th></tr>';
   BKS.forEach(function(k){var d=su.D[k];h+='<tr><td>'+BK[k].slice(0,2)+'</td><td>'+fmtNum(Math.round(+S.bal[k]||0))+'</td><td class="g">'+(d.p?'+'+fmtNum(Math.round(d.p)):'—')+'</td><td class="r">'+(d.m?'−'+fmtNum(Math.round(d.m)):'—')+'</td><td class="f">'+fmtNum(Math.round(E[k]))+'</td></tr>'});
@@ -1090,19 +1090,19 @@ function txClick(t,d){if(!TE&&!(d.txnew||d.tx))return false;
   return false}
 
 // ---------- egyenleg ----------
-function openBal(focus){var EB=expectedNow(),h='<div class="ph"><b>💰 Egyenlegek frissítése</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Írd be, mennyi van most. Együtt adják a teljes vagyont. A mezőkben a könyvelések szerinti mostani összeg áll – csak azt írd át, ami nem stimmel.</span>';
-  [['napi','💳 Napi (számla, pénztárca)'],['rev','💠 Revolut'],['kp','💵 Egyéb készpénz (pénztárca, szekrény…)'],['hk','🏦 Hitelkártya – tartozás (amennyivel tartozol)'],['felr','🐷 Félretett'],['szef','🔐 Széf']].forEach(function(x){h+='<label class="lab">'+x[1]+'<input class="tx num" id="b_'+x[0]+'" inputmode="numeric" autocomplete="off" value="'+(EB[x[0]]?fmtNum(Math.round(x[0]==='hk'?Math.abs(EB.hk):EB[x[0]])):'')+'" placeholder="0"></label>'});
-  h+='<div class="row"><span class="mut">Összesen</span><b id="bsum">'+fmtFt(BKS.reduce(function(a,k){return a+EB[k]},0))+'</b></div>';
+var BAL1=null;function openBal(focus,one){BAL1=one?focus:null;var EB=expectedNow(),h='<div class="ph"><b>'+(one?BK[focus]+' – egyenleg':'💰 Egyenlegek frissítése')+'</b>'+XI+'</div><span class="sm mut" style="font-weight:500">'+(one?(focus==='hk'?'Írd be, mennyivel tartozol most.':'Írd be, mennyi van most ebben a kasszában.')+' A többi kassza nem változik.':'Írd be, mennyi van most. Együtt adják a teljes vagyont. A mezőkben a könyvelések szerinti mostani összeg áll – csak azt írd át, ami nem stimmel.')+'</span>';
+  [['napi','💳 Napi (számla, pénztárca)'],['rev','💠 Revolut'],['kp','💵 Egyéb készpénz (pénztárca, szekrény…)'],['hk','🏦 Hitelkártya – tartozás (amennyivel tartozol)'],['felr','🐷 Félretett'],['szef','🔐 Széf']].forEach(function(x){if(one&&x[0]!==focus)return;h+='<label class="lab">'+x[1]+'<input class="tx num" id="b_'+x[0]+'" inputmode="numeric" autocomplete="off" value="'+(EB[x[0]]?fmtNum(Math.round(x[0]==='hk'?Math.abs(EB.hk):EB[x[0]])):'')+'" placeholder="0"></label>'});
+  h+='<div class="row"'+(one?' style="display:none"':'')+'><span class="mut">Összesen</span><b id="bsum">'+fmtFt(BKS.reduce(function(a,k){return a+EB[k]},0))+'</b></div>';
   if(S.bal.upd)h+='<div class="card mo" id="bprev"></div>';
   h+='<button class="go" id="bBalOk">💾 Mentés</button>';
-  var now=now0(),F=forecast(1),its=F[0].items.filter(function(x){return !x.virt&&!x.off});
+  var now=now0(),F=forecast(1),its=F[0].items.filter(function(x){return !x.virt&&!x.off&&(!one||(x.it.kind==='xfer'?((x.it.src||'napi')===focus||(x.it.dst||'felr')===focus):(x.it.acc||'napi')===focus))});
   if(its.length)h+='<div class="lab" style="margin-top:6px">'+mname(now).replace(/^./,function(c){return c.toUpperCase()})+': mi van már kifizetve / megjött?</div><span class="sm mut" style="font-weight:500">Pipáld ki, ami már benne van a most beírt összegekben – ezeket nem vonja le újra.</span>'+its.sort(function(a,b){return (+a.it.day||32)-(+b.it.day||32)}).map(function(x){return itRow(x.it,x.a,now,true)}).join('');
-  h+='<button class="sec" data-close>✖️ Mégse</button>';
+  h+=(one?'<button class="sec" data-balall>💰 Összes kassza frissítése</button>':'')+'<button class="sec" data-close>✖️ Mégse</button>';
   UI={bal:1};openSheet(h);UI={bal:1};balPrev();setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='INPUT')return;var i=$('b_'+(focus||'szef'));if(i){i.focus();i.select()}},80)}
-function balIn(k){var e=$('b_'+k);if(!e)return null;var v=toNum(e.value)||0;return k==='hk'?-Math.abs(v):v}
+function balIn(k){var e=$('b_'+k);if(!e)return BAL1?expectedNow()[k]:null;var v=toNum(e.value)||0;return k==='hk'?-Math.abs(v):v}
 function balGaps(){var E=expectedNow(),G={};BKS.forEach(function(k){var bi=balIn(k);G[k]=(bi!=null?bi:(+S.bal[k]||0))-E[k]});return {E:E,G:G}}
 function balPrev(){var b=$('bprev');if(!b)return;var q=balGaps(),any=false,h='<b>Összevetés a könyvelésekkel</b><span class="sm mut" style="font-weight:500">A legutóbbi frissítés óta könyveltek alapján ennyinek kellene lennie:</span>';
-  BKS.forEach(function(k){var g=Math.round(q.G[k]);if(k==='hk'){h+='<div class="row"><span>'+BK[k]+'</span><span class="mut">most beállítva</span><b>'+fmtNum(Math.round(-(balIn('hk')||0)))+' tartozás</b></div>';return}if(Math.abs(g)>=1)any=true;h+='<div class="row"><span>'+BK[k]+'</span><span class="mut">várt '+fmtNum(Math.round(q.E[k]))+'</span><b class="'+(Math.abs(g)<1?'':g<0?'r':'g')+'">'+(Math.abs(g)<1?'✓ stimmel':(g>0?'+':'')+fmtNum(g))+'</b></div>'});
+  BKS.forEach(function(k){if(BAL1&&k!==BAL1)return;var g=Math.round(q.G[k]);if(k==='hk'){h+='<div class="row"><span>'+BK[k]+'</span><span class="mut">most beállítva</span><b>'+fmtNum(Math.round(-(balIn('hk')||0)))+' tartozás</b></div>';return}if(Math.abs(g)>=1)any=true;h+='<div class="row"><span>'+BK[k]+'</span><span class="mut">várt '+fmtNum(Math.round(q.E[k]))+'</span><b class="'+(Math.abs(g)<1?'':g<0?'r':'g')+'">'+(Math.abs(g)<1?'✓ stimmel':(g>0?'+':'')+fmtNum(g))+'</b></div>'});
   if(any)h+='<div class="seg"><button data-gapset="1" aria-pressed="'+(S.set.gap!==false)+'">❓ Eltérést felvesz „könyveletlen”-ként</button><button data-gapset="0" aria-pressed="'+(S.set.gap===false)+'">🚫 Ne vegye fel</button></div><span class="sm mut" style="font-weight:500">A könyveletlen összeget később részletezheted (pl. „ebből 12 000 tankolás volt”).</span>';
   b.innerHTML=h}
 function balSave(){var q0=S.bal.upd?balGaps():null;var prev=bkObj(function(k){return +S.bal[k]||0});BKS.forEach(function(k){S.bal[k]=balIn(k)||0});S.bal.upd=Date.now();var v=total(),F=forecast(2);
@@ -1229,7 +1229,8 @@ document.addEventListener('click',function(e){
   if(d.hor){S.set.hor=+d.hor;save();render();return}
   if(d.balc){if(!S.bal.upd)openBal(d.balc);else openBalAct(d.balc);return}
   if(d.baladd||d.balsub){var k2=d.baladd||d.balsub,inn=!!d.baladd;openTx({id:uid(),t:Date.now(),amt:0,dir:inn?'in':'out',src:k2,item:null,label:inn?'Talált / kapott pénz':'',note:''},true);return}
-  if(d.bal){openBal(d.bal);return}
+  if(d.bal){openBal(d.bal,!!d.one);return}
+  if(t.hasAttribute('data-balall')){openBal(BAL1||'napi');return}
   if(t.id==='bBalOk'){balSave();return}
   if((d.recg||RG)&&rgClick(t,d))return;
   if((TE||LE)&&lblClick(t,d))return;
