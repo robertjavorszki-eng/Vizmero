@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.6.6';
-var APP_CHG=[['8.6.6','Kezdőlap: a „🕘 Korábban fizetett” kártya egy sorba fér (név és összeg), a részletek lenyitva. (Benne: korábbi könyvelések halványan a hónap nézetben.)']];
+var APP_V='8.7';
+var APP_CHG=[['8.7','Tételek → 📊 Ismétlődő: egy ismétlődő tételre koppintva „Új könyvelés ebből” – 🧾 Most, 🕘 Korábbi vagy ⏳ Előre; ugyanazzal a címkével, kasszával és beállításokkal indul, a legutóbbi összeggel. Javítás: az Ismétlődő fülön is a saját/átnevezett fülek látszanak.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -799,7 +799,7 @@ function openMonth(m){var F=forecast(Math.max(S.set.hor||12,mdiff(now0(),m)+1)),
   UI={month:m};var y=$('pane')?$('pane').scrollTop:0;openSheet(h);if(UI&&UI.keep)$('pane').scrollTop=y}
 function recGroups(){var G={},now=now0();S.tx.forEach(function(x){if(!x.rec||x.unb)return;var k=recKey(x);G[k]=G[k]||{k:k,x:x,n:0,last:0,ms:{}};var g=G[k];g.n++;if(x.t>g.last){g.last=x.t;g.x=x}var m=txMonth(x);g.ms[m]=(g.ms[m]||0)+(+x.amt||0)});
   var RA=recAvgs();return Object.keys(G).map(function(k){var g=G[k];g.avg=RA[k]?Math.abs(RA[k].avg):null;g.partial=RA[k]&&RA[k].partial;g.it=g.x.item&&item(g.x.item);return g}).filter(function(g){return !txHid(g.x)}).sort(function(a,b){return b.last-a.last})}
-function vRec(){var h='<div class="seg itabs">'+ITABS.map(function(x){return '<button data-itab="'+x[0]+'" aria-pressed="'+(S.set.itab===x[0])+'">'+x[1]+' '+x[2]+'</button>'}).join('')+'</div>',L=recGroups();
+function vRec(){var h='<div class="seg itabs">'+tabDefs().map(function(x){return '<button data-itab="'+x.k+'" aria-pressed="'+(S.set.itab===x.k)+'">'+x.ic+' '+esc(x.n)+'</button>'}).join('')+'<button class="tabed" data-tabed aria-label="Fülek szerkesztése">✏️</button></div>',L=recGroups();
   h+='<div class="card"><div class="row"><b>🔁 Ismétlődő könyvelt költések</b><span class="mut">'+L.length+' db</span></div>';
   if(!L.length)h+='<p class="mut" style="margin:6px 0">Ha könyveléskor „🔁 Ismétlődő”-nek jelölsz egy költést (pl. bevásárlás, menza), itt megtalálod, és beállíthatod, meddig számoljon vele a terv.</p>';
   L.forEach(function(g){var nm=g.it?g.it.name:(g.x.label||'Egyéb'),ic=g.it?cat(g.it.cat).ic:lblIc(g.x.label),cf=g.it?{to:g.it.to||'',skip:g.it.skipM||[]}:(S.recSet[g.k]||{to:'',skip:[]}),sub=[];
@@ -809,6 +809,7 @@ function vRec(){var h='<div class="seg itabs">'+ITABS.map(function(x){return '<b
 var RG=null;
 function openRecG(k){var g=recGroups().filter(function(x){return x.k===k})[0];if(!g)return;if(g.it){openItem(g.it,false);return}var cf=S.recSet[k]||{to:'',skip:[]};RG={k:k,to:cf.to||'',skip:(cf.skip||[]).slice()};renderRecG(g)}
 function renderRecG(g){g=g||recGroups().filter(function(x){return x.k===RG.k})[0];var h='<div class="ph"><b>'+lblIc(g.x.label)+' '+esc(g.x.label||'Egyéb')+'</b>'+XI+'</div><span class="mut">'+(g.avg!=null?(g.partial?'Eddig ebben a hónapban: ':'Havi átlag: ')+fmtFt(g.avg):'')+' · '+g.n+' könyvelés</span>';
+  h+='<div class="lab">Új könyvelés ebből<div class="bact" style="margin:4px 0 0"><button class="sec fx-out" data-rgnew="now">🧾 Most</button><button class="sec" data-rgnew="past">🕘 Korábbi</button><button class="sec" data-rgnew="pre">⏳ Előre</button></div><span class="sm mut" style="font-weight:500">Ugyanezzel a címkével, kasszával és ismétlődő beállítással indul, az összeg a legutóbbi – csak átírod, ami más.</span></div>';
   h+='<label class="lab">Név <small class="mut">(a címke is átíródik, a korábbi könyveléseknél is)</small><input class="tx" id="g_name" autocomplete="off" value="'+esc(RG.name!=null?RG.name:(g.x.label||''))+'"></label>';
   h+='<label class="lab">Meddig ismétlődik? <small class="mut">(üresen: nincs vége, folyamatosan számol vele)</small><input class="tx" type="month" id="g_to" value="'+esc(RG.to)+'"></label>';
   h+='<div class="lab">Mely hónapokban NEM?<div class="mchips">'+MN.map(function(n,i){return '<button class="chip" data-gskip="'+(i+1)+'" aria-pressed="'+(RG.skip.indexOf(i+1)>=0)+'">'+n.slice(0,3)+'</button>'}).join('')+'</div></div>';
@@ -1429,6 +1430,7 @@ document.addEventListener('click',function(e){
   if(d.bhp&&BHK){BHP.p=d.bhp;BHD.sel=null;if(d.bhp==='c'&&!BHP.from){var tq=new Date();BHP.to=dayStr(tq);BHP.from=dayStr(new Date(tq.getTime()-30*864e5))}bhRefresh();return}
   if(d.bhgo){var g=d.bhgo.split('|');if(g[0]==='tx'){var x=S.tx.filter(function(y){return y.id===g[1]})[0];if(x){openTx(x,false)}}else if(g[0]==='xfl')srGo('xfl',g[1]);else srGo('it',g[1],g[2]);return}
   if(t.hasAttribute('data-hidtg')){var apply=function(on){SHOWHID=on;if(on)EXTRA=true;render();var sh=$('sheet');if(sh&&!sh.hidden){if(UI&&UI.month){var mq=UI.month;UI={month:mq,keep:1};openMonth(mq)}else if(BHK&&$('bhist'))openBalAct(BHK)}toast(on?'👁️ Rejtettek megjelenítve':'🙈 Rejtettek elrejtve')};if(SHOWHID)apply(false);else withFace(function(){apply(true)});return}
+  if(d.rgnew&&RG){var gq=recGroups().filter(function(x){return x.k===RG.k})[0];if(gq){var tx0=gq.x,nx={id:uid(),t:Date.now(),amt:+tx0.amt||0,dir:tx0.dir||'out',src:tx0.src||'napi',item:tx0.item||null,label:tx0.label||'',note:'',rec:true};if(tx0.to)nx.to=tx0.to;if(tx0.hid)nx.hid=true;if(d.rgnew==='past')nx.past=true;openTx(nx,true);if(d.rgnew==='pre'){TE.pre=true;nx=TE.x;TE.x.item=null}if(d.rgnew==='past')TE.nod=true;if(tx0.to)TE.utal=true;renderTx();setTimeout(function(){var a=$('t_amt');if(a){a.focus();a.select&&a.select()}},80)}return}
   if(srClick(t,d))return;
   if(t.hasAttribute('data-tabed')){TBE=null;openTabEd();return}
   if(TBE&&d.tbic!=null){tbRd();TBE.pick=TBE.pick===+d.tbic?null:+d.tbic;openTabEd();return}
