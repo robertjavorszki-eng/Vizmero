@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.6.1';
-var APP_CHG=[['8.6.1','Ha egy ablakból nyitott második ablakot bezársz, az első ablak ugyanott marad görgetve, ahol hagytad (nem ugrik az aljára vagy a tetejére). (Benne: bezáráskor egy szint vissza.)']];
+var APP_V='8.6.2';
+var APP_CHG=[['8.6.2','Új ikonok az ikonválasztóban: 🌿 🍃 🌵 (pl. a Forever vásárlásokhoz). (Benne: visszalépéskor az előző ablak görgetése megmarad.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1324,7 +1324,7 @@ function openLog(){var H=S.hist.slice().reverse(),h='<div class="ph"><b>📜 Egy
   openSheet(h+OKB)}
 
 // ---------- kategóriák ----------
-var ICONS='📐 ➗ 🔤 🇬🇧 🇩🇪 📝 🎹 🎨 🧮 🔬 🥖 🥩 🥕 🧴 🚿 🛣️ 🍽️ 💸 ✂️ 🎟️ 🏠 🏡 🔑 💡 🔥 💧 📶 📱 🛒 🍞 🥩 🍕 ☕ 🍷 🚗 ⛽ 🅿️ 🔧 🚌 ✈️ 🏖️ 🏨 🧳 🎒 🧒 👶 🎓 📚 ✏️ ⚽ 🏀 🎾 🏊 💪 🧘 🩺 💊 🦷 👓 🐶 🐱 🐾 🌱 🪴 🧹 🧺 👕 👟 💇 💄 🎁 🎂 🎄 🎉 🎬 🎮 🎵 📺 💻 🖥️ 🛋️ 🛏️ 🧰 🛡️ 📄 🏦 💳 💰 💵 🪙 🐷 📈 📉 🧾 📦 ⭐ ❤️ 🏷️ 🌐 ☁️ 📡 ▶️ 🎧 📲 🔁 🎞️ 🍿 📽️ 🎦 🎛️ 💿 📀 🎙️ 🖨️ 📷 💭 🤞 ✨ 🌟 💝 🛍️ 🎯 🙏 😍'.split(' ');
+var ICONS='📐 ➗ 🔤 🇬🇧 🇩🇪 📝 🎹 🎨 🧮 🔬 🥖 🥩 🥕 🧴 🚿 🛣️ 🍽️ 💸 ✂️ 🎟️ 🏠 🏡 🔑 💡 🔥 💧 📶 📱 🛒 🍞 🥩 🍕 ☕ 🍷 🚗 ⛽ 🅿️ 🔧 🚌 ✈️ 🏖️ 🏨 🧳 🎒 🧒 👶 🎓 📚 ✏️ ⚽ 🏀 🎾 🏊 💪 🧘 🩺 💊 🦷 👓 🐶 🐱 🐾 🌱 🪴 🧹 🧺 👕 👟 💇 💄 🎁 🎂 🎄 🎉 🎬 🎮 🎵 📺 💻 🖥️ 🛋️ 🛏️ 🧰 🛡️ 📄 🏦 💳 💰 💵 🪙 🐷 📈 📉 🧾 📦 ⭐ ❤️ 🏷️ 🌐 ☁️ 📡 ▶️ 🎧 📲 🔁 🎞️ 🍿 📽️ 🎦 🎛️ 💿 📀 🎙️ 🖨️ 📷 💭 🤞 ✨ 🌟 💝 🛍️ 🎯 🙏 😍 🌿 🍃 🌵'.split(' ');
 var CE=null,CRET=null;
 function catUse(id){return S.items.filter(function(it){return it.cat===id}).length}
 function openCats(){CE=null;var h='<div class="ph"><b>🏷️ Kategóriák</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Koppints egy kategóriára a név vagy az ikon módosításához.</span>';
