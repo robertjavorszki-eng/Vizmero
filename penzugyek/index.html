@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.12.5';
-var APP_CHG=[['8.12.5','Összevonás: a felvett egyedi tételeket (pl. „Előre felveszem” vagy pipálható költés) is felajánlja, ha ugyanabban a hónapban, kasszából, hasonló megjegyzéssel vagy névvel készültek; a név nélküli „Tervezett költés” helyett a beszédesebb nevet tartja meg. (Benne: teljes vagyon kártya, külön kifizetve/könyvelések kártyák.)']];
+var APP_V='8.12.6';
+var APP_CHG=[['8.12.6','A kipipált egyedi tétel (pl. „Előre felveszem”) könyveléssé alakítható – ismétlődővé vagy esetivé – a tétel szerkesztőjében. Előre felvételnél az ismétlődő/eseti választás is megmarad. (Benne: egyedi tételek összevonása, teljes vagyon kártya.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1056,7 +1056,11 @@ var MMG=null;function mmRender(){var L=S.tx.filter(function(x){return MMG.ids.in
   h+='<div class="lab">Típus<div class="seg"><button data-mmrec="1" aria-pressed="'+MMG.rec+'">🔁 Ismétlődő</button><button data-mmrec="0" aria-pressed="'+(!MMG.rec)+'">1️⃣ Eseti</button></div></div>';
   h+=L.map(function(x){var d=new Date(x.t);return '<div class="ksr" style="padding:4px 0"><span class="ksl">'+HN[d.getMonth()]+' '+d.getDate()+'. · '+esc(txName(x))+(x.note?' · '+esc(x.note):'')+'</span><b class="ksv">'+fmtNum(Math.round(+x.amt||0))+'</b></div>'}).join('');
   h+=mgPrev(L,txSign(L[0]))+'<button class="go" data-mmdo>🧩 Összevonás</button><button class="sec" data-close>✖️ Mégse</button>';MMG.labs=labs;MMG.days=days;openSheet(h)}
+function it2tx(id,rec){var it=item(id);if(!it||it.kind!=='one')return;var sI=JSON.stringify(S.items),sP=JSON.stringify(S.paid),sT=JSON.stringify(S.tx),m=it.month,pv=S.paid[m]&&S.paid[m][id],u=S.bal.upd||0,tt=typeof pv==='number'&&pv>1?pv:(it.day?dayDate(m,it.day).setHours(12):dayDate(m,15).setHours(12));
+  var x={id:uid(),t:tt,amt:+it.amt||0,dir:it.dir==='in'?'in':'out',src:it.acc||'napi',item:null,label:it.name||'',note:it.note||'',rec:!!rec,cat:it.cat};if(it.hid)x.hid=true;if(!(typeof pv==='number'&&pv>1)&&tt>u)x.past=true;
+  S.tx.push(x);S.items=S.items.filter(function(z){return z.id!==id});if(S.paid[m])delete S.paid[m][id];save();closeAllSheets();render();swSnack('🧾 '+esc(x.label||'Tétel')+' → '+(rec?'🔁 ismétlődő':'1️⃣ eseti')+' könyvelés',function(){S.items=JSON.parse(sI);S.paid=JSON.parse(sP);S.tx=JSON.parse(sT);save()})}
 function mgClick(t,d){
+  if(d.it2tx!=null){var iid=ED&&ED.it&&ED.it.id;if(iid)it2tx(iid,d.it2tx==='1');return true}
   if(d.mgsel)return true;
   if(d.mgrec){var q=d.mgrec.split('|');MG.rec[q[0]]=q[1]==='1';var mb2=$('mgcard');if(mb2)mb2.innerHTML=mgCard();return true}
   if(d.mgdo){var g=mgFind(d.mgdo);if(!g)return true;var sel=MG.sel[d.mgdo]||{},L=g.L.filter(function(x){return !!sel[x.id]});if(L.length<2){toast('Legalább 2 tételt jelölj ki');return true}var rec=MG.rec[d.mgdo]!=null?MG.rec[d.mgdo]:L.some(function(x){return x.rec});if(L[0].isIt){mgMergeIt(L);return true}mgMerge(L,{rec:rec});var rest=g.L.filter(function(x){return L.indexOf(x)<0});if(rest.length>1){}return true}
@@ -1360,7 +1364,7 @@ function txClick(t,d){if(!TE&&!(d.txnew||d.tx))return false;
   if(d.txalloc){var gx=S.tx.filter(function(y){return y.id===d.txalloc})[0];openTx({id:uid(),t:gx.t,amt:0,dir:gx.dir,src:gx.src,item:null,label:'',note:''},true,gx.id);return true}
   if(d.txsave!=null){rdTx();if(!X.amt){toast('Írd be az összeget');$('t_amt').focus();return true}
     if(X.past&&TE.nod){toast('Add meg, mikor volt a költés');var de=$('t_date');if(de){de.classList.add('req');de.scrollIntoView({block:'center'});try{de.focus()}catch(e){}}return true}
-    if(TE.isNew&&TE.pre&&!TE.alloc){if(X.label&&!S.labels.some(function(l){return fold(l.name)===fold(X.label)}))S.labels.push({name:X.label,ic:'🏷️'});var pd=new Date(X.t),pm=cycOf(pd),nm=X.label||(X.dir==='in'?'Várható bevétel':'Tervezett költés');S.items.push({id:uid(),cre:Date.now(),kind:'one',dir:X.dir==='in'?'in':'out',name:nm,amt:X.amt,approx:false,cat:X.dir==='in'?'fizu':guessCat(nm),day:pd.getDate(),month:pm,acc:X.src||'napi',note:X.note||'',freq:1});txRemember(X);save();TE=null;closeSheet();render();toast('⏳ Felvéve: '+mlabel(pm)+', pipálható');return true}
+    if(TE.isNew&&TE.pre&&!TE.alloc){if(X.label&&!S.labels.some(function(l){return fold(l.name)===fold(X.label)}))S.labels.push({name:X.label,ic:'🏷️'});var pd=new Date(X.t),pm=cycOf(pd),nm=X.label||(X.dir==='in'?'Várható bevétel':'Tervezett költés');S.items.push({id:uid(),cre:Date.now(),kind:'one',dir:X.dir==='in'?'in':'out',name:nm,amt:X.amt,approx:false,cat:X.dir==='in'?'fizu':guessCat(nm),day:pd.getDate(),month:pm,acc:X.src||'napi',note:X.note||'',freq:1,rec:!!X.rec,pre:1});txRemember(X);save();TE=null;closeSheet();render();toast('⏳ Felvéve: '+mlabel(pm)+', pipálható');return true}
     if(TE.alloc){var G=S.tx.filter(function(y){return y.id===TE.alloc})[0];if(G){if(X.amt>G.amt){toast('Legfeljebb '+fmtNum(G.amt)+' Ft vehető ki belőle');return true}G.amt-=X.amt;if(G.amt<=0)S.tx=S.tx.filter(function(y){return y!==G})}}
     if(X.label&&!S.labels.some(function(l){return fold(l.name)===fold(X.label)}))S.labels.push({name:X.label,ic:'🏷️'});
     if(X.rec&&(TE.rto!==undefined||TE.rsk)){var c1=recCfg(X);if(X.item){var iti=item(X.item);if(iti){iti.to=c1.to||'';if(c1.skip.length)iti.skipM=c1.skip;else delete iti.skipM}}else{var kk=recKey(X);S.recSet[kk]={to:c1.to||'',skip:c1.skip}}}
@@ -1459,6 +1463,7 @@ function renderItem(){var e=ED.it,h='<div class="ph"><b>'+(ED.isNew?'Új tétel'
   h+='<div class="lab">Láthatóság<div class="seg"><button data-ehid="0" aria-pressed="'+(!e.hid)+'">👁️ Látható</button><button data-ehid="1" aria-pressed="'+(!!e.hid)+'">🙈 Rejtett</button></div><span class="sm" style="font-weight:500">Nem látszik a listákban és a név szerinti statisztikákban, de a terv és az összegek számolnak vele. Az ⚙️ Extra beállításokban (Face ID) hozható elő.</span></div>';
   if(e.kind!=='xfer'||true)h+='<label class="lab">Megjegyzés <small class="mut">(nem kötelező)</small><input class="tx" id="i_note" autocomplete="off" value="'+esc(e.note||'')+'"></label>'+noteChips('i_note',e.note);
   h+='<button class="go" id="bItOk">💾 Mentés</button>';
+  if(!ED.isNew&&e.kind==='one'&&e.month&&item(e.id)){if(isPaid(item(e.id),e.month))h+='<div class="card mo"><b>🧾 Legyen belőle könyvelés</b><span class="sm mut" style="font-weight:500">Kifizetted, így átalakíthatod könyveléssé: a statisztikában és – ha ismétlődő – az átlagokban is úgy számol, mintha könyvelted volna. Az egyenleg nem változik.</span><div class="row" style="gap:6px"><button class="sec fx-xf" data-it2tx="1" style="flex:1;margin:0">🔁 Ismétlődő</button><button class="sec" data-it2tx="0" style="flex:1;margin:0">1️⃣ Eseti</button></div></div>';else h+='<span class="sm mut" style="font-weight:500">💡 Ha kipipáltad, itt könyveléssé (ismétlődővé vagy esetivé) alakíthatod.</span>'}
   if(!ED.isNew&&e.kind==='opt')h+='<button class="sec" id="bOptFix">📌 Már biztos (pl. lefoglalva) – legyen tervezett kiadás</button>';
   if(!ED.isNew)h+='<button class="sec" id="bItDup">📄 Másolat</button><button class="sec" id="bItDel" style="color:#C0392B">🗑️ Törlés</button>';
   var y=$('pane')&&!$('sheet').hidden?$('pane').scrollTop:0;openSheet(h);$('pane').scrollTop=y;sugg()}
