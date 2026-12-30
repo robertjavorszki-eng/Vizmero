@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.10.3';
-var APP_CHG=[['8.10.3','Kassza-történet: a „Be (plusz)” és „Ki (mínusz)” dobozok szűrők – rákoppintva csak a bevételek vagy csak a kiadások látszanak; újra koppintva vagy a „✕ Szűrő le” gombbal minden visszajön.']];
+var APP_V='8.10.4';
+var APP_CHG=[['8.10.4','Kezdőlap „még hátra” kártya: a lenyitható „✓ már kifizetve” részben a hónap könyvelt költései és bevételei is látszanak (a legújabb elöl), nem csak a kipipált tételek.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -729,7 +729,7 @@ function vHome(){var F=forecast(),E0=expectedNow(),tot=BKS.reduce(function(a,k){
     h+='<div class="card"><div class="row"><b>Várható vagyon hónapok végén</b><span class="mut">koppints egy hónapra</span></div>'+bars(F,6)+'</div>';
         var pend=cur.items.filter(function(x){return !x.virt&&!x.paid&&!x.off}).sort(function(a,b){return (+a.it.day||32)-(+b.it.day||32)});
     if(pend.length){h+='<div class="card"><div class="row"><b>'+MBAN[+cur.m.slice(5)-1]+' még hátra</b><span class="mut">'+pend.length+' tétel</span></div>';
-      var PD=cur.items.filter(function(x){return x.paid&&!x.virt&&!isHid(x.it)}),np=PD.length,lim=pend.length<=10?pend.length:8;h+=pend.slice(0,lim).map(function(x){return itRow(x.it,x.a,cur.m,true)}).join('')+(pend.length>lim?'<div class="row" style="margin-top:6px"><button class="chip" data-month="'+cur.m+'">+ még '+(pend.length-lim)+' tétel</button></div>':'')+(np?'<details class="paidbox hpaid"><summary>✓ '+np+' már kifizetve</summary>'+PD.map(function(x){return itRow(x.it,x.a,cur.m,true)}).join('')+'</details>':'')+'<span class="mut">Pipáld ki, ami már kifizetve / megjött – az már benne van az egyenlegben, ezért nem vonja le újra.</span></div>'}
+      var PD=cur.items.filter(function(x){return x.paid&&!x.virt&&!isHid(x.it)}),np=PD.length,lim=pend.length<=10?pend.length:8;h+=pend.slice(0,lim).map(function(x){return itRow(x.it,x.a,cur.m,true)}).join('')+(pend.length>lim?'<div class="row" style="margin-top:6px"><button class="chip" data-month="'+cur.m+'">+ még '+(pend.length-lim)+' tétel</button></div>':'')+(function(){var TXC=S.tx.filter(function(x){return !x.past&&!x.unb&&!txHid(x)&&txMonth(x)===cur.m}).sort(function(a,b){return b.t-a.t});if(!np&&!TXC.length)return '';return '<details class="paidbox hpaid"><summary>✓ '+(np?np+' már kifizetve':'')+(np&&TXC.length?' · ':'')+(TXC.length?TXC.length+' könyvelés':'')+'</summary>'+PD.map(function(x){return itRow(x.it,x.a,cur.m,true)}).join('')+(TXC.length?'<div class="lab" style="margin-top:6px">🧾 Könyvelt költések és bevételek ebben a hónapban</div>'+TXC.map(txRow).join(''):'')+'</details>'})()+'<span class="mut">Pipáld ki, ami már kifizetve / megjött – az már benne van az egyenlegben, ezért nem vonja le újra.</span></div>'}
     else if(cur.items.some(function(x){return x.paid}))h+='<div class="card"><b>✓ Ebben a hónapban minden kifizetve</b><button class="chip" data-month="'+cur.m+'">👀 Megnézem</button></div>'}
   var PST=S.tx.filter(function(x){return x.past&&!txHid(x)&&(txMonth(x)===now0()||txMonth(x)===madd(now0(),-1))}).sort(function(a,b){return b.t-a.t});if(PST.length){var pss=PST.reduce(function(a,x){return a+txSign(x)*(+x.amt||0)},0);h+='<details class="card pstc"><summary><span class="ksl">🕘 Korábban fizetett ('+PST.length+')</span><b class="'+(pss<0?'r':'g')+'">'+(pss<0?'−':'+')+fmtNum(Math.abs(Math.round(pss)))+'</b></summary><span class="sm mut" style="font-weight:500">Csak nyilvántartott, e és múlt hónap – benne vannak a statisztikában, de a kasszákat nem módosították.</span>'+PST.map(txRow).join('')+'</details>'};return h}
 var SHOWHID=false;
