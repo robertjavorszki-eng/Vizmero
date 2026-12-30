@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.0';
-var APP_CHG=[['8.0','Hónap nézet: a könyvelések ▦ táblázatban is – rendezhető dátum, név, kategória, kassza vagy összeg szerint (újabb koppintásra fordított irány); a könyveletlenek összevonva a lista alján, lenyithatóan. Extra beállítások: a könyveletlen összegek külön elrejthetők, a számolásokban benne maradnak.']];
+var APP_V='8.0.1';
+var APP_CHG=[['8.0.1','Javítás: a táblázatban a lenyitott könyveletlen tételek újra összecsukhatók. (Benne: könyvelések táblázat nézete, könyveletlenek külön elrejthetők az Extra beállításokban.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -943,7 +943,7 @@ var TBE=null;function openTabEd(){if(!TBE)TBE={L:tabDefs().map(function(x){retur
   h+='<div class="row" style="gap:8px"><button class="sec" data-tbnew="fix" style="flex:1;margin:0">🆕 Új fül (fix-szerű)</button><button class="sec" data-tbnew="sub" style="flex:1;margin:0">🆕 Új fül (előfizetés-szerű)</button></div><button class="go" data-tbsave>💾 Mentés</button><button class="sec" data-tbreset>🔄 Eredeti nevek és ikonok</button><button class="sec" data-close>✖️ Mégse</button>';
   var y=$('pane')&&!$('sheet').hidden?$('pane').scrollTop:0;openSheet(h);$('pane').scrollTop=y}
 function tbRd(){TBE.L.forEach(function(x,i){var e=$('tb_n'+i);if(e)x.n=e.value.trim()})}
-document.addEventListener('click',function(e){if($('svask'))return;var tr=e.target.closest&&e.target.closest('table.txt tr');if(!tr)return;if(e.target.closest('button'))return;if(tr.hasAttribute('data-txunb')&&UI&&UI.month){e.stopPropagation();var mq3=UI.month,uo3=!UI.unbOpen;UI={month:mq3,keep:1,unbOpen:uo3};openMonth(mq3);return}var id=tr.getAttribute('data-tx');if(id){e.stopPropagation();var x=S.tx.filter(function(y){return y.id===id})[0];if(x){closeSheet();openTx(x,false)}}},true);
+document.addEventListener('click',function(e){if($('svask'))return;var tr=e.target.closest&&e.target.closest('table.txt tr');if(!tr)return;if(e.target.closest('button'))return;if(tr.hasAttribute('data-txunb')&&UI&&UI.month){e.stopPropagation();var mq3=UI.month;UNBO=UNBO===mq3?null:mq3;UI={month:mq3,keep:1};openMonth(mq3);return}var id=tr.getAttribute('data-tx');if(id){e.stopPropagation();var x=S.tx.filter(function(y){return y.id===id})[0];if(x){closeSheet();openTx(x,false)}}},true);
 var ACP=null;function openAccPick(it){var h='<div class="ph"><b>✓ '+esc(it.name)+' – kifizetve</b>'+XI+'</div><span class="sm" style="font-weight:500">Miből fizetted? Ebből a kasszából vonja le.</span><div class="seg wrapseg">'+BKS.map(function(k){return '<button data-accpick="'+k+'">'+BK[k]+'</button>'}).join('')+'</div>';openSheet(h)}
 var QX=null;function openQxf(){QX=QX||{f:'napi',t:'rev'};var E=expectedNow(),h='<div class="ph"><b>⇄ Átvezetés</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Pénz átrakása egyik kasszából a másikba (pl. Napiról Revolutra). Az összes vagyon nem változik.</span>';
   var sg=function(w,cur){return '<div class="seg wrapseg">'+BKS.map(function(k){return '<button data-qx'+w+'="'+k+'" aria-pressed="'+(cur===k)+'"'+(w==='t'&&k===QX.f?' disabled':'')+'>'+BK[k]+' <small class="mut">'+fmtK(Math.round(E[k]))+'</small></button>'}).join('')+'</div>'};
@@ -1137,14 +1137,14 @@ function sinceCard(full){var su=sinceUpd(),E=expectedNow(),u=new Date(S.bal.upd)
 function txName(x){var it=x.item&&item(x.item);return x.unb?'Könyveletlen összeg':x.to?'➜ '+x.to:(x.label||(it?it.name:(x.dir==='in'?'Bevétel':'Költés')))}
 function txIc(x){var it=x.item&&item(x.item);return x.unb?'❓':x.label&&lblIc(x.label)!=='🏷️'?lblIc(x.label):it?cat(it.cat).ic:cat(x.cat||'egyeb').ic}
 function txCatOf(x){var it=x.item&&item(x.item);return it?it.cat||'egyeb':x.label?lblCatOf(x.label):(x.cat||'egyeb')}
-function txTable(txs){var o=S.set.txs||{k:'date',d:-1},V=txs.filter(function(x){return !txHid(x)}),N=V.filter(function(x){return !x.unb}),U=V.filter(function(x){return x.unb});
+var UNBO=null;function txTable(txs){var o=S.set.txs||{k:'date',d:-1},V=txs.filter(function(x){return !txHid(x)}),N=V.filter(function(x){return !x.unb}),U=V.filter(function(x){return x.unb});
   var key={date:function(x){return x.t},name:function(x){return fold(txName(x))},cat:function(x){return fold(cat(txCatOf(x)).name)},bk:function(x){return BKS.indexOf(x.src||'napi')},amt:function(x){return +x.amt||0}}[o.k]||function(x){return x.t};
   N.sort(function(a,b){var p=key(a),q=key(b);return (p>q?1:p<q?-1:b.t-a.t)*o.d});
   var row=function(x){var d=new Date(x.t),sg=txSign(x),v=sg*(+x.amt||0);return '<tr class="txr" data-tx="'+x.id+'"><td class="mut">'+(d.getMonth()+1)+'.'+d.getDate()+'.</td><td class="tn">'+txIc(x)+' '+esc(txName(x))+(x.past?' <small>🕘</small>':'')+(x.rec?' <small>🔁</small>':'')+'</td><td>'+cat(txCatOf(x)).ic+'</td><td>'+BK[x.src||'napi'].split(' ')[0]+'</td><td class="ta '+(v<0?'r':'g')+'">'+(v<0?'−':'+')+fmtNum(Math.abs(Math.round(v)))+'</td></tr>'};
   var th=function(k,lab,cls){return '<th'+(cls?' class="'+cls+'"':'')+'><button class="lnk" data-txsort="'+k+'">'+lab+(o.k===k?(o.d<0?' ▼':' ▲'):'')+'</button></th>'};
   var h='<div class="ntch" style="margin:4px 0 6px">'+[['date','📅 Dátum'],['name','🔤 Név'],['cat','🗂️ Kategória'],['amt','💵 Összeg']].map(function(c){return '<button class="chip'+(o.k===c[0]?' on':'')+'" data-txsort="'+c[0]+'">'+c[1]+(o.k===c[0]?(o.d<0?' ▼':' ▲'):'')+'</button>'}).join('')+'</div>';
   h+='<table class="txt"><colgroup><col style="width:44px"><col><col style="width:28px"><col style="width:28px"><col style="width:78px"></colgroup><thead><tr>'+th('date','Nap')+th('name','Név')+th('cat','Kat')+th('bk','Ksz')+th('amt','Összeg','ta')+'</tr></thead><tbody>'+N.map(row).join('');
-  if(U.length){var us=U.reduce(function(a,x){return a+txSign(x)*(+x.amt||0)},0),op=!!(UI&&UI.unbOpen);h+='<tr class="txu" data-txunb><td>'+(op?'▾':'▸')+'</td><td colspan="3">❓ Könyveletlen ('+U.length+')</td><td class="ta '+(us<0?'r':'g')+'">'+(us<0?'−':'+')+fmtNum(Math.abs(Math.round(us)))+'</td></tr>'+(op?U.sort(function(a,b){return b.t-a.t}).map(row).join(''):'')}
+  if(U.length){var us=U.reduce(function(a,x){return a+txSign(x)*(+x.amt||0)},0),op=UNBO===txMonth(U[0]);h+='<tr class="txu" data-txunb><td>'+(op?'▾':'▸')+'</td><td colspan="3">❓ Könyveletlen ('+U.length+')</td><td class="ta '+(us<0?'r':'g')+'">'+(us<0?'−':'+')+fmtNum(Math.abs(Math.round(us)))+'</td></tr>'+(op?U.sort(function(a,b){return b.t-a.t}).map(row).join(''):'')}
   var tot=V.reduce(function(a,x){return a+txSign(x)*(+x.amt||0)},0);h+='</tbody><tfoot><tr><td colspan="4" class="mut">Összesen · '+V.length+' tétel</td><td class="ta '+(tot<0?'r':'g')+'">'+(tot<0?'−':'+')+fmtNum(Math.abs(Math.round(tot)))+'</td></tr></tfoot></table>';return h}
 function txRow(x){if(txHid(x))return '';var it=x.item&&item(x.item),c=x.unb?{ic:'❓'}:x.label&&lblIc(x.label)!=='🏷️'?{ic:lblIc(x.label)}:it?cat(it.cat):cat(x.cat||'egyeb'),d=new Date(x.t),sg=txSign(x);
   return '<div class="it'+(x.unb?' unb':'')+'"><button class="itb" data-tx="'+x.id+'"><span class="e">'+c.ic+'</span><span class="t"><b>'+esc(x.unb?'Könyveletlen (egyéb)':(x.label||(it?it.name:'Költés')))+'</b><small>'+HN[d.getMonth()]+' '+d.getDate()+'. · '+BK[x.src||'napi'].slice(3)+(it&&x.label?' · '+esc(it.name):'')+(x.to?' · ➜ '+esc(x.to):'')+(x.rec?' · 🔁':'')+(x.past?' · 🕘':'')+(x.note?' · '+esc(x.note):'')+(x.unb?' · koppints a részletezéshez':'')+'</small></span><span class="v '+(sg>0?'g':'r')+'">'+(sg>0?'+':'−')+fmtNum(Math.round(+x.amt||0))+'</span></button></div>'}
@@ -1362,7 +1362,7 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-stord')){openStOrd();return}
   if(d.ntset!=null&&d.nttg){var ne=$(d.nttg);if(ne){ne.value=d.ntset;ne.dispatchEvent(new Event('input',{bubbles:true}));ne.focus()}return}
   if(d.txv){S.set.txv=d.txv;save();if(UI&&UI.month){var mq=UI.month;UI={month:mq,keep:1};openMonth(mq)}else render();return}
-  if(d.txsort){var o=S.set.txs||{k:'date',d:-1};if(o.k===d.txsort)o.d=-o.d;else o={k:d.txsort,d:(d.txsort==='date'||d.txsort==='amt')?-1:1};S.set.txs=o;save();if(UI&&UI.month){var mq2=UI.month,uo=UI.unbOpen;UI={month:mq2,keep:1,unbOpen:uo};openMonth(mq2)}return}
+  if(d.txsort){var o=S.set.txs||{k:'date',d:-1};if(o.k===d.txsort)o.d=-o.d;else o={k:d.txsort,d:(d.txsort==='date'||d.txsort==='amt')?-1:1};S.set.txs=o;save();if(UI&&UI.month){var mq2=UI.month;UI={month:mq2,keep:1};openMonth(mq2)}return}
   if(t.hasAttribute('data-hideunb')){S.set.hideUnb=t.dataset.hideunb==='1';save();openExtra();render();return}
   if(srClick(t,d))return;
   if(t.hasAttribute('data-tabed')){TBE=null;openTabEd();return}
