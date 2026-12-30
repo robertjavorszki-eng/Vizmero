@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.9.4';
-var APP_CHG=[['8.9.4','Előhozott rejtetteknél a 🙈 jel külön oszlopban, a sorok elején (listákban, táblázatban, kassza-történetben, keresőben) – így egy pillantással látod, melyek rejtettek.']];
+var APP_V='8.9.5';
+var APP_CHG=[['8.9.5','Kezdőlap „Utolsó frissítés óta”: ha azóta nem volt mozgás, csak egy rövid sor; a táblázatban az üres (0 Ft, mozgás nélküli) kasszák nem jelennek meg.']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1187,8 +1187,8 @@ var OKB='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" dat
 function ask(title,text,okLabel,cb,danger){UI={ask:cb};openSheet('<div class="ph"><b>'+esc(title)+'</b></div><p style="margin:0">'+text+'</p><button class="go" id="bAskOk"'+(danger?' style="background:#C0392B;color:#fff"':'')+'>'+esc(okLabel)+'</button><button class="sec" data-close>✖️ Mégse</button>')}
 function closeSheet(){$("sheet").hidden=true;$('sheet').classList.remove('srtop');bodyLock(false);$('sheet').style.top='';$('sheet').style.height='';$('pane').classList.remove('srtyping');$('pane').style.height='';$('pane').style.maxHeight='';UI=null;BAL1=null;CE=null;CRET=null;TE=null;LE=null;RG=null;render()}
 
-function sinceCard(full){var su=sinceUpd(),E=expectedNow(),u=new Date(S.bal.upd),h='<div class="card since"><div class="row"><b>Utolsó frissítés óta</b><span class="mut">'+u.getFullYear()+'. '+HN[u.getMonth()]+' '+u.getDate()+'. '+p2(u.getHours())+':'+p2(u.getMinutes())+'</span></div><table class="pt st"><tr><th></th><th>Kiindulás</th><th>Plusz</th><th>Mínusz</th><th>Most</th></tr>';
-  BKS.forEach(function(k){var d=su.D[k];h+='<tr><td>'+BK[k].slice(0,2)+'</td><td>'+fmtNum(Math.round(+S.bal[k]||0))+'</td><td class="g">'+(d.p?'+'+fmtNum(Math.round(d.p)):'—')+'</td><td class="r">'+(d.m?'−'+fmtNum(Math.round(d.m)):'—')+'</td><td class="f">'+fmtNum(Math.round(E[k]))+'</td></tr>'});
+function sinceCard(full){var su=sinceUpd(),E=expectedNow(),u=new Date(S.bal.upd);var anyM=BKS.some(function(k){return su.D[k].p||su.D[k].m});if(!anyM&&!full){var dn=new Date(),same=u.toDateString()===dn.toDateString();return '<div class="card since"><div class="row"><b>Utolsó frissítés óta</b><span class="mut">'+(same?'ma ':u.getFullYear()+'. '+HN[u.getMonth()]+' '+u.getDate()+'. ')+p2(u.getHours())+':'+p2(u.getMinutes())+'</span></div><span class="mut">Azóta nem volt mozgás – amint könyvelsz vagy pipálsz, itt látod, melyik kasszában mennyi jött és ment.</span></div>'}var h='<div class="card since"><div class="row"><b>Utolsó frissítés óta</b><span class="mut">'+u.getFullYear()+'. '+HN[u.getMonth()]+' '+u.getDate()+'. '+p2(u.getHours())+':'+p2(u.getMinutes())+'</span></div><table class="pt st"><tr><th></th><th>Kiindulás</th><th>Plusz</th><th>Mínusz</th><th>Most</th></tr>';
+  BKS.forEach(function(k){var d=su.D[k];if(!d.p&&!d.m&&!Math.round(E[k]))return;h+='<tr><td>'+BK[k].slice(0,2)+'</td><td>'+fmtNum(Math.round(+S.bal[k]||0))+'</td><td class="g">'+(d.p?'+'+fmtNum(Math.round(d.p)):'—')+'</td><td class="r">'+(d.m?'−'+fmtNum(Math.round(d.m)):'—')+'</td><td class="f">'+fmtNum(Math.round(E[k]))+'</td></tr>'});
   var tot0=total(),totE=bkSum(E);h+='<tr class="sum"><td>Σ</td><td>'+fmtNum(Math.round(tot0))+'</td><td></td><td></td><td class="f">'+fmtNum(Math.round(totE))+'</td></tr></table>';
   var L=su.L.slice().sort(function(a,b){return a.t-b.t});
   if(L.length){var run=bkObj(function(k){return +S.bal[k]||0});
