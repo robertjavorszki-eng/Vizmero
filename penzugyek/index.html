@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.22.4';
-var APP_CHG=[['8.22.4','A „Ha egy kassza elfogy, honnan pótolja?” beállítás mostantól a ⚙️ Beállításokban is megtalálható (a hónap nézet mellett). (Benne: opcionális kapcsolás nem kerül a változásokba.)']];
+var APP_V='8.22.5';
+var APP_CHG=[['8.22.5','A „honnan pótolja, ha egy kassza elfogy?” beállítás csak a ⚙️ Beállításokban van (a hónap nézetből kikerült, mert nem hónapfüggő). (Benne: opcionális kapcsolás nem kerül a változásokba.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -819,7 +819,7 @@ function openMonth(m){var F=forecast(Math.max(S.set.hor||12,mdiff(now0(),m)+1)),
   if(m===now&&S.bal.upd)h+=sinceCard(true);
   h+='<div class="lab">Összesítés</div>';
   h+='<div class="mgrid"><div><span class="mut">Bevétel</span><b class="g">+'+fmtNum(Math.round(r.inc+r.oneIn))+'</b></div><div><span class="mut">Fix</span><b class="r">−'+fmtNum(Math.round(r.fix))+'</b></div><div><span class="mut">Egyedi</span><b class="'+(r.one?'r':'')+'">'+(r.one?'−':'')+fmtNum(Math.round(r.one))+'</b></div><div><span class="mut">Hónap végén</span><b>'+fmtNum(Math.round(r.end))+'</b></div></div>';
-  h+='<div class="mgrid g4">'+BKS.map(function(k){return '<div><span class="mut">'+BK[k]+'</span><b>'+fmtK(r.B[k])+'</b></div>'}).join('')+'</div>'+(covTxt(r.cov)?'<span class="sm" style="font-weight:600">⚠️ Valamelyik kassza nem fedezte a kiadásokat: '+covTxt(r.cov)+' pótolva.</span>':'')+covUI()+''+(r.xf?'<span class="sm mut" style="font-weight:500">🔀 Átvezetés ebben a hónapban: '+fmtNum(Math.round(r.xf))+' Ft (a teljes vagyont nem változtatja).</span>':'');
+  h+='<div class="mgrid g4">'+BKS.map(function(k){return '<div><span class="mut">'+BK[k]+'</span><b>'+fmtK(r.B[k])+'</b></div>'}).join('')+'</div>'+(covTxt(r.cov)?'<span class="sm" style="font-weight:600">⚠️ Valamelyik kassza nem fedezte a kiadásokat: '+covTxt(r.cov)+' pótolva.</span>':'')+''+(r.xf?'<span class="sm mut" style="font-weight:500">🔀 Átvezetés ebben a hónapban: '+fmtNum(Math.round(r.xf))+' Ft (a teljes vagyont nem változtatja).</span>':'');
   if(m===now)h+='<span class="sm mut" style="font-weight:500">Pipáld ki, ami ebben a hónapban már kifizetve / megjött: az már benne van a mostani egyenlegben, ezért nem vonja le újra. A következő hónapokban minden tétellel simán számol.</span>';
   var txs=S.tx.filter(function(x){return txMonth(x)===m||(x.past&&mk(new Date(x.t))===m)}).sort(function(a,b){return b.t-a.t});
   var TV=S.set.txv||'list';h+='<div class="row" style="margin-top:6px"><b>🧾 Könyvelések ('+txs.filter(function(x){return !txHid(x)}).length+')</b><span class="seg txvs"><button data-txv="list" aria-pressed="'+(TV==='list')+'">☰ Lista</button><button data-txv="table" aria-pressed="'+(TV==='table')+'">▦ Táblázat</button></span></div>';
