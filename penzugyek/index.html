@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.21.5';
-var APP_CHG=[['8.21.5','Fánkok: egy szeletre koppintva kiírja, mit jelent (név, összeg, %), a többi elhalványul. Táblázatok (kasszák, előrejelzés, opcionális kassza-táblázat): a forintösszegek oszloponként szolidan színezve / vastagítva a nagyságuk szerint. (Benne: opcionális kassza-táblázat javítás.)']];
+var APP_V='8.22';
+var APP_CHG=[['8.22','Ha a készpénz fogy el, a tervben mostantól a széfből pótolja (utána a félretettből). A hónap nézet „honnan pótolja?” részénél átállítható. (Benne: fánk szelet-info, táblázatok színezése.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -699,7 +699,7 @@ function forecast(H,noOpt){H=H||S.set.hor||12;var now=now0(),E0=expectedNow(),B=
       B[it.acc||'napi']+=sign(it)*a;if(it.approx&&!ov)r.tol+=a*T});
     if(k===0){r.unpl=S.tx.filter(function(x){return !x.item&&txMonth(x)===m})}
     else Object.keys(RA).forEach(function(key){if(key.indexOf('l:')!==0)return;var q=RA[key];if(!q.avg)return;var rs=S.recSet[key];if(rs&&((rs.to&&mdiff(m,rs.to)<0)||(rs.skip&&rs.skip.indexOf(+m.slice(5))>=0)))return;var a=Math.abs(q.avg),sg=q.avg>0?1:-1;r.items.push({virt:1,key:key,name:(q.x.label||'Egyéb')+' (átlag)',a:a,sg:sg,n:q.n,partial:q.partial,src:q.x.src||'napi'});if(sg>0)r.inc+=a;else r.fix+=a;B[q.x.src||'napi']+=sg*a;r.tol+=a*T});
-    r.cov={};var ord=S.set.cover==='none'?[]:S.set.cover==='felr'?['felr']:['felr','szef'];['napi','rev','kp'].forEach(function(w){ord.forEach(function(k){if(B[w]>=0)return;var tk=Math.min(-B[w],Math.max(0,B[k]));if(tk>0){B[k]-=tk;B[w]+=tk;r.cov[k]=(r.cov[k]||0)+tk}})});
+    r.cov={};var ord=S.set.cover==='none'?[]:S.set.cover==='felr'?['felr']:['felr','szef'];['napi','rev','kp'].forEach(function(w){(w==='kp'&&S.set.cover!=='none'&&S.set.kpCov!=='same'?['szef','felr']:ord).forEach(function(k){if(B[w]>=0)return;var tk=Math.min(-B[w],Math.max(0,B[k]));if(tk>0){B[k]-=tk;B[w]+=tk;r.cov[k]=(r.cov[k]||0)+tk}})});
     r.net=r.inc+r.oneIn-r.fix-r.one;r.B=bkObj(function(k){return B[k]});r.end=bkSum(B);tol+=r.tol;r.lo=r.end-tol;r.hi=r.end+tol;r.ctol=tol;out.push(r)}
   return out}
 function monthlyAvg(it){if(it.kind==='one'||it.kind==='opt'||(it.kind==='xfer'&&it.once))return 0;return baseAmt(it,now0())/(+it.freq||1)}
@@ -819,7 +819,7 @@ function openMonth(m){var F=forecast(Math.max(S.set.hor||12,mdiff(now0(),m)+1)),
   if(m===now&&S.bal.upd)h+=sinceCard(true);
   h+='<div class="lab">Összesítés</div>';
   h+='<div class="mgrid"><div><span class="mut">Bevétel</span><b class="g">+'+fmtNum(Math.round(r.inc+r.oneIn))+'</b></div><div><span class="mut">Fix</span><b class="r">−'+fmtNum(Math.round(r.fix))+'</b></div><div><span class="mut">Egyedi</span><b class="'+(r.one?'r':'')+'">'+(r.one?'−':'')+fmtNum(Math.round(r.one))+'</b></div><div><span class="mut">Hónap végén</span><b>'+fmtNum(Math.round(r.end))+'</b></div></div>';
-  h+='<div class="mgrid g4">'+BKS.map(function(k){return '<div><span class="mut">'+BK[k]+'</span><b>'+fmtK(r.B[k])+'</b></div>'}).join('')+'</div>'+((r.cov.felr||r.cov.szef)?'<span class="sm" style="font-weight:600">⚠️ A napi / Revolut / készpénz nem fedezte a kiadásokat: '+(r.cov.felr?fmtNum(Math.round(r.cov.felr))+' Ft a félretettből':'')+(r.cov.felr&&r.cov.szef?' és ':'')+(r.cov.szef?fmtNum(Math.round(r.cov.szef))+' Ft a széfből':'')+' pótolva.</span>':'')+'<div class="lab">Ha a napi, a Revolut vagy a készpénz elfogy, honnan pótolja?<div class="seg"><button data-cover="felr-szef" aria-pressed="'+(S.set.cover==='felr-szef')+'">🐷→🔐 Félretett, majd széf</button><button data-cover="felr" aria-pressed="'+(S.set.cover==='felr')+'">🐷 Csak félretett</button><button data-cover="none" aria-pressed="'+(S.set.cover==='none')+'">🚫 Sehonnan</button></div></div>'+(r.xf?'<span class="sm mut" style="font-weight:500">🔀 Átvezetés ebben a hónapban: '+fmtNum(Math.round(r.xf))+' Ft (a teljes vagyont nem változtatja).</span>':'');
+  h+='<div class="mgrid g4">'+BKS.map(function(k){return '<div><span class="mut">'+BK[k]+'</span><b>'+fmtK(r.B[k])+'</b></div>'}).join('')+'</div>'+((r.cov.felr||r.cov.szef)?'<span class="sm" style="font-weight:600">⚠️ A napi / Revolut / készpénz nem fedezte a kiadásokat: '+(r.cov.felr?fmtNum(Math.round(r.cov.felr))+' Ft a félretettből':'')+(r.cov.felr&&r.cov.szef?' és ':'')+(r.cov.szef?fmtNum(Math.round(r.cov.szef))+' Ft a széfből':'')+' pótolva.</span>':'')+'<div class="lab">Ha a napi, a Revolut vagy a készpénz elfogy, honnan pótolja?<div class="seg"><button data-cover="felr-szef" aria-pressed="'+(S.set.cover==='felr-szef')+'">🐷→🔐 Félretett, majd széf</button><button data-cover="felr" aria-pressed="'+(S.set.cover==='felr')+'">🐷 Csak félretett</button><button data-cover="none" aria-pressed="'+(S.set.cover==='none')+'">🚫 Sehonnan</button></div>'+(S.set.cover!=='none'?'<span class="sm mut" style="font-weight:600">💵 Ha a készpénz fogy el:</span><div class="seg"><button data-kpcov="szef" aria-pressed="'+(S.set.kpCov!=='same')+'">🔐 Széfből (majd félretett)</button><button data-kpcov="same" aria-pressed="'+(S.set.kpCov==='same')+'">Mint a többinél</button></div>':'')+'</div>'+(r.xf?'<span class="sm mut" style="font-weight:500">🔀 Átvezetés ebben a hónapban: '+fmtNum(Math.round(r.xf))+' Ft (a teljes vagyont nem változtatja).</span>':'');
   if(m===now)h+='<span class="sm mut" style="font-weight:500">Pipáld ki, ami ebben a hónapban már kifizetve / megjött: az már benne van a mostani egyenlegben, ezért nem vonja le újra. A következő hónapokban minden tétellel simán számol.</span>';
   var txs=S.tx.filter(function(x){return txMonth(x)===m||(x.past&&mk(new Date(x.t))===m)}).sort(function(a,b){return b.t-a.t});
   var TV=S.set.txv||'list';h+='<div class="row" style="margin-top:6px"><b>🧾 Könyvelések ('+txs.filter(function(x){return !txHid(x)}).length+')</b><span class="seg txvs"><button data-txv="list" aria-pressed="'+(TV==='list')+'">☰ Lista</button><button data-txv="table" aria-pressed="'+(TV==='table')+'">▦ Táblázat</button></span></div>';
@@ -1673,6 +1673,7 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-sordreset')){S.set.statOrd=null;save();openStOrd();render();return}
   if(d.stm){var cur=STM||now0(),nx=madd(cur,+d.stm);if(mdiff(nx,now0())<0)return;STM=nx===now0()?null:nx;render();return}
   if(d.gapset!=null){S.set.gap=d.gapset==='1';save();balPrev();return}
+  if(d.kpcov){S.set.kpCov=d.kpcov;save();if(UI&&UI.month){UI.keep=1;openMonth(UI.month)}else render();return}
   if(d.cover){S.set.cover=d.cover;save();if(UI&&UI.month){UI.keep=1;openMonth(UI.month)}return}
   if(d.hor){S.set.hor=+d.hor;save();render();return}
   if(d.balc){if(!S.bal.upd)openBal(d.balc);else openBalAct(d.balc);return}
