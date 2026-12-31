@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.26.3';
-var APP_CHG=[['8.26.3','⏰ A „több mint 2 hete esedékes” jelzésnél a 👀 Megmutatom lenyitja a „még hátra” részt, odagörget és felvillantja a tételeket; a 📅 Hónap a hónapnézetben teszi ugyanezt']];
+var APP_V='8.26.4';
+var APP_CHG=[['8.26.4','✅ Ha olyan tételt pipálsz ki, ami még a kasszák utolsó frissítése előtt volt esedékes, rákérdez: benne van-e már az egyenlegben (akkor csak kipipálja, nem vonja le újra), vagy most vonja le']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1436,7 +1436,7 @@ var OKB='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" dat
 function ask(title,text,okLabel,cb,danger){UI={ask:cb};openSheet('<div class="ph"><b>'+esc(title)+'</b></div><p style="margin:0">'+text+'</p><button class="go" id="bAskOk"'+(danger?' style="background:#C0392B;color:#fff"':'')+'>'+esc(okLabel)+'</button><button class="sec" data-close>✖️ Mégse</button>')}
 function closeSheet(){$("sheet").hidden=true;$('sheet').classList.remove('srtop');bodyLock(false);$('sheet').style.top='';$('sheet').style.height='';$('pane').classList.remove('srtyping');$('pane').style.height='';$('pane').style.maxHeight='';UI=null;BAL1=null;CE=null;CRET=null;TE=null;LE=null;RG=null;render()}
 
-var HPX='',HPO={},WAV0=0,BASEO=false,AFTO=false,PENDO=false;document.addEventListener('toggle',function(e){var t=e.target;if(!t)return;if(t.id==='pendd')PENDO=t.open;if(t.id==='hpd1')HPO[1]=t.open;if(t.id==='hpd2')HPO[2]=t.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='aftd')AFTO=e.target.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='based')BASEO=e.target.open},true);
+var PINQ=null,PINSK={},HPX='',HPO={},WAV0=0,BASEO=false,AFTO=false,PENDO=false;document.addEventListener('toggle',function(e){var t=e.target;if(!t)return;if(t.id==='pendd')PENDO=t.open;if(t.id==='hpd1')HPO[1]=t.open;if(t.id==='hpd2')HPO[2]=t.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='aftd')AFTO=e.target.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='based')BASEO=e.target.open},true);
 function baseCard(full){var md=S.set.basem||'m',td=new Date(),T;if(md==='m')T=cycStart(now0()).getTime();else if(md==='w')T=new Date(td.getFullYear(),td.getMonth(),td.getDate()-6).getTime();else if(md==='u')T=S.bal.upd||0;else T=0;
   var E=expectedNow(),rows=[],MV=[],any=false;
   BKS.forEach(function(k){var L=bhEvents(k),bef=L.filter(function(e){return e.t<T}),In=L.filter(function(e){return e.t>=T}),st=bef.length?bef[bef.length-1].after:(In.length?(In[0].set!=null?In[0].set:In[0].after-In[0].v):E[k]);if(md==='f'){var fs=L.filter(function(e){return e.set!=null&&e.set!==0})[0];st=fs?fs.set:st;In=fs?L.filter(function(e){return e.t>fs.t}):In}
@@ -1774,11 +1774,15 @@ document.addEventListener('click',function(e){
   if(d.incyes!=null&&INCQ){var iq=INCQ,iti=item(iq.id),v=INCQ.v!=null?INCQ.v:Math.round(toNum($('ia_amt').value)||0);if(!v){toast('Írd be az összeget');return}if(!INCQ.pre){var PL=incPrePend(iq.m);if(PL.length){INCQ.v=v;INCQ.pre=1;openIncPre(PL,iq.m);return}}if(v!==Math.round(amtIn(iti,iq.m))||iti.approx){S.ov[iq.m]=S.ov[iq.m]||{};S.ov[iq.m][iq.id]=v}S.paid[iq.m]=S.paid[iq.m]||{};S.paid[iq.m][iq.id]=Date.now();save();INCQ=null;var rm=INCQ_RET;INCQ_RET=null;if(iq.pre)closeAllSheets();else closeSheet();if(rm){UI={month:rm,keep:1};openMonth(rm)}else render();toast('💰 '+BK[iti.acc||'napi']+' +'+fmtNum(v)+' Ft');setTimeout(incAuto,600);return}
   if(d.incno!=null&&INCQ){S.set.incAsk=S.set.incAsk||{};S.set.incAsk[INCQ.id+'@'+INCQ.m]=dayStr(new Date());save();INCQ=null;var rm2=INCQ_RET;INCQ_RET=null;closeSheet();if(rm2){UI={month:rm2,keep:1};openMonth(rm2)}else render();setTimeout(incAuto,600);return}
   if(d.incopen){var pp=d.incopen.split('@');openIncAsk(item(pp[0]),pp[1],false);return}
+  if((t.hasAttribute('data-pinb')||t.hasAttribute('data-pnow'))&&PINQ){var q=PINQ,qi=item(q.id);PINQ=null;closeSheet();if(q.mo){UI={month:q.mo,keep:1};openMonth(q.mo)}
+    if(t.hasAttribute('data-pinb')){if(qi.kind==='opt')qi.on=true;S.paid[q.m]=S.paid[q.m]||{};S.paid[q.m][q.id]=(+S.bal.upd||Date.now())-1000;save();if(q.mo){UI={month:q.mo,keep:1};openMonth(q.mo)}else render();toast('✓ Kipipálva (már benne volt az egyenlegben): '+qi.name,'Visszavonás',function(){S.paid[q.m][q.id]=false;save();if(q.mo&&!$('sheet').hidden){UI={month:q.mo,keep:1};openMonth(q.mo)}else render()});return}
+    PINSK[q.id+'@'+q.m]=1;var fb=document.createElement('button');fb.setAttribute('data-pay',q.id);fb.setAttribute('data-pm',q.m);fb.hidden=true;document.body.appendChild(fb);fb.click();fb.remove();delete PINSK[q.id+'@'+q.m];return}
   if(d.pay){var m=d.pm,pid=d.pay,it=item(pid),inSheet=!$('sheet').hidden&&UI&&UI.month,mo=inSheet?UI.month:null;S.paid[m]=S.paid[m]||{};
     var redraw=function(op){if(mo){UI={month:mo,keep:1,openPaid:op};openMonth(mo)}else render()};
     if(isPaid(it,m)){var dt=t.closest('details'),op=!!(dt&&dt.open);ask('Pipa levétele','Leveszed a pipát erről: „'+esc(it.name)+'”? Akkor újra hátralévőként számol vele ebben a hónapban.','Levétel',function(){S.paid[m][pid]=false;save();redraw(op);toast('Visszaállítva: még hátravan')});return}
     if((it.kind==='opt'||it.needAcc)&&!it.acc){ACP={id:pid,m:m,mo:mo};openAccPick(it);return}
     if(mdiff(m,now0())>0&&it.kind!=='inc'){openPayDate(it,m,mo);return}
+    var upd0=+S.bal.upd||0;if(upd0&&it.day&&mdiff(m,now0())<=0&&!PINSK[pid+'@'+m]&&payDue(it,m).getTime()<new Date(upd0).setHours(0,0,0,0)){PINQ={id:pid,m:m,mo:mo};var inc0=sign(it)>0;openSheet('<div class="ph">'+(inc0?'💰':'🧾')+' '+esc(it.name)+'</div><p class="sm">Ez '+mlabel(m)+' '+it.day+'-'+(function(n){var u=n%10,t=n%100;return u===1&&t!==11?'jén':(u===2||u===3||u===6||u===8||t===10||t===20||t===30)&&!(n===1)?'án':'én'})(+it.day)+' volt esedékes, a kasszák utolsó frissítése pedig: <b>'+ago(upd0)+'</b>. Benne van már az akkor beírt egyenlegben?</p><button class="go" data-pinb>✅ Igen, már '+(inc0?'hozzáadódott':'levonódott')+' – csak pipáld ki</button><button class="sec" data-pnow>'+(inc0?'➕ Nem, most adja hozzá':'➖ Nem, most vonja le')+'</button>');return}
     if(it.approx&&it.kind!=='inc'&&it.kind!=='xfer'&&!spent(pid,m)){openApxAsk(it,m,mo);return}
     var fa0=Math.max(0,amtIn(it,m)-spent(pid,m)-subsPaidAmt(it,m));if(m===now0()&&fundChk(it,m,fa0)){openFundAsk({id:pid,m:m,mo:mo,a:fa0,acc:it.kind==='xfer'?(it.src||'napi'):accOf(it,m)});return}
     if(it.kind==='opt')it.on=true;S.paid[m][pid]=Date.now();save();redraw(false);toast('✓ Kipipálva: '+it.name,'Visszavonás',function(){S.paid[m][pid]=false;save();if(mo&&!$('sheet').hidden)redraw(false);else render()});return}
