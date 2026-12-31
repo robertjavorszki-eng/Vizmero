@@ -525,7 +525,7 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 .subs{display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}.subr{display:flex;gap:6px;align-items:center}.subr .tx{margin:0}.subr .tx:first-child{flex:1.4;min-width:0}.subr .tx.num{flex:1;min-width:0}.sdel{all:unset;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mut);background:var(--soft);cursor:pointer;flex:none}.kseg button{flex:1 1 30%}
 .mgrid.g3{grid-template-columns:1fr 1fr 1fr;margin-top:8px}.mgrid.g3 b{font-size:16px}
 .it .v.vx{color:var(--acc)}.it .v{flex:none;max-width:48%;overflow:hidden;text-overflow:ellipsis}.it.off .itb{opacity:.55}
-.sw{all:unset;box-sizing:border-box;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}.sw[aria-pressed="true"]{background:var(--acc)}.sw[aria-pressed="true"] i{left:21px}
+.sw{all:unset;box-sizing:border-box;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}.sw[aria-pressed="true"]{background:var(--acc)}.sw[aria-pressed="true"] i{left:21px}.sw i::after{display:none!important}.sw[aria-pressed="true"] i{background:#fff!important}.sw{padding:0!important;gap:0!important;border:0!important}
 .chip.p{background:color-mix(in srgb,#8B6CEF 18%,var(--card));color:#5B3FC4}[data-mode="dark"] .chip.p{color:#C4B5FD}
 .dnut{display:flex;align-items:center;gap:14px;margin:6px 0}.lg{flex:1;min-width:0}.lg div{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin:3px 0}.lg i{width:10px;height:10px;border-radius:3px;flex:none}.lg b{margin-left:auto;font-variant-numeric:tabular-nums}
 .meter{height:10px;border-radius:6px;background:color-mix(in srgb,#1F8A5B 25%,var(--soft));overflow:hidden;margin:6px 0 2px}.meter span{display:block;height:100%;background:#E0A33A;border-radius:6px}
@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.14.1';
-var APP_CHG=[['8.14.1','Múltbeli költés levonással: ha a dátum az utolsó egyenleg-frissítés előtti (pl. tegnap), megkérdezi, benne volt-e már az egyenlegben – ha nem, levonja. Új „Tegnap” gomb a dátumnál. (Benne: előre felvett költés automatikus levonása.)']];
+var APP_V='8.14.2';
+var APP_CHG=[['8.14.2','Javítva: az opcionális tételek kapcsolója bekapcsolva is rendesen néz ki (Tételek és Terv fül). (Benne: múltbeli költés levonással, előre felvett költés automatikus levonása.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
