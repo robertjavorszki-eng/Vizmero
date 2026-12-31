@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.27.3';
-var APP_CHG=[['8.27.3','🔁 Ismétlődő költések átlaga: összeg szerinti színezés (narancs → piros), arányos sáv a tétel alatt, Σ összesen sor, ⬆ jel ha a hónapban már több az átlagnál, és az oszlopfejlécre koppintva rendezhető (újra koppintva megfordul, harmadszorra visszaáll)']];
+var APP_V='8.27.4';
+var APP_CHG=[['8.27.4','⏳ Új gyakoriság az ismétlődő tételeknél: Kétévente (pl. műszaki vizsga) – a „Mikortól” hónaptól számítva minden második évben jelenik meg']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -655,7 +655,7 @@ if(S.set.rand){(function(){var all=FVTH.concat(MONTHLY.map(function(x){return x[
 applyTheme();
 
 // ---------- számítás ----------
-var FREQ=[[1,'Havonta'],[2,'Kéthavonta'],[3,'Negyedévente'],[6,'Félévente'],[12,'Évente']],FQI={1:'🗓️',2:'2️⃣',3:'📊',6:'🌗',12:'🎆'};
+var FREQ=[[1,'Havonta'],[2,'Kéthavonta'],[3,'Negyedévente'],[6,'Félévente'],[12,'Évente'],[24,'Kétévente']],FQI={1:'🗓️',2:'2️⃣',3:'📊',6:'🌗',12:'🎆',24:'⏳'};
 function occurs(it,m){if(it.kind==='one'||it.kind==='opt'||(it.kind==='xfer'&&it.once))return it.month===m;var m0=m;m=calOf(it,m0);if(!m)return false;var st=it.from||mk(new Date(it.cre||Date.now()));if(mdiff(st,m)<0)return false;if(it.to&&mdiff(m,it.to)<0)return false;if(it.skipM&&it.skipM.indexOf(+m.slice(5))>=0)return false;var f=+it.freq||1;return mdiff(st,m)%f===0}
 function baseAmt(it,m){var a=+it.amt||0;(it.chg||[]).forEach(function(c){if(c.from&&mdiff(c.from,m)>=0)a=+c.amt||0});return a}
 function amtIn(it,m){var o=S.ov[m];if(o&&o[it.id]!=null)return +o[it.id];return baseAmt(it,m)}
