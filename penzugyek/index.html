@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.20.3';
-var APP_CHG=[['8.20.3','Kinyit / Becsuk / Sorrend gombok egy sorban, kompaktan. (Benne: kompakt gombok, húzásos szekció-rendezés.)']];
+var APP_V='8.20.4';
+var APP_CHG=[['8.20.4','Javítva: az opcionális tételek kapcsolgatásakor (pl. a hónap nézet fánkjánál) már nem görgeti el az ablakot – a kapcsoló a helyén marad. (Benne: egysoros Kinyit/Becsuk/Sorrend.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1677,7 +1677,7 @@ document.addEventListener('click',function(e){
   if(d.newone){openItem(newItem('one',d.newone),true);return}
   if(d.newopt){openItem(newItem('opt',d.newopt),true);return}
   if(d.newxf){openItem(newItem('xfer',d.newxf),true);return}
-  if(d.opton){var io=item(d.opton);if(io){io.on=!io.on;save();var ins=!$('sheet').hidden&&UI&&UI.month;if(ins){UI.keep=1;openMonth(UI.month)}else render();toast(io.on?'Beleszámolva a tervbe':'Kivéve a tervből')}return}
+  if(d.opton){var io=item(d.opton);if(io){io.on=!io.on;save();var ins=!$('sheet').hidden&&UI&&UI.month,rgk0=t.closest('[data-rgk]'),sel0='[data-opton="'+d.opton+'"]'+'',ctx0=rgk0?'[data-rgk="'+rgk0.getAttribute('data-rgk')+'"] ':'',top0=t.getBoundingClientRect().top;if(ins){UI.keep=1;openMonth(UI.month)}else render();(function fix(n){var e=document.querySelector((ins?'#pane ':'#main ')+ctx0+sel0)||document.querySelector((ins?'#pane ':'#main ')+sel0);if(!e)return;var dy=e.getBoundingClientRect().top-top0;if(Math.abs(dy)>1){if(ins)$('pane').scrollTop+=dy;else window.scrollBy(0,dy)}if(n)requestAnimationFrame(function(){fix(n-1)})})(3);toast(io.on?'Beleszámolva a tervbe':'Kivéve a tervből')}return}
   if(t.hasAttribute('data-log')){openLog();return}
   if(d.logset!=null){S.set.log=d.logset==='1';save();openLog();return}
   if(d.logdel){var ti=+d.logdel;ask('Bejegyzés törlése','Törlöd ezt a napló-bejegyzést? (Az egyenlegeidet nem változtatja.)','🗑️ Törlés',function(){S.hist=S.hist.filter(function(e){return e.t!==ti});save();openLog()},true);return}
