@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.16';
-var APP_CHG=[['8.16','„Kb.” tételek pipálásakor rákérdez, pontosan mennyi volt, és ebből tanul: a következő hónapokat az utolsó (max 3) tényleges összeg átlagával tervezi (📈 jelzéssel). (Benne: tételek rendezés, kereső, másolat/törlés, változásnapló.)']];
+var APP_V='8.16.1';
+var APP_CHG=[['8.16.1','Javítva: új tételnél a név mezőre koppintva a javaslatlista már nem takarja el a név mezőt (a fejléc alatt marad látható). (Benne: „kb.” tételek pontos összege pipáláskor, tanulás.)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1337,7 +1337,7 @@ function tlSug(){var i=$('t_label'),b=$('tlsug');if(!i||!b||!TE)return;$('t_lic'
   var exact=!q||S.labels.some(function(l){return fold(l.name)===q});
   b.innerHTML='<div class="sgh"><span>Címkék · a legtöbbet használtak elöl</span><button class="sgx" data-tledit aria-label="Címkék szerkesztése">✎</button><button class="sgx" data-tlx aria-label="Lista bezárása">✕</button></div><div class="sgb">'+(q&&!exact?'<button class="sgi" data-tlnew><span class="e">＋</span><span class="t">Új címke: „'+esc(i.value.trim())+'”<small>ikont választhatsz hozzá</small></span></button>':'')+a.map(function(l){return '<div class="sgr"><button class="sgi" data-tlpick="'+esc(l.name)+'"><span class="e">'+l.ic+'</span><span class="t">'+esc(l.name)+(used[fold(l.name)]?'<small>'+used[fold(l.name)]+'× használva'+(TE.x.item?' ennél':'')+'</small>':all[fold(l.name)]?'<small>'+all[fold(l.name)]+'× használva</small>':'')+'</span></button><button class="sgc" data-tlcopy="'+esc(l.name)+'" aria-label="Másolat ebből">📄</button></div>'}).join('')+'<button class="sgi" data-tledit><span class="e">✎</span><span class="t">Címkék szerkesztése…</span></button></div>';fitSug('t_label','tlsug')}
 function fitSug(inpId,boxId){var i=$(inpId),b=$(boxId),pn=$('pane');if(!i||!b||!b.firstChild||!pn)return;var vv=window.visualViewport;
-  var ir=i.getBoundingClientRect(),pr=pn.getBoundingClientRect(),want=Math.max(pr.top,vv?vv.offsetTop:0)+12;if(ir.top>want+4)pn.scrollTop+=ir.top-want;
+  var ph=pn.querySelector('.ph'),phb=ph?ph.getBoundingClientRect().bottom:0,lb=i.closest('label'),ir=(lb||i).getBoundingClientRect(),pr=pn.getBoundingClientRect(),want=Math.max(pr.top,vv?vv.offsetTop:0,phb)+8;if(Math.abs(ir.top-want)>4)pn.scrollTop+=ir.top-want;
   setTimeout(function(){var sb=b.querySelector('.sgb');if(!sb)return;var top=sb.getBoundingClientRect().top,vb=window.visualViewport?visualViewport.offsetTop+visualViewport.height:innerHeight;sb.style.maxHeight=Math.max(140,Math.min(320,vb-top-14))+'px'},60)}
 function openLabels(){var h='<div class="ph"><b>🏷️ Címkék</b>'+XI+'</div><span class="sm mut" style="font-weight:500">A „Mi volt pontosan?” címkéi. Koppints egyre az átnevezéshez, ikoncseréhez.</span>'+S.labels.map(function(l,i){return '<div class="it"><button class="itb" data-lbe="'+i+'"><span class="e">'+l.ic+'</span><span class="t"><b>'+esc(l.name)+'</b></span><span class="v mut">✎</span></button></div>'}).join('')+'<button class="go" data-lbe="-1">🏷️ Új címke</button><button class="sec" data-lbback>↩️ Vissza a könyveléshez</button>';openSheet(h)}
 var LE=null;
@@ -1524,7 +1524,7 @@ function sugg(){var i=$('i_name'),b=$('sugg');if(!i||!b)return;var q=fold(i.valu
   a=a.filter(function(x){var k=fold(x.n);return q?(k.indexOf(q)>=0&&k!==q):true}).sort(function(x,y){return (y.it?1:0)-(x.it?1:0)||x.n.localeCompare(y.n,'hu')}).slice(0,12);
   if(SGX||document.activeElement!==i||!a.length){b.innerHTML='';return}
   b.innerHTML='<div class="sgh"><span>'+(a.some(function(x){return x.it})?'Korábbi tételek és javaslatok':'Javaslatok')+'</span><button class="sgx" data-sgx aria-label="Lista bezárása">✕</button></div><div class="sgb">'+a.map(function(x){var gc=x.it?cat(x.it.cat):cat(guessCat(x.n)||'egyeb');return '<button class="sgi" data-sg="'+esc(x.n)+'"'+(x.it?' data-sgi="'+x.it.id+'"':'')+'><span class="e">'+gc.ic+'</span><span class="t">'+esc(x.n)+(x.it?'<small>már felvett · '+fmtNum(baseAmt(x.it,now0()))+' Ft</small>':'')+'</span></button>'}).join('')+'</div>';fitSug('i_name','sugg')}
-var SGX=false;
+var SGX=false;if(window.visualViewport){var SGT=null;visualViewport.addEventListener('resize',function(){clearTimeout(SGT);SGT=setTimeout(function(){var b=$('sugg');if(b&&b.firstChild&&document.activeElement&&document.activeElement.id==='i_name')fitSug('i_name','sugg')},120)})}
 function guessCat(n){var k=fold(n);var R=[[/netflix|spotify|youtube|icloud|disney|hbo|tev|elofiz|digi|telekom|yettel|vodafone|telefon|internet/,'elofiz'],[/tank|benzin|diesel|auto|szerviz|gumi|matrica|parkol/,'auto'],[/kgfb|casco|biztosit/,'biztos'],[/aram|gaz|viz|rezsi|kozos/,'rezsi'],[/hitel|lakber|alberlet|torleszt/,'lakas'],[/bevasar|etel|aldi|lidl|tesco|spar|penny/,'etel'],[/iskol|zsebpenz|ovi|edzes \(gyerek\)|tabor/,'gyerek'],[/fizet|potlek|ber|jutalom|bonusz/,'fizu'],[/ajandek|szuletes|karacsony/,'ajandek'],[/nyaral|mozi|etterem|utaz|szallas/,'szorak']];for(var i=0;i<R.length;i++)if(R[i][0].test(k))return R[i][1];return null}
 
 document.addEventListener('click',function(e){
