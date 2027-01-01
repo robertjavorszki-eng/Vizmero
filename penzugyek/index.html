@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.31.1';
-var APP_CHG=[['8.31.1','🤔 Mennyi fér bele?: a mozgástér mostantól a teljes vagyon (minden kassza együtt) hónap közbeni mélypontjából számol, nem csak a Napiból; ⚠️ = a biztonsági tartalékba nyúlna']];
+var APP_V='8.31.2';
+var APP_CHG=[['8.31.2','📌 Ismétlődő könyvelt költésnél (Tételek → Ismétlődő → rákoppintva): új gomb „Átállítás fix havi kb. tételre (nap nélkül)” – az átlaggal fix tétel lesz belőle, a korábbi könyvelések megmaradnak']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -870,7 +870,7 @@ function renderRecG(g){g=g||recGroups().filter(function(x){return x.k===RG.k})[0
   h+='<div class="lab">Elsősorban melyik kasszából fizeted?<div class="seg wrapseg">'+['napi','rev','kp','hk','felr','szef'].map(function(k){return '<button data-gsrc="'+k+'" aria-pressed="'+(RG.src===k)+'">'+BK[k]+'</button>'}).join('')+'</div><span class="sm mut" style="font-weight:500">A tervben ebből a kasszából vonja le az átlagot, és az új könyvelés is ezzel indul.</span></div>';
   h+='<label class="lab">Meddig ismétlődik? <small class="mut">(üresen: nincs vége, folyamatosan számol vele)</small><input class="tx" type="month" id="g_to" value="'+esc(RG.to)+'"></label>';
   h+='<div class="lab">Mely hónapokban NEM?<div class="mchips">'+MN.map(function(n,i){return '<button class="chip" data-gskip="'+(i+1)+'" aria-pressed="'+(RG.skip.indexOf(i+1)>=0)+'">'+n.slice(0,3)+'</button>'}).join('')+'</div></div>';
-  h+='<button class="go" data-gsave>💾 Mentés</button><button class="sec" data-gstop>⏹️ Leállítás ettől a hónaptól</button><button class="sec" data-gunrec>1️⃣ Mégsem ismétlődő (kiveszi a tervből)</button>'+OKB;openSheet(h)}
+  h+='<button class="go" data-gsave>💾 Mentés</button><button class="sec" data-g2fix>📌 Átállítás fix havi kb. tételre (nap nélkül)</button><button class="sec" data-gstop>⏹️ Leállítás ettől a hónaptól</button><button class="sec" data-gunrec>1️⃣ Mégsem ismétlődő (kiveszi a tervből)</button>'+OKB;openSheet(h)}
 function rgClick(t,d){if(d.recg){openRecG(d.recg);return true}if(!RG)return false;
   if(d.gsrc){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RG.src=d.gsrc;renderRecG();return true}
   if(d.gskip){RG.name=$('g_name').value;RG.to=$('g_to').value||'';var v=+d.gskip,i=RG.skip.indexOf(v);if(i>=0)RG.skip.splice(i,1);else RG.skip.push(v);renderRecG();return true}
@@ -878,6 +878,8 @@ function rgClick(t,d){if(d.recg){openRecG(d.recg);return true}if(!RG)return fals
     if(nn&&key.indexOf('l:')===0&&fold(nn)!==key.slice(2)){var oldL=null;S.tx.forEach(function(x){if(!x.item&&recKey(x)===key){oldL=oldL||x.label;x.label=nn}});var lb=S.labels.filter(function(l){return oldL&&l.name===oldL})[0],ex=S.labels.some(function(l){return fold(l.name)===fold(nn)});if(lb&&!ex)lb.name=nn;else if(!ex)S.labels.push({name:nn,ic:lb?lb.ic:'🏷️'});delete S.recSet[key];key='l:'+fold(nn)}
     else if(nn&&key.indexOf('l:')===0){S.tx.forEach(function(x){if(!x.item&&recKey(x)===key)x.label=nn})}
     S.recSet[key]={to:RG.to,skip:RG.skip,src:RG.src};save();RG=null;closeSheet();toast('Mentve – a terv ehhez igazodik');return true}
+  if(t.hasAttribute('data-g2fix')){var g2=recGroups().filter(function(x){return x.k===RG.k})[0];if(!g2)return true;var nw=now0(),fm=g2.ms[nw]?madd(nw,1):nw,nm=(document.getElementById('g_name')||{}).value||g2.x.label||'Egyéb',av=Math.round((g2.avg||+g2.x.amt||0)/100)*100,k2=RG.k,src=RG.src,sk=RG.skip.slice();
+    ask('Átállítás fix tételre','„'+esc(nm)+'” mostantól <b>havi fix, kb. '+fmtNum(av)+' Ft</b> tétel lesz, nap nélkül, <b>'+mlabel(fm)+(/(szeptember|október|november|december)$/.test(mlabel(fm))?'től':'tól')+'</b>'+(g2.ms[nw]?' (ebben a hónapban már van könyvelés, ezért a következőtől)':'')+'. Az ismétlődő átlagot a terv ettől kezdve nem számolja külön, a korábbi könyvelések megmaradnak. Utána megnyitom a tételt, hogy átírhasd, ami más.','📌 Átállítás',function(){var it={id:uid(),cre:Date.now(),kind:'fix',name:nm,amt:av,approx:true,cat:guessCat(nm)||'egyeb',from:fm,acc:src||'napi',note:'',freq:1};if(sk.length)it.skipM=sk.slice();S.items.push(it);S.recSet[k2]={to:madd(nw,-1),skip:sk,src:src};RG=null;save();closeSheet();render();toast('📌 Fix tétel lett: '+nm);setTimeout(function(){openItem(it,false)},250)});return true}
   if(t.hasAttribute('data-gstop')){S.recSet[RG.k]={to:madd(now0(),-1),skip:RG.skip,src:RG.src};save();RG=null;closeSheet();toast('Leállítva: a következő hónapoktól nem számol vele');return true}
   if(t.hasAttribute('data-gunrec')){var k=RG.k;ask('Mégsem ismétlődő','Az összes ilyen könyvelést egyszerinek jelöli, így a terv nem számol vele a jövőben. A könyvelések megmaradnak.','1️⃣ Igen',function(){S.tx.forEach(function(x){if(x.rec&&recKey(x)===k)x.rec=false});delete S.recSet[k];RG=null;save();render()},true);return true}
   return false}
