@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.32';
-var APP_CHG=[['8.32','📅 Terv fül → 🤔 Mi lenne, ha…: új havi sáv – a következő 12 hónapra megmutatja, mennyi fér bele opcionálisakra (teljes vagyon, a tartalék felett); hónapra koppintva részletek, opcionális tétel nélkül is. 💡 A javasolt tartaléknál egy hiányos hónap (pl. 2026. december) kihagyható']];
+var APP_V='8.32.1';
+var APP_CHG=[['8.32.1','🤔 Tételek → Opcionális fülön is: „📅 Havonta ennyi fér bele” rács és a „Mennyi fér bele?” kártya (lámpák, legkorábbi hónap, biztonsági tartalék)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -901,7 +901,7 @@ function vItems(){var t=S.set.itab;if(t==='rec')return vRec();var CT=ctab(t);if(
   var nh=a.filter(isHid).length;a=a.filter(function(it){return !isHid(it)});if(a.length>1)h+='<div class="isort"><span class="mut sm">Rendezés:</span>'+[['n','Név'],['a','Összeg'],['d','Nap']].map(function(o){var on=SO.k===o[0];return '<button class="chip" data-isort="'+o[0]+'" aria-pressed="'+on+'">'+o[1]+(on?(SO.d>0?' ▾':' ▴'):'')+'</button>'}).join('')+'</div>';
   var cm='';a.forEach(function(it){if((t==='one'||t==='opt')&&it.month!==cm){cm=it.month;h+='<div class="lab">'+mlabel(cm)+'</div>'}h+=itRow(it,null,null,false,true)});
   if(t==='one'){var past=S.items.filter(f).filter(function(it){return mdiff(now,it.month)<0}).length;if(past)h+='<span class="mut">'+past+' korábbi egyedi tétel elrejtve (a statisztikában benne van).</span>'}
-  h+='</div>';if(t==='opt'&&a.length)h+=ringOpt();if(t==='opt'&&a.length)h+='<div class="card"><b>🤔 Mi lenne, ha…</b>'+whatIf6(a,a.filter(function(it){return it.on}))+'</div>';return h}
+  h+='</div>';if(t==='opt')h+='<div class="card">'+ofPlan()+'</div>';if(t==='opt'&&a.length)h+=ringOpt();if(t==='opt'&&a.length)h+='<div class="card"><b>🤔 Mi lenne, ha…</b>'+whatIf6(a,a.filter(function(it){return it.on}))+'</div>';return h}
 function donut(parts){var tot=parts.reduce(function(a,p){return a+p.v},0)||1,a0=0,R=52,C=2*Math.PI*R,cols=['#1F8A5B','#E0A33A','#4F8EF7','#8B6CEF','#E8857E','#3CC4B4','#F2C94C','#C2413A','#9BB0A2','#B86BD8'];
   var s='<svg viewBox="0 0 140 140" width="132" height="132" aria-hidden="true"><circle cx="70" cy="70" r="'+R+'" fill="none" stroke="var(--soft)" stroke-width="22"/>';
   parts.forEach(function(p,i){var L=p.v/tot*C;p.col=cols[i%cols.length];s+='<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+p.col+'" stroke-width="22" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-a0).toFixed(2)+'" transform="rotate(-90 70 70)"/>';a0+=L});
