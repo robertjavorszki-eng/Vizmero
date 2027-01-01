@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.33.3';
-var APP_CHG=[['8.33.3','🏷️ Ismétlődő költés ablaka: új „Kategória” választó – alapból az, amit az app a címkéből kitalál („auto”); átállítva az adott címke összes könyvelése abba számít (Statisztika, fánkdiagram), a régiek és az újak is']];
+var APP_V='8.33.4';
+var APP_CHG=[['8.33.4','🗂️ Ismétlődő költés ablaka: a Kategória választó végén „🗂️ Új” gomb – új kategóriát hozhatsz létre, mentés után visszavisz, és az új kategória lesz kiválasztva']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -869,7 +869,7 @@ function openRecG(k){var g=recGroups().filter(function(x){return x.k===k})[0];if
 function renderRecG(g){g=g||recGroups().filter(function(x){return x.k===RG.k})[0];var h='<div class="ph"><b>'+lblIc(g.x.label)+' '+esc(g.x.label||'Egyéb')+'</b>'+XI+'</div><span class="mut">'+(g.avg!=null?(g.partial?'Eddig ebben a hónapban: ':'Havi átlag: ')+fmtFt(g.avg):'')+' · '+g.n+' könyvelés</span>';
   h+='<div class="lab">Új könyvelés ebből<div class="bact" style="margin:4px 0 0"><button class="sec fx-out" data-rgnew="now">🧾 Most</button><button class="sec" data-rgnew="past">🕘 Korábbi</button><button class="sec" data-rgnew="pre">⏳ Előre</button></div><span class="sm mut" style="font-weight:500">Ugyanezzel a címkével, kasszával és ismétlődő beállítással indul, az összeg a legutóbbi – csak átírod, ami más.</span></div>';
   h+='<label class="lab">Név <small class="mut">(a címke is átíródik, a korábbi könyveléseknél is)</small><input class="tx" id="g_name" autocomplete="off" value="'+esc(RG.name!=null?RG.name:(g.x.label||''))+'"></label>';
-  if(RG.k.indexOf('l:')===0){var lbn=RG.name!=null?RG.name:(g.x.label||''),au=lblCatAuto(lbn),cc=RG.cat||lblCatOf(lbn);h+='<div class="lab">Kategória<div class="seg wrapseg">'+S.cats.filter(function(c){return c.id!=='fizu'}).map(function(c){return '<button data-gcat="'+c.id+'" aria-pressed="'+(cc===c.id)+'">'+c.ic+' '+esc(c.n||c.name||c.id)+(au===c.id?' <small class="mut">· auto</small>':'')+'</button>'}).join('')+'</div><span class="sm mut" style="font-weight:500">'+(cc===au?'Az app ezt találta ki a címkéből („auto”).':'Mentés után az összes „'+esc(lbn||'Egyéb')+'” könyvelés ide számít – a Statisztikában és a fánkdiagramon is, a régiek és az újak is.')+'</span></div>'}
+  if(RG.k.indexOf('l:')===0){var lbn=RG.name!=null?RG.name:(g.x.label||''),au=lblCatAuto(lbn),cc=RG.cat||lblCatOf(lbn);h+='<div class="lab">Kategória<div class="seg wrapseg">'+S.cats.filter(function(c){return c.id!=='fizu'}).map(function(c){return '<button data-gcat="'+c.id+'" aria-pressed="'+(cc===c.id)+'">'+c.ic+' '+esc(c.n||c.name||c.id)+(au===c.id?' <small class="mut">· auto</small>':'')+'</button>'}).join('')+'<button data-catnew>🗂️ Új</button></div><span class="sm mut" style="font-weight:500">'+(cc===au?'Az app ezt találta ki a címkéből („auto”).':'Mentés után az összes „'+esc(lbn||'Egyéb')+'” könyvelés ide számít – a Statisztikában és a fánkdiagramon is, a régiek és az újak is.')+'</span></div>'}
   h+='<div class="lab">Elsősorban melyik kasszából fizeted?<div class="seg wrapseg">'+['napi','rev','kp','hk','felr','szef'].map(function(k){return '<button data-gsrc="'+k+'" aria-pressed="'+(RG.src===k)+'">'+BK[k]+'</button>'}).join('')+'</div><span class="sm mut" style="font-weight:500">A tervben ebből a kasszából vonja le az átlagot, és az új könyvelés is ezzel indul.</span></div>';
   h+='<label class="lab">Meddig ismétlődik? <small class="mut">(üresen: nincs vége, folyamatosan számol vele)</small><input class="tx" type="month" id="g_to" value="'+esc(RG.to)+'"></label>';
   h+='<div class="lab">Mely hónapokban NEM?<div class="mchips">'+MN.map(function(n,i){return '<button class="chip" data-gskip="'+(i+1)+'" aria-pressed="'+(RG.skip.indexOf(i+1)>=0)+'">'+n.slice(0,3)+'</button>'}).join('')+'</div></div>';
@@ -1619,7 +1619,7 @@ var UI=null;
 var XI='<button class="ib" data-close aria-label="Bezárás"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 var OKB='<div class="row" style="gap:8px;margin-top:6px"><button class="sec" data-totop style="flex:1;margin:0">⬆️ Tetejére</button><button class="go" data-close style="flex:1;margin:0">👍 Rendben</button></div>';
 function ask(title,text,okLabel,cb,danger){UI={ask:cb};openSheet('<div class="ph"><b>'+esc(title)+'</b></div><p style="margin:0">'+text+'</p><button class="go" id="bAskOk"'+(danger?' style="background:#C0392B;color:#fff"':'')+'>'+esc(okLabel)+'</button><button class="sec" data-close>✖️ Mégse</button>')}
-function closeSheet(){$("sheet").hidden=true;$('sheet').classList.remove('srtop');bodyLock(false);$('sheet').style.top='';$('sheet').style.height='';$('pane').classList.remove('srtyping');$('pane').style.height='';$('pane').style.maxHeight='';UI=null;BAL1=null;CE=null;CRET=null;TE=null;LE=null;RG=null;render()}
+function closeSheet(){$("sheet").hidden=true;$('sheet').classList.remove('srtop');bodyLock(false);$('sheet').style.top='';$('sheet').style.height='';$('pane').classList.remove('srtyping');$('pane').style.height='';$('pane').style.maxHeight='';UI=null;BAL1=null;CE=null;CRET=null;RGRET=null;TE=null;LE=null;RG=null;render()}
 
 var PINQ=null,PINSK={},HPX='',HPO={},WAV0=0,BASEO=false,AFTO=false,PENDO=false;document.addEventListener('toggle',function(e){var t=e.target;if(!t)return;if(t.id==='pendd')PENDO=t.open;if(t.id==='hpd1')HPO[1]=t.open;if(t.id==='hpd2')HPO[2]=t.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='aftd')AFTO=e.target.open},true);document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='based')BASEO=e.target.open},true);
 function baseCard(full){var md=S.set.basem||'m',td=new Date(),T;if(md==='m')T=cycStart(now0()).getTime();else if(md==='w')T=new Date(td.getFullYear(),td.getMonth(),td.getDate()-6).getTime();else if(md==='u')T=S.bal.upd||0;else T=0;
@@ -1797,18 +1797,18 @@ function renderCat(){var h='<div class="ph"><b>'+(CE.id?'Kategória szerkesztés
   h+='<label class="lab">Vagy írj be bármilyen emojit<input class="tx" id="c_ic" autocomplete="off" maxlength="8" placeholder="pl. 🦜"></label>';
   h+='<button class="go" data-catsave>💾 Mentés</button>';
   if(CE.id&&CE.id!=='egyeb'){var n=catUse(CE.id);h+='<button class="sec" data-catdel style="color:#C0392B">🗑️ Törlés'+(n?' ('+n+' tétel az „Egyéb” kategóriába kerül)':'')+'</button>'}
-  h+='<button class="sec" data-catlist>↩️ Kategóriák</button>';
+  h+=(RGRET?'<button class="sec" data-catback>↩️ Vissza az ismétlődőhöz</button>':'')+'<button class="sec" data-catlist>↩️ Kategóriák</button>';
   openSheet(h);if(!CE.id)setTimeout(function(){var i=$('c_name');if(i)i.focus()},80)}
-function catClick(t,d){if((d.catlist!=null||d.catnew!=null)&&ED&&!$('sheet').hidden&&document.getElementById('i_name')){rdItem();CRET=ED}
+var RGRET=null;function catClick(t,d){if((d.catlist!=null||d.catnew!=null)&&ED&&!$('sheet').hidden&&document.getElementById('i_name')){rdItem();CRET=ED}if(d.catnew!=null&&RG&&document.getElementById('g_name')){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RGRET=RG}
   if(d.catlist!=null){if(CE)CE.name=($('c_name')||{}).value||CE.name;openCats();return true}
   if(d.catnew!=null){openCat(null);return true}
   if(d.catedit){openCat(d.catedit);return true}
-  if(d.catback!=null){var b=CRET;CRET=null;CE=null;if(b){ED=b;renderItem()}else closeSheet();return true}
+  if(d.catback!=null){var b=CRET;CRET=null;CE=null;if(b){ED=b;renderItem()}else if(RGRET){RG=RGRET;RGRET=null;renderRecG()}else closeSheet();return true}
   if(!CE)return false;
   if(d.cic){CE.name=$('c_name').value;CE.ic=d.cic;renderCat();return true}
   if(d.catsave!=null){var nm=$('c_name').value.trim(),ci=$('c_ic').value.trim();if(ci)CE.ic=ci;if(!nm){toast('Adj nevet a kategóriának');$('c_name').focus();return true}
     var c;if(CE.id){c=S.cats.filter(function(x){return x.id===CE.id})[0];c.name=nm;c.ic=CE.ic}else{c={id:uid(),ic:CE.ic,name:nm};var ei=S.cats.findIndex(function(x){return x.id==='egyeb'});S.cats.splice(ei<0?S.cats.length:ei,0,c)}
-    save();toast('Kategória mentve');var wasNew=!CE.id;CE=null;if(CRET){var b2=CRET;CRET=null;ED=b2;if(wasNew)ED.it.cat=c.id;renderItem()}else openCats();return true}
+    save();toast('Kategória mentve');var wasNew=!CE.id;CE=null;if(CRET){var b2=CRET;CRET=null;ED=b2;if(wasNew)ED.it.cat=c.id;renderItem()}else if(RGRET){RG=RGRET;RGRET=null;if(wasNew)RG.cat=c.id;renderRecG()}else openCats();return true}
   if(d.catdel!=null){var id=CE.id;ask('Kategória törlése','Biztosan törlöd: „'+esc(CE.name)+'”?','🗑️ Törlés',function(){S.items.forEach(function(it){if(it.cat===id)it.cat='egyeb'});S.cats=S.cats.filter(function(x){return x.id!==id});if(CRET&&CRET.it.cat===id)CRET.it.cat='egyeb';CE=null;save();openCats()},true);return true}
   return false}
 
