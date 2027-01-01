@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.31';
-var APP_CHG=[['8.31','🤔 Opcionálisak – mennyi fér bele? (hónap ablak 🤔 Opcionális szekció és Terv fül, alapból becsukva): mozgástér-sáv (a Napi mélypontja mínusz a biztonsági tartalék), minden tételnél lámpa ✅ belefér / ⚠️ csak félretettből / ❌ nem fér bele, és ha most nem fér bele: „Legkorábban … fér bele” egy ➡️ Áttesz gombbal']];
+var APP_V='8.31.1';
+var APP_CHG=[['8.31.1','🤔 Mennyi fér bele?: a mozgástér mostantól a teljes vagyon (minden kassza együtt) hónap közbeni mélypontjából számol, nem csak a Napiból; ⚠️ = a biztonsági tartalékba nyúlna']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1428,8 +1428,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('tr[data-bkt]');if(!t)return;var k=t.getAttribute('data-bkt'),d=t.parentNode.querySelector('tr[data-bkd="'+k+'"]');if(!d)return;d.hidden=!d.hidden;t.classList.toggle('on',!d.hidden)});
 // ---------- opcionálisak: belefér? ----------
 var DBNOOPT=false,OFM=null;
-function ofFree(m){DBNOOPT=true;var R;try{R=dbData(m)}finally{DBNOOPT=false}var buf=S.set.optBuf!=null?+S.set.optBuf:30000,L=[];if(R.B0&&!(R.today>=0&&R.today<R.D.length&&R.today>0))L.push(R.B0.napi);R.BAL.forEach(function(o,k){if(o&&!(R.today>=0&&R.today<R.D.length&&k<R.today))L.push(o.napi)});var low=L.length?Math.min.apply(null,L):0,st=R.B0||R.BAL.filter(Boolean)[0]||{};
-  var resv=Math.max(0,(st.felr||0)+(st.szef||0));return {low:low,free:Math.max(0,low-buf),buf:buf,resv:resv}}
+function ofFree(m){DBNOOPT=true;var R;try{R=dbData(m)}finally{DBNOOPT=false}var buf=S.set.optBuf!=null?+S.set.optBuf:30000,L=[];if(R.B0&&!(R.today>=0&&R.today<R.D.length&&R.today>0))L.push(bkSum(R.B0));R.BAL.forEach(function(o,k){if(o&&!(R.today>=0&&R.today<R.D.length&&k<R.today))L.push(bkSum(o))});var low=L.length?Math.min.apply(null,L):0,st=R.B0||R.BAL.filter(Boolean)[0]||{};
+  var resv=buf;return {low:low,free:Math.max(0,low-buf),buf:buf,resv:resv}}
 function ofOpts(m){return S.items.filter(function(it){return it.kind==='opt'&&it.month===m&&!isHid(it)})}
 function ofEval(m){var F=ofFree(m),O=ofOpts(m),left=F.free,rv=F.resv,res=[],st=function(a){return a<=left+0.5?'ok':a<=left+rv+0.5?'wr':'no'};
   O.filter(function(it){return it.on}).forEach(function(it){var a=amtIn(it,m),s=st(a);res.push({it:it,a:a,s:s,on:1});if(a<=left)left-=a;else{rv-=Math.min(rv,a-left);left=0}});
@@ -1437,12 +1437,12 @@ function ofEval(m){var F=ofFree(m),O=ofOpts(m),left=F.free,rv=F.resv,res=[],st=f
   res.forEach(function(x){if(x.s==='ok')return;for(var j=1;j<=6;j++){var mm=madd(m,j),f=ofFree(mm).free-ofOpts(mm).filter(function(i){return i.on}).reduce(function(a,i){return a+amtIn(i,mm)},0);if(x.a<=f){x.sug=mm;break}}});
   return {F:F,R:res,left:left}}
 function ofCard(m,key){var E=ofEval(m);if(!E.R.length)return '';var F=E.F,sel=E.R.filter(function(x){return x.on}),ss=sel.reduce(function(a,x){return a+x.a},0),mx=Math.max(F.free*1.35,ss*1.08,1),C=['#1D9E75','#378ADD','#D85A30','#7F77DD','#D4537E','#BA7517'];
-  var cnt={ok:0,wr:0,no:0};E.R.forEach(function(x){cnt[x.s]++});var LB={ok:'✅ belefér',wr:'⚠️ csak félretettből',no:'❌ nem fér bele'};
-  var h='<span class="sm mut" style="font-weight:500">Mozgástér = a 💳 Napi hónap közbeni mélypontja ('+fmtNum(Math.round(F.low))+') mínusz a tartalék. A bepipált tételek sorban fogyasztják.</span>';
+  var cnt={ok:0,wr:0,no:0};E.R.forEach(function(x){cnt[x.s]++});var LB={ok:'✅ belefér',wr:'⚠️ a tartalékból',no:'❌ nem fér bele'};
+  var h='<span class="sm mut" style="font-weight:500">Mozgástér = a teljes vagyon (minden kassza együtt) hónap közbeni mélypontja ('+fmtNum(Math.round(F.low))+') mínusz a biztonsági tartalék. A bepipált tételek sorban fogyasztják.</span>';
   h+='<div class="ofbar">'+sel.map(function(x,i){return '<span title="'+esc(x.it.name||'')+'" style="width:'+(x.a/mx*100).toFixed(1)+'%;background:'+C[i%C.length]+'">'+(x.a/mx>0.14?esc((x.it.name||'').split(' ')[0]):'')+'</span>'}).join('')+'<i style="left:'+(F.free/mx*100).toFixed(1)+'%"></i></div><div class="oflg"><span>0</span><span>mozgástér: <b>'+fmtNum(Math.round(F.free))+'</b></span></div>';
-  h+=E.R.map(function(x){return '<div class="ofr"><button class="ofn" data-opton="'+x.it.id+'" aria-pressed="'+!!x.on+'"><span class="ofck">'+(x.on?'☑':'☐')+'</span>'+esc(x.it.name||'–')+'</button><b>'+fmtNum(Math.round(x.a))+'</b><span class="oflp '+x.s+'">'+LB[x.s]+'</span></div>'+(x.sug?'<div class="ofs">📅 Legkorábban <b>'+mlabel(x.sug)+'</b> fér bele <button class="chip" data-ofmv="'+x.it.id+'|'+x.sug+'">➡️ Áttesz</button></div>':x.s!=='ok'?'<div class="ofs mut">A következő 6 hónapban sem fér bele teljesen a Napiból.</div>':'')}).join('');
-  var rest=F.free-ss;h+='<div class="ofsum '+(rest<0?'r':'g')+'">'+(rest>=0?'A bepipáltakkal még <b>'+fmtNum(Math.round(rest))+'</b> mozgástér marad.':'A bepipáltak <b>'+fmtNum(Math.round(-rest))+'</b>-tal túllépik a mozgásteret – ennyit a Félretettből / Széfből kellene pótolni.')+'</div>';
-  h+='<label class="ofbf">🛟 Biztonsági tartalék a Napin: <input class="tx num" inputmode="numeric" data-ofbuf value="'+fmtNum(F.buf)+'"></label>';
+  h+=E.R.map(function(x){return '<div class="ofr"><button class="ofn" data-opton="'+x.it.id+'" aria-pressed="'+!!x.on+'"><span class="ofck">'+(x.on?'☑':'☐')+'</span>'+esc(x.it.name||'–')+'</button><b>'+fmtNum(Math.round(x.a))+'</b><span class="oflp '+x.s+'">'+LB[x.s]+'</span></div>'+(x.sug?'<div class="ofs">📅 Legkorábban <b>'+mlabel(x.sug)+'</b> fér bele <button class="chip" data-ofmv="'+x.it.id+'|'+x.sug+'">➡️ Áttesz</button></div>':x.s!=='ok'?'<div class="ofs mut">A következő 6 hónapban sem fér bele a tartalék érintése nélkül.</div>':'')}).join('');
+  var rest=F.free-ss;h+='<div class="ofsum '+(rest<0?'r':'g')+'">'+(rest>=0?'A bepipáltakkal még <b>'+fmtNum(Math.round(rest))+'</b> mozgástér marad.':'A bepipáltak <b>'+fmtNum(Math.round(-rest))+'</b>-tal túllépik a mozgásteret – ennyivel nyúlnál bele a biztonsági tartalékba'+(-rest>F.buf?', sőt azon is túl':'')+'.')+'</div>';
+  h+='<label class="ofbf">🛟 Biztonsági tartalék (teljes vagyon): <input class="tx num" inputmode="numeric" data-ofbuf value="'+fmtNum(F.buf)+'"></label>';
   var op=!!(S.set.ofo||{})[key];return '<details class="card ofc" data-ofk="'+key+'"'+(op?' open':'')+'><summary><span class="ksl">🤔 '+mlabel(m).replace(/^./,function(c){return c.toUpperCase()})+' – mennyi fér bele?</span><small class="ofhd">'+fmtK(F.free)+' · '+(cnt.ok?'✅'+cnt.ok+' ':'')+(cnt.wr?'⚠️'+cnt.wr+' ':'')+(cnt.no?'❌'+cnt.no:'')+'</small></summary>'+h+'</details>'}
 function ofPlan(){var now=now0(),ms=[];S.items.forEach(function(it){if(it.kind==='opt'&&it.month&&mdiff(now,it.month)>=0&&ms.indexOf(it.month)<0&&!isHid(it))ms.push(it.month)});if(!ms.length)return '';ms.sort();var m=OFM&&ms.indexOf(OFM)>=0?OFM:ms[0];
   return (ms.length>1?'<div class="ofms">'+ms.map(function(x){return '<button class="chip" data-ofm="'+x+'" aria-pressed="'+(x===m)+'">'+mname(x,1)+'</button>'}).join('')+'</div>':'')+ofCard(m,'plan')}
