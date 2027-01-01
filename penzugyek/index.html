@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.34.2';
-var APP_CHG=[['8.34.2','💡 Napi plafon: a Beállításokban javaslatot tesz – annyi maradjon a Napin a hónap végén, hogy a következő fizetésig esedékes Napis kiadások kijöjjenek (+15%). „Miből jön ki?” magyarázat, Átveszem gomb – magától nem írja át']];
+var APP_V='8.34.3';
+var APP_CHG=[['8.34.3','🔙 A „Mi újság az appban?” és a „Havi témák” ablakból kilépve visszakerülsz a Beállításokba']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1515,6 +1515,7 @@ function setGroup(){var P=$('pane');if(!P)return;var kids=[].slice.call(P.childr
 document.addEventListener('toggle',function(e){var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-setg'))return;S.set.seto=S.set.seto||{};if(t.open)S.set.seto[t.getAttribute('data-setg')]=1;else delete S.set.seto[t.getAttribute('data-setg')];try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}},true);
 function hidMove(){var P=$('pane');if(!P)return;var hs=P.querySelector('.hidseg');if(!hs||hs.parentNode.classList.contains('hidw'))return;var tg=P.querySelector('.hidtg');if(!tg)return;var w=document.createElement('span');w.className='hidw';tg.parentNode.insertBefore(w,tg);w.appendChild(hs);w.appendChild(tg)}
 (function(){var sh=document.getElementById('sheet');if(!sh||!window.MutationObserver)return;new MutationObserver(function(){try{hidMove()}catch(x){}}).observe(sh,{childList:true,subtree:true})})();
+function openAppChg(){openSheet('<div class="ph"><b>🆕 Mi újság?</b>'+XI+'</div>'+APP_CHG.map(function(c){return '<div class="card" style="gap:4px"><b>v'+c[0]+'</b><span class="sm" style="font-weight:500">'+esc(c[1])+'</span></div>'}).join('')+OKB)}
 function dbRefresh(){var el=document.querySelector('#main [data-sk="napi"]');if(!el){render();return}var d=document.createElement('div');d.innerHTML=dbCard();el.parentNode.replaceChild(d.firstChild,el);try{dragApply()}catch(x){}}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-dbd],[data-dbtx],[data-dbit],[data-dbm],[data-dbv],[data-dbg],[data-dbst],[data-dbn]');if(!t||!t.closest('#main,#pane'))return;
   if(t.hasAttribute('data-dbd')){DBS=+t.getAttribute('data-dbd');dbRefresh();return}
@@ -2063,7 +2064,7 @@ document.addEventListener('click',function(e){
   if(d.mpick){S.set.theme=d.mpick;save();applyTheme();openMonthly();return}
   if(t.id==='bExport'){exportData();return}
   if(t.id==='bImport'){$('fImport').click();return}
-  if(t.id==='bAppChg'){openSheet('<div class="ph"><b>🆕 Mi újság?</b>'+XI+'</div>'+APP_CHG.map(function(c){return '<div class="card" style="gap:4px"><b>v'+c[0]+'</b><span class="sm" style="font-weight:500">'+esc(c[1])+'</span></div>'}).join('')+OKB);return}
+  if(t.id==='bAppChg'){openAppChg();return}
 });
 document.addEventListener('input',function(e){var t=e.target;
   if(t.classList&&t.classList.contains('num')){var raw=t.value,dg=raw.replace(/[^0-9]/g,''),f=dg?fmtNum(+dg):'';if(f!==raw){var atEnd=t.selectionStart===raw.length;t.value=f;if(atEnd)try{t.setSelectionRange(f.length,f.length)}catch(x){}}}
@@ -2149,7 +2150,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 
 // ---------- ablak-verem: bezáráskor csak egy szintet lép vissza ----------
 (function(){var DST=[],CUR=null,PEND=null,BUSY=false;
-  var NAMES=['openBalAct','openMonth','openBal','openTx','openItem','openSearch','openSettings','openExtra','openLog','openLateList','openQxf','openTabEd','openStOrd','openLabels','openIncAsk','openPayDate','openAccPick','openRecG','openCats','openCatList','openCat','openLabel','openLblTx','openChg','openApxAsk'];
+  var NAMES=['openBalAct','openMonth','openBal','openTx','openItem','openSearch','openSettings','openExtra','openLog','openLateList','openQxf','openTabEd','openStOrd','openLabels','openIncAsk','openPayDate','openAccPick','openRecG','openCats','openCatList','openCat','openLabel','openLblTx','openChg','openApxAsk','openAppChg','openMonthly'];
   NAMES.forEach(function(n){var f=window[n];if(typeof f!=='function')return;window[n]=function(){var prev=PEND;PEND={n:n,a:[].slice.call(arguments)};try{return f.apply(this,arguments)}finally{PEND=prev}}});
   var ASKM=null;var oAsk=window.ask;window.ask=function(){var pn=$('pane'),sh=$('sheet');if(sh&&!sh.hidden&&pn){var vals={};[].forEach.call(pn.querySelectorAll('input,select,textarea'),function(e){if(e.id)vals[e.id]=e.value});ASKM={html:pn.innerHTML,ui:UI,st:pn.scrollTop,vals:vals,cls:sh.className}}else ASKM={none:1};return oAsk.apply(this,arguments)};
   var oOpen=window.openSheet;window.openSheet=function(h){var sh=$('sheet'),vis=sh&&!sh.hidden;if(PEND){if(!vis){if(!BUSY)DST=[];}else if(CUR&&CUR.n!==PEND.n&&!BUSY){var pnS=$('pane');DST.push({n:CUR.n,a:CUR.a,ui:UI?JSON.parse(JSON.stringify(UI)):null,st:pnS?pnS.scrollTop:0});if(DST.length>8)DST.shift()}CUR={n:PEND.n,a:PEND.a};if(PEND.n!=='openSearch'&&sh&&sh.classList.contains('srtop')){sh.classList.remove('srtop');sh.style.top='';sh.style.height='';var pn=$('pane');pn.style.height='';pn.style.maxHeight='';pn.classList.remove('srtyping');bodyLock(false)}}else if(!vis){DST=[];CUR=null}var rr=oOpen.apply(this,arguments);setTimeout(placeHidtg,0);return rr};
