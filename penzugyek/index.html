@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.33.10';
-var APP_CHG=[['8.33.10','🔁 Ismétlődő költés ablaka: a Név mező kiemeltebb (nagyobb, vastagabb betű, színes keret)']];
+var APP_V='8.33.11';
+var APP_CHG=[['8.33.11','🔁 Ismétlődő költés ablaka: a Kategóriánál csak a kiválasztott látszik, a többi a „✎ Másik…” gombbal nyílik le (választás után újra becsukódik)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -869,13 +869,14 @@ function openRecG(k){var g=recGroups().filter(function(x){return x.k===k})[0];if
 function renderRecG(g){g=g||recGroups().filter(function(x){return x.k===RG.k})[0];var h='<div class="ph"><b>'+lblIc(g.x.label)+' '+esc(g.x.label||'Egyéb')+'</b>'+XI+'</div><div class="rgbadge">🔁 Ismétlődő könyvelt költés <small>– nem fix tétel: a könyveléseid havi átlagával tervez</small></div><span class="mut">'+(g.avg!=null?(g.partial?'Eddig ebben a hónapban: ':'Havi átlag: ')+fmtFt(g.avg):'')+' · '+g.n+' könyvelés</span>';
   h+='<div class="rgnb"><div class="rgnh">➕ Új könyvelés ebből</div><div class="rgnr"><button class="chip fx-out" data-rgnew="now">🧾 Most</button><button class="chip" data-rgnew="past">🕘 Korábbi</button><button class="chip" data-rgnew="pre">⏳ Előre</button></div><span class="sm mut">Ugyanazzal a címkével, kasszával, ismétlődőként; az összeg a legutóbbi.</span></div>';
   h+='<label class="lab gnm">🏷️ Név <small class="mut">(a címke is átíródik, a korábbi könyveléseknél is)</small><input class="tx" id="g_name" autocomplete="off" value="'+esc(RG.name!=null?RG.name:(g.x.label||''))+'"></label>';
-  if(RG.k.indexOf('l:')===0){var lbn=RG.name!=null?RG.name:(g.x.label||''),au=lblCatAuto(lbn),cc=RG.cat||lblCatOf(lbn);h+='<div class="lab">Kategória<div class="seg wrapseg">'+S.cats.filter(function(c){return c.id!=='fizu'}).map(function(c){return '<button data-gcat="'+c.id+'" aria-pressed="'+(cc===c.id)+'">'+c.ic+' '+esc(c.n||c.name||c.id)+(au===c.id?' <small class="mut">· auto</small>':'')+'</button>'}).join('')+'<button data-catnew>🗂️ Új</button></div><span class="sm mut" style="font-weight:500">'+(cc===au?'Az app ezt találta ki a címkéből („auto”).':'Mentés után az összes „'+esc(lbn||'Egyéb')+'” könyvelés ide számít – a Statisztikában és a fánkdiagramon is, a régiek és az újak is.')+'</span></div>'}
+  if(RG.k.indexOf('l:')===0){var lbn=RG.name!=null?RG.name:(g.x.label||''),au=lblCatAuto(lbn),cc=RG.cat||lblCatOf(lbn);var cco=cat(cc);h+='<div class="lab">Kategória'+(RG.catOpen?'<div class="seg wrapseg">'+S.cats.filter(function(c){return c.id!=='fizu'}).map(function(c){return '<button data-gcat="'+c.id+'" aria-pressed="'+(cc===c.id)+'">'+c.ic+' '+esc(c.n||c.name||c.id)+(au===c.id?' <small class="mut">· auto</small>':'')+'</button>'}).join('')+'<button data-catnew>🗂️ Új</button></div>':'<div class="seg gcsel"><button data-gcato aria-pressed="true">'+cco.ic+' '+esc(cco.name)+(au===cc?' <small class="mut">· auto</small>':'')+'</button><button data-gcato>✎ Másik…</button></div>')+'<span class="sm mut" style="font-weight:500">'+(cc===au?'Az app ezt találta ki a címkéből („auto”).':'Mentés után az összes „'+esc(lbn||'Egyéb')+'” könyvelés ide számít – a Statisztikában és a fánkdiagramon is, a régiek és az újak is.')+'</span></div>'}
   h+='<div class="lab">Elsősorban melyik kasszából fizeted?<div class="seg wrapseg">'+['napi','rev','kp','hk','felr','szef'].map(function(k){return '<button data-gsrc="'+k+'" aria-pressed="'+(RG.src===k)+'">'+BK[k]+'</button>'}).join('')+'</div><span class="sm mut" style="font-weight:500">A tervben ebből a kasszából vonja le az átlagot, és az új könyvelés is ezzel indul.</span></div>';
   h+='<label class="lab">Meddig ismétlődik? <small class="mut">(üresen: nincs vége, folyamatosan számol vele)</small><input class="tx" type="month" id="g_to" value="'+esc(RG.to)+'"></label>';
   h+='<div class="lab">Mely hónapokban NEM?<div class="mchips">'+MN.map(function(n,i){return '<button class="chip" data-gskip="'+(i+1)+'" aria-pressed="'+(RG.skip.indexOf(i+1)>=0)+'">'+n.slice(0,3)+'</button>'}).join('')+'</div></div>';
   h+='<button class="go" data-gsave>💾 Mentés</button><button class="sec" data-g2fix>📌 Átállítás fix havi kb. tételre (nap nélkül)</button><button class="sec" data-gstop>⏹️ Leállítás ettől a hónaptól</button><button class="sec" data-gunrec>1️⃣ Mégsem ismétlődő (kiveszi a tervből)</button>'+OKB;openSheet(h)}
 function rgClick(t,d){if(d.recg){openRecG(d.recg);return true}if(!RG)return false;
-  if(d.gcat){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RG.cat=d.gcat;renderRecG();return true}
+  if(d.gcat){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RG.cat=d.gcat;RG.catOpen=false;renderRecG();return true}
+  if(t.hasAttribute('data-gcato')){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RG.catOpen=true;renderRecG();return true}
   if(d.gsrc){RG.name=$('g_name').value;RG.to=$('g_to').value||'';RG.src=d.gsrc;renderRecG();return true}
   if(d.gskip){RG.name=$('g_name').value;RG.to=$('g_to').value||'';var v=+d.gskip,i=RG.skip.indexOf(v);if(i>=0)RG.skip.splice(i,1);else RG.skip.push(v);renderRecG();return true}
   if(t.hasAttribute('data-gsave')){RG.to=$('g_to').value||'';var nn=($('g_name').value||'').trim(),key=RG.k;
