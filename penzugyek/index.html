@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.40.5';
-var APP_CHG=[['8.40.5','🐞 Javítva: az értékfüggő háttérszínezés a 8.40.4-ben sehol nem jelent meg – most a szekciókon és a lenyitott tételeken is látszik']];
+var APP_V='8.41';
+var APP_CHG=[['8.41','📅 A hónap ablakának alján is ott a Napi bontás, alapból arra a hónapra, amire koppintottál – ugyanúgy lapozható, napra koppintható, mint a Statisztika fülön']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -880,7 +880,7 @@ function openMonth(m){var F=forecast(Math.max(S.set.hor||12,mdiff(now0(),m)+1)),
   IH='<div class="row" style="justify-content:flex-end;gap:6px;margin:2px 0"><button class="chip" data-gall="1" data-gm="'+m+'">📂 Kinyit</button><button class="chip" data-gall="0" data-gm="'+m+'">📁 Becsuk</button></div>'+IH;
   if(fut)h=h.replace('<!--IH-->',ringCard(m)+(m===now?'<div class="lab" style="font-size:15px">✅ Ebben a hónapban – pipáld, ami megvolt</div>':'<div class="lab" style="font-size:15px">⏩ Előre kifizetted valamelyiket? Pipáld ki</div><span class="sm mut" style="font-weight:500">Az előre kifizetett tételt most vonja le (a választott kasszából), és ebben a hónapban már nem számol vele.</span>')+IH);else h+=ringCard(m)+IH;
   if(!r.items.length)h+='<p class="mut">Ebben a hónapban még nincs tétel.</p>';
-  h+='<span class="sm mut" style="font-weight:500">Egy tételre koppintva beírhatod, mennyi lesz (vagy lett) éppen ebben a hónapban – a többi hónapot nem változtatja.</span>'+OKB;
+  h+='<span class="sm mut" style="font-weight:500">Egy tételre koppintva beírhatod, mennyi lesz (vagy lett) éppen ebben a hónapban – a többi hónapot nem változtatja.</span>'+dbPaneHtml(m)+OKB;
   UI={month:m};var y=$('pane')?$('pane').scrollTop:0;openSheet(h);if(UI&&UI.keep)$('pane').scrollTop=y}
 function recGroups(){var G={},now=now0();S.tx.forEach(function(x){if(!x.rec||x.unb)return;var k=recKey(x);G[k]=G[k]||{k:k,x:x,n:0,last:0,ms:{}};var g=G[k];g.n++;if(x.t>g.last){g.last=x.t;g.x=x}var m=txMonth(x);g.ms[m]=(g.ms[m]||0)+(+x.amt||0)});
   var RA=recAvgs();return Object.keys(G).map(function(k){var g=G[k];g.avg=RA[k]?Math.abs(RA[k].avg):null;g.partial=RA[k]&&RA[k].partial;g.it=g.x.item&&item(g.x.item);return g}).filter(function(g){return !txHid(g.x)}).sort(function(a,b){return b.last-a.last})}
@@ -1545,7 +1545,7 @@ function hidMove(){var P=$('pane');if(!P)return;var hs=P.querySelector('.hidseg'
 (function(){var sh=document.getElementById('sheet');if(!sh||!window.MutationObserver)return;new MutationObserver(function(){try{hidMove()}catch(x){}}).observe(sh,{childList:true,subtree:true})})();
 function openAppChg(){openSheet('<div class="ph"><b>🆕 Mi újság?</b>'+XI+'</div>'+APP_CHG.map(function(c){return '<div class="card" style="gap:4px"><b>v'+c[0]+'</b><span class="sm" style="font-weight:500">'+esc(c[1])+'</span></div>'}).join('')+OKB)}
 function dbRefresh(){var el=document.querySelector('#main [data-sk="napi"]');if(!el){render();return}var d=document.createElement('div');d.innerHTML=dbCard();el.parentNode.replaceChild(d.firstChild,el);try{dragApply()}catch(x){}}
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-dbd],[data-dbtx],[data-dbit],[data-dbm],[data-dbv],[data-dbg],[data-dbst],[data-dbn]');if(!t||!t.closest('#main,#pane'))return;
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-dbd],[data-dbtx],[data-dbit],[data-dbm],[data-dbv],[data-dbg],[data-dbst],[data-dbn]');if(!t||!t.closest('#main,#pane'))return;if(t.closest('#pane')&&t.closest('[data-sk="napi"]')){dbPane(t);return}
   if(t.hasAttribute('data-dbd')){DBS=+t.getAttribute('data-dbd');dbRefresh();return}
   if(t.hasAttribute('data-dbn')){var a=t.getAttribute('data-dbn'),R=DBD,n=R?R.D.length:31,cur=DBS!=null&&DBS>=0&&DBS<n?DBS:(R&&R.today>=0&&R.today<n?R.today:(a==='prev'?n:-1));
     if(a==='first')DBS=0;else if(a==='last')DBS=n-1;else if(a==='today'){DBM=null;DBS=null}else if(a==='prev'){if(cur<=0){DBM=madd(DBM||now0(),-1);DBS=-1;render();return}DBS=cur-1}else if(a==='next'){if(cur>=n-1){DBM=madd(DBM||now0(),1);DBS=0;render();return}DBS=cur+1}dbRefresh();return}
@@ -2282,6 +2282,23 @@ function secDemo(mode){var R=[['Januárban még hátra','161 000','239,159,39',.
 function secLab(){var m=secMode();return '🎚️ Szekciók háttere az értékük szerint<div class="seg wrapseg">'+[['a','📊 Arányos sáv'],['b','🌗 Színerősség'],['c','▌ Csík + halvány'],['off','🚫 Ki']].map(function(o){return '<button data-secbg="'+o[0]+'" aria-pressed="'+(m===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+secDemo(m)+'<span class="sm mut" style="font-weight:500">A lenyitható szekciók (pl. „még hátra”, „már kifizetve”, Fix kiadások) háttere a bennük lévő összeg szerint színeződik. Színek: 🟠 hátra · 🟢 kifizetve, bevétel · 🔵 könyvelés · 🔴 kiadás-csoportok · 🩶 korábbi.</span>'}
 var _osSEC=openSettings;openSettings=function(){_osSEC.apply(this,arguments);try{var P=$('pane');if(!P||P.querySelector('[data-secbg]'))return;var dv=document.createElement('div');dv.className='lab';dv.id='seclab';dv.innerHTML=secLab();var ph=P.querySelector('.ph');if(ph&&ph.nextSibling)P.insertBefore(dv,ph.nextSibling);else P.appendChild(dv)}catch(x){}};
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-secbg]');if(!t)return;e.stopPropagation();S.set.secbg=t.getAttribute('data-secbg');save();var l=$('seclab');if(l)l.innerHTML=secLab();secAll();try{secTint($('main'))}catch(x){}},true);
+
+// ---------- napi bontás a hónap ablakában ----------
+var DBP={m:null,s:null,d:null,m0:null};
+function dbCardFor(m){var a=DBM,b=DBS,c=DBD;DBM=m;DBS=DBP.s;var h;try{h=dbCard()}finally{DBP.d=DBD;DBP.s=DBS;DBM=a;DBS=b;DBD=c}return h}
+function dbPaneHtml(m){if(DBP.m0!==m)DBP={m:m,s:null,d:null,m0:m};try{return '<div class="dbpw">'+dbCardFor(DBP.m)+'</div>'}catch(x){return ''}}
+function dbPRefresh(){var P=$('pane'),el=P&&P.querySelector('[data-sk="napi"]');if(!el)return;var d=document.createElement('div');d.innerHTML=dbCardFor(DBP.m);el.parentNode.replaceChild(d.firstChild,el)}
+function dbPane(t){var a0=DBM,b0=DBS,c0=DBD;DBM=DBP.m;DBS=DBP.s;DBD=DBP.d;var done=function(){DBP.m=DBM||DBP.m;DBP.s=DBS;DBM=a0;DBS=b0;DBD=c0;dbPRefresh()};
+  try{if(t.hasAttribute('data-dbd')){DBS=+t.getAttribute('data-dbd');return done()}
+  if(t.hasAttribute('data-dbn')){var a=t.getAttribute('data-dbn'),R=DBD,n=R?R.D.length:31,cur=DBS!=null&&DBS>=0&&DBS<n?DBS:(R&&R.today>=0&&R.today<n?R.today:(a==='prev'?n:-1));
+    if(a==='first')DBS=0;else if(a==='last')DBS=n-1;else if(a==='today'){DBM=now0();DBS=null}else if(a==='prev'){if(cur<=0){DBM=madd(DBM||now0(),-1);DBS=-1}else DBS=cur-1}else if(a==='next'){if(cur>=n-1){DBM=madd(DBM||now0(),1);DBS=0}else DBS=cur+1}return done()}
+  if(t.hasAttribute('data-dbm')){DBM=madd(DBM||now0(),+t.getAttribute('data-dbm'));DBS=null;return done()}
+  if(t.hasAttribute('data-dbst')){var P=$('pane'),el2=P&&P.querySelector('[data-sk="napi"] #dbi');var hh=dbStart();DBM=a0;DBS=b0;DBD=c0;if(el2)el2.innerHTML=hh;DBP.s=null;return}
+  if(t.hasAttribute('data-dbg')){S.set.dbGuess=!S.set.dbGuess;save();done();toast(S.set.dbGuess?'🔮 A nap nélküli tételek az eddigi pipálások alapján becsült napra kerülnek':'A nap nélküli tételek újra külön sorban');return}
+  if(t.hasAttribute('data-dbv')){S.set.dbv=t.getAttribute('data-dbv');save();return done()}
+  var dm=DBP.m;DBM=a0;DBS=b0;DBD=c0;
+  if(t.hasAttribute('data-dbtx')){var x=S.tx.filter(function(z){return z.id===t.getAttribute('data-dbtx')})[0];if(x)openTx(x,false);return}
+  if(t.hasAttribute('data-dbit')){var it=item(t.getAttribute('data-dbit'));if(it)openItem(it,false,dm);return}}catch(x){DBM=a0;DBS=b0;DBD=c0;try{console.warn(x)}catch(y){}}}
 
 </script>
 </body>
