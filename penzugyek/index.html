@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.43';
-var APP_CHG=[['8.43','📅 Napi bontás „Nap végén”: egy grafikon, fölötte választható, melyik kasszát mutassa (Σ Teljes vagyon vagy bármelyik kassza); 🤔 Opcionálisokkal kapcsoló: narancs vonal, ha megvennéd a bekapcsolt opcionálisokat. Egyedi és opcionális tételnél is megadható nap']];
+var APP_V='8.43.1';
+var APP_CHG=[['8.43.1','📅 Napi bontás: üres területre koppintva leveszi a nap kijelölését']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1416,7 +1416,7 @@ function dbTicks(mx){var C=[1000,2000,5000,10000,20000,50000,100000,200000,50000
 function dbCard(){var m=DBM||now0(),R=dbData(m),D=R.D,n=D.length,v=S.set.dbv||'a';DBD=R;var so=0,si=0,eo=0,ei=0;D.forEach(function(q){so+=q.o;si+=q.i;eo+=q.eo;ei+=q.ei});R.ND.forEach(function(e){if(e.sg>0)ei+=e.a;else eo+=e.a});
   var mx=Math.max.apply(null,D.map(function(q){return Math.max(q.o+q.eo,q.i+q.ei)}).concat([1])),sq=function(x){return x>0?Math.max(0.03,Math.sqrt(x/mx)):0};
   var W=340,PL=30,PR=4,w=(W-PL-PR)/n,X=function(k){return PL+k*w},h='<div class="dbh"><button class="chip" data-dbm="-1" aria-label="Előző hónap">◀</button><b>'+mlabel(m)+'</b><button class="chip" data-dbm="1" aria-label="Következő hónap">▶</button><span class="seg mini">'+[['a','📊'],['b','↕️'],['c','🗓️']].map(function(x){return '<button data-dbv="'+x[0]+'" aria-pressed="'+(v===x[0])+'">'+x[1]+'</button>'}).join('')+'</span></div>';
-  if(DBS===-1)DBS=n-1;var SEL=DBS!=null&&DBS<n?DBS:(R.today>=0&&R.today<n?R.today:null);
+  if(DBS===-1)DBS=n-1;var SEL=DBS===-2?null:DBS!=null&&DBS<n?DBS:(R.today>=0&&R.today<n?R.today:null);
   h+='<div class="dbnv"><button class="chip" data-dbn="first" aria-label="Hónap első napja">⏮</button><button class="chip" data-dbn="prev" aria-label="Egy nap vissza">‹</button>'+(R.today>=0&&R.today<n?'<button class="chip" data-dbn="today">Ma</button>':'')+'<button class="chip" data-dbn="next" aria-label="Egy nap előre">›</button><button class="chip" data-dbn="last" aria-label="Hónap utolsó napja">⏭</button></div>';
   if(R.ND.length||R.GN||S.set.dbGuess)h+='<div class="dbgr"><button class="chip" data-dbg aria-pressed="'+!!S.set.dbGuess+'">🔮 Nap nélküliek a szokásos napjukra'+(S.set.dbGuess&&R.GN?' ('+R.GN+')':'')+'</button></div>';
   if(eo||ei)h+='<div class="dbsum"><span class="mut">Még várható: '+(ei?'+'+fmtNum(Math.round(ei))+' ':'')+(eo?'−'+fmtNum(Math.round(eo)):'')+'</span></div>';
@@ -2313,6 +2313,10 @@ function dbOptOn(){return DBPX?S.set.dbop===true:S.set.dbo===true}
 function dbNoOpt(m){var o=DBNOOPT;DBNOOPT=true;try{return dbData(m)}finally{DBNOOPT=o}}
 function dbOptList(m,R){var L=[];R.D.forEach(function(q,k){q.L.forEach(function(e){var it=e.it&&item(e.it);if(it&&it.kind==='opt'&&e.exp)L.push({k:k,n:it.name||'Opcionális',a:e.a})})});return L}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-dbk],[data-dbo]');if(!t)return;e.stopPropagation();var pn=!!t.closest('#pane');if(t.hasAttribute('data-dbk')){S.set[pn?'dbkp':'dbk']=t.getAttribute('data-dbk')}else{var kk=pn?'dbop':'dbo';S.set[kk]=!(S.set[kk]===true)}save();try{if(pn)dbPRefresh();else dbRefresh()}catch(x){render()}},true);
+
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('button,a,input,select,textarea,summary,label,svg.dbsv,.dbi,[data-dbd],[data-dbn],.dbcal'))return;
+  var sh=$('sheet'),inPane=sh&&!sh.hidden,P=inPane?$('pane'):$('main');if(!P||!P.querySelector('[data-sk="napi"]'))return;
+  if(inPane){if(DBP.s===-2)return;DBP.s=-2;dbPRefresh()}else{if(DBS===-2)return;DBS=-2;dbRefresh()}});
 
 </script>
 </body>
