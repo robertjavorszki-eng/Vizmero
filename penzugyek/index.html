@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.39';
-var APP_CHG=[['8.39','📋 Összegző sorok (fánk alatti lista, havi összesítés) mostantól helyben nyílnak le, és ott listázzák a hozzájuk tartozó tételeket – a kezdőlapon is; a tételre koppintva megnyílik']];
+var APP_V='8.39.1';
+var APP_CHG=[['8.39.1','⚙️ Beállítások: megnyitáskor minden szekció csukva indul']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -1535,7 +1535,7 @@ window.addEventListener('click',function(e){var t=e.target.closest&&e.target.clo
 // beállítások csoportosítása
 var SETG=[['kas','💰 Kasszák és számolás',['🏷️ Kasszák','Ha egy kassza','💳 Napi plafon','📅 Hónap kezdete','🔮 Szokásos nap']],['kny','✨ Kényelem és kijelzés',['🌡️','🧩','🕘 Változások','📌 Fejléc','🎨 Kasszák']],['meg','🎨 Megjelenés',['Nappali / éjszakai','🗓️','Téma','Nézet','Animált fejléc','Háttér','A minta','Minden indításkor']],['men','💾 Mentés',['Mentés (']],['biz','🔒 Biztonság',['🔒 Face ID']]];
 var _osG=openSettings;openSettings=function(){_osG.apply(this,arguments);Promise.resolve().then(function(){try{setGroup()}catch(x){}})};
-function setGroup(){var P=$('pane');if(!P)return;var kids=[].slice.call(P.children),O=S.set.seto2||{},lastEl=P.querySelector('#bAppChg');
+function setGroup(){var P=$('pane');if(!P)return;var kids=[].slice.call(P.children),O={},lastEl=P.querySelector('#bAppChg');
   SETG.forEach(function(g){var els=kids.filter(function(el){if(el.classList.contains('ph')||el.classList.contains('grab')||el.classList.contains('setg'))return false;var tx=(el.innerText||'').trim();return g[2].some(function(p){return tx.indexOf(p)===0})});if(!els.length)return;
     var sum=els.map(function(el){var b=el.querySelector('[aria-pressed="true"]');return b?b.innerText.replace(/\s+/g,' ').trim():''}).filter(Boolean).slice(0,2).join(' · ');if(g[0]==='men'){var m=(els[0].innerText.match(/Legutóbb: ([^–]+)/)||[])[1];sum=m?'utolsó: '+m.trim():''}if(g[0]==='biz')sum=S.set.lock&&S.set.lockId?'Face ID be':'Face ID ki';if(g[0]==='kas'){var sw=S.set.sweep;sum=(sw&&!sw.off&&sw.max!=null?'Napi plafon: '+fmtK(sw.max)+' → '+BK[sw.to||'felr'].split(' ')[0]:'Napi plafon ki')+' · hónap: '+(isFinite(+S.set.cyc)&&+S.set.cyc>0?(+S.set.cyc)+'.-től':'fizetéstől')}if(g[0]==='kny')sum='';
     var d=document.createElement('details');d.className='card setg';d.setAttribute('data-setg',g[0]);if(O[g[0]])d.open=true;d.innerHTML='<summary><span class="ksl">'+g[1]+'</span><small class="mut">'+esc(sum)+'</small></summary>';
