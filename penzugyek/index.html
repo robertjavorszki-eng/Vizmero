@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.41';
-var APP_CHG=[['8.41','📅 A hónap ablakának alján is ott a Napi bontás, alapból arra a hónapra, amire koppintottál – ugyanúgy lapozható, napra koppintható, mint a Statisztika fülön']];
+var APP_V='8.41.1';
+var APP_CHG=[['8.41.1','📆 Napi bontás: a nap nélküli heti tételek a hét közepére (szerdára) kerülnek, és ha már legalább 2 alkalmat kipipáltál, arra a napra, amelyiken általában pipálod']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -661,6 +661,7 @@ function occurs(it,m){if(it.kind==='one'||it.kind==='opt'||(it.kind==='xfer'&&it
 function baseAmt(it,m){var a=+it.amt||0;(it.chg||[]).forEach(function(c){if(c.from&&mdiff(c.from,m)>=0)a=+c.amt||0});return a}
 var WDL=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'],WDA=['vasárnaponként','hétfőnként','keddenként','szerdánként','csütörtökönként','péntekenként','szombatonként'],WDS=['V','H','K','Sze','Cs','P','Szo'],WDX=['vasárnap','hétfőn','kedden','szerdán','csütörtökön','pénteken','szombaton'];
 function isWk(it){return +it.freq===0.25}
+function wkLearn(it){var C=[0,0,0,0,0,0,0],n=0;Object.keys(S.paid||{}).forEach(function(m){var P=S.paid[m];Object.keys(P).forEach(function(k){if(k.indexOf(it.id+'#w')!==0)return;var v=P[k];if(typeof v!=='number'||v<1e12)return;C[new Date(v).getDay()]++;n++})});if(n<2)return null;var b=0;C.forEach(function(c,i){if(c>C[b])b=i});return b}
 function hasWd(it){return it.wd!=null&&it.wd!==''}
 function wkDays(it,m){var a=cycStart(m),b=cycStart(madd(m,1)),R=[],w=hasWd(it)?+it.wd:1;for(var d=new Date(a);d<b;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))if(d.getDay()===w)R.push(d);return R}
 function wkCnt(it,m){return wkDays(it,m).length}
@@ -1401,7 +1402,7 @@ function dbData(m){var GN=0,ND=[],XE=[],a=cycStart(m),b=cycStart(madd(m,1)),n=Ma
   var tk=mdiff(m,now)===0?ix(t0):(mdiff(m,now)>0?n:-1);
   if(mdiff(m,now)<=0){S.items.forEach(function(it){if(!occurs(it,m)||isPaid(it,m)||(it.kind==='opt'&&(DBNOOPT||!it.on)))return;var r=Math.max(0,amtIn(it,m)-spent(it.id,m)-subsPaidAmt(it,m));if(!r)return;var k=it.day?ix(payDue(it,m)):-1,late=false;if(it.day&&tk>=0&&k<tk){k=tk;late=true}
     if(it.kind==='xfer'){XE.push({k:k<0?n-1:k,f:it.src||'napi',to:it.dst||'felr',a:r});if(!isHid(it)&&it.day)put(k,{ic:'🔀',n:it.name||'Átvezetés',a:r,xf:1,exp:1,f:it.src||'napi',to:it.dst||'felr',it:it.id});return}if(!sign(it))return;var acc=accOf(it,m);if(isHid(it)||(it.hidM&&it.hidM[m])){XE.push({k:k<0?n-1:k,f:sign(it)<0?acc:null,to:sign(it)>0?acc:null,a:r});return}
-    var c=cat(it.cat),tic=tabIcOf(it),e={ic:tic||c.ic,n:it.name,a:r,sg:sign(it),it:it.id,exp:1,acc:acc};if(isWk(it)&&hasWd(it)){var PW=S.paid[m]||{},W2=wkSubs(it,m).filter(function(x){return !PW[it.id+'#'+x.id]});if(!W2.length){put(Math.min(Math.max(tk,0),n-1),e);return}var rl=r;W2.forEach(function(x,qi){var q=ix(x.d);if(tk>=0&&q<tk)q=tk;var aa=qi<W2.length-1?Math.min(rl,x.amt):rl;rl-=aa;if(aa>0)put(q,Object.assign({},e,{a:aa,n:it.name+' · '+HN[x.d.getMonth()]+' '+x.d.getDate()+'.'}))});return}if(!it.day){var pr=S.set.dbGuess?payProfile(null,it.id):null;if(pr){var tw=pr.reduce(function(x,y){return x+y.w},0),fm=pr.reduce(function(x,y){return x+y.f*y.w},0)/tw,kg=Math.min(n-1,Math.floor(fm*n));if(tk>=0&&tk<n&&kg<tk)kg=tk;e.gs=1;GN++;put(kg,e);return}e.nd=1;ND.push(e);return}e.late=late;put(k,e)})}
+    var c=cat(it.cat),tic=tabIcOf(it),e={ic:tic||c.ic,n:it.name,a:r,sg:sign(it),it:it.id,exp:1,acc:acc};if(isWk(it)){var hw=hasWd(it),wl=hw?null:wkLearn(it),off=hw?0:(wl!=null?(wl+6)%7:2),PW=S.paid[m]||{},W2=wkSubs(it,m).filter(function(x){return !PW[it.id+'#'+x.id]});if(!W2.length){put(Math.min(Math.max(tk,0),n-1),e);return}if(!hw){e.gs=1;GN++}var rl=r;W2.forEach(function(x,qi){var dd=new Date(x.d.getFullYear(),x.d.getMonth(),x.d.getDate()+off),q=Math.min(n-1,ix(dd));if(tk>=0&&q<tk)q=tk;var aa=qi<W2.length-1?Math.min(rl,x.amt):rl;rl-=aa;if(aa>0)put(q,Object.assign({},e,{a:aa,n:it.name+' · '+HN[dd.getMonth()]+' '+dd.getDate()+'.'+(hw?'':' (becsült)')}))});return}if(!it.day){var pr=S.set.dbGuess?payProfile(null,it.id):null;if(pr){var tw=pr.reduce(function(x,y){return x+y.w},0),fm=pr.reduce(function(x,y){return x+y.f*y.w},0)/tw,kg=Math.min(n-1,Math.floor(fm*n));if(tk>=0&&tk<n&&kg<tk)kg=tk;e.gs=1;GN++;put(kg,e);return}e.nd=1;ND.push(e);return}e.late=late;put(k,e)})}
   if(mdiff(m,now)<0){var FV=forecast(mdiff(now,m)+1),rv=FV[mdiff(now,m)];if(rv)rv.items.forEach(function(x){if(!x.virt||!x.a)return;var e={ic:'🔁',n:x.name,a:x.a,sg:x.sg,exp:1,acc:x.src||'napi',virt:1,rk:x.key};var pr=S.set.dbGuess?payProfile(x.key,null):null;if(pr){var tw=pr.reduce(function(a2,y){return a2+y.w},0),fm=pr.reduce(function(a2,y){return a2+y.f*y.w},0)/tw;e.gs=1;GN++;put(Math.min(n-1,Math.floor(fm*n)),e);return}e.nd=1;ND.push(e)})}
   // nap végi kasszák
   var E=expectedNow(),BAL=[],B0=null,fut=mdiff(m,now)<0,past=mdiff(m,now)>0;
