@@ -556,8 +556,8 @@ html,body{overflow-x:hidden!important;overscroll-behavior:none!important;max-wid
 <nav class="btabs" id="btabs"></nav>
 <div class="toast" id="toast" hidden></div>
 <script>
-var APP_V='8.39.1';
-var APP_CHG=[['8.39.1','⚙️ Beállítások: megnyitáskor minden szekció csukva indul']];
+var APP_V='8.39.2';
+var APP_CHG=[['8.39.2','🏷️ Kassza ikon: bármilyen emoji beírható (az iPhone emoji-billentyűzetén kereshetsz is)']];
 var KEY='cp_data_v1';
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -2194,9 +2194,11 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 
 // ---------- kasszák neve, ikonja ----------
 var BKE=null;
+function bkIcIn(el){var v=(el.value||'').trim();if(!v)return;var g=v;try{if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter('hu',{granularity:'grapheme'}).segment(v)[Symbol.iterator]().next();if(it&&it.value)g=it.value.segment}else g=Array.from(v).slice(0,2).join('')}catch(x){}BKE.ic=g;var b=document.querySelector('[data-bkio][aria-pressed="true"]');if(b)b.textContent=g;var hb=document.querySelector('#pane .ph b');if(hb)hb.textContent=g+' Kassza'}
 function openBkList(){var h='<div class="ph"><b>🏷️ Kasszák</b>'+XI+'</div><span class="sm mut" style="font-weight:500">Koppints egy kasszára a nevéhez, ikonjához.</span>'+BKS.map(function(k){return '<button class="sec bkrow" data-bked="'+k+'"><span>'+bkIc(k)+' '+esc(bkNm(k))+'</span><small class="mut">'+(S.set.bkh&&S.set.bkh[k]?'🙈 rejtve · ':'')+(bkIn(k)?'':'nem számít a vagyonba · ')+'›</small></button>'}).join('')+OKB;openSheet(h)}
 function openBkEdit(k){BKE=BKE&&BKE.k===k?BKE:{k:k,ic:bkIc(k),nm:bkNm(k),io:false};var E=BKE,h='<div class="ph"><b>'+E.ic+' Kassza</b>'+XI+'</div>';
   h+='<div class="lab">Ikon<div class="seg gcsel"><button data-bkio="1" aria-pressed="true" style="font-size:22px">'+E.ic+'</button><button data-bkio="1">✎ Másik…</button></div>'+(E.io?'<div class="icgrid" style="margin-top:8px">'+('💳 💠 💵 🏦 🐷 🔐 🍽️ 🎫 🏥 💊 🩺 🪙 💶 💷 💲 💰 👛 👜 🏧 📱 🎁 🏖️ 🛍️').split(' ').concat(ICONS).filter(function(x,i,a){return x&&a.indexOf(x)===i}).map(function(x){return '<button data-bkic="'+x+'">'+x+'</button>'}).join('')+'</div>':'')+'</div>';
+  h+='<label class="lab">Vagy írj be bármilyen emojit<input class="tx" id="bk_ic" autocomplete="off" maxlength="12" placeholder="pl. 📱" oninput="bkIcIn(this)"><span class="sm mut" style="font-weight:500">iPhone-on: a 🌐 / 😀 gombbal válts emoji-billentyűzetre, ott felül van keresés (pl. „telefon”, „bank”).</span></label>';
   h+='<label class="lab">Név<input class="tx" id="bk_nm" value="'+esc(E.nm)+'" autocomplete="off" oninput="BKE.nm=this.value"></label>';
   h+='<div class="lab">Teljes vagyon<div class="seg"><button data-bkin="1" aria-pressed="'+bkIn(k)+'">✅ Beleszámít</button><button data-bkin="0" aria-pressed="'+!bkIn(k)+'">➖ Külön kezelem</button></div><span class="sm" style="font-weight:500">'+(bkIn(k)?'Az egyenlege a teljes vagyon része, így a mozgástér és a javaslatok is számolnak vele.':'Látszik és követi, de nem adódik hozzá a teljes vagyonhoz (pl. csak ételre költhető pénz).')+'</span></div>';
   h+='<div class="lab">Kezdőlap<div class="seg"><button data-bkhd="0" aria-pressed="'+!(S.set.bkh&&S.set.bkh[k])+'">👁️ Látszik</button><button data-bkhd="1" aria-pressed="'+!!(S.set.bkh&&S.set.bkh[k])+'">🙈 Ne mutassa a kártyát</button></div></div>';
